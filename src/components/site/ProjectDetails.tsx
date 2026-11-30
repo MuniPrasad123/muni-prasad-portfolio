@@ -1,3 +1,4 @@
+import { helpCorner } from '@/data/helpcorner'
 const flows: Record<string, { title: string; steps: string[] }> = {
   'wholesale-erp': { title: 'Wholesale and operational responsibilities', steps: ['Catalog and local quote draft', 'Customer quote request', 'Product and stock records', 'ERP invoices and ledger entries'] },
   service: { title: 'Simplified application integration', steps: ['Angular utility', 'Spring Boot backend', 'Sales Hub APIs'] },
@@ -11,7 +12,7 @@ const flows: Record<string, { title: string; steps: string[] }> = {
   database: { title: 'Documented implementation areas', steps: ['Query tuning', 'Relevant-column indexes', 'Audit-update triggers'] },
 }
 export function ArchitectureDiagram({type,compact=false}:{type:string;compact?:boolean}) {
-  if(type === 'helpcorner') return <div className={compact?'workflow-diagram compact':'workflow-diagram'} aria-hidden={compact || undefined}><p className="diagram-label">Documented components · not a deployment topology</p><div className="component-map">{[['Application','React · Spring Boot · Docker'],['Data','MongoDB · donor & distributor records'],['Location messages','AWS SQS'],['AWS setup','EC2 instances · IAM roles'],['Artifact storage','S3 · application JARs']].map(([label,value])=><div key={label}><strong>{label}</strong><span>{value}</span></div>)}</div></div>
+  if(type === 'helpcorner') return <div className={compact?'workflow-diagram compact':'workflow-diagram'} aria-hidden={compact || undefined}><p className="diagram-label">Service responsibilities</p><dl className="helpcorner-responsibilities">{helpCorner.components.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></div>
   if(type === 'kafka') return <div className={compact?'workflow-diagram compact':'workflow-diagram'} aria-hidden={compact || undefined}><p className="diagram-label">Simplified order-event responsibilities</p><div className="event-source">Order information → Kafka</div><div className="event-consumers">{[['Customer email','Order communications'],['OMS','Order processing'],['Business analytics','Post-order analysis']].map(([label,value])=><div key={label}><span aria-hidden="true">↓</span><strong>{label}</strong><small>{value}</small></div>)}</div></div>
   const flow = flows[type] || flows.workflow
   return <div className={compact?'workflow-diagram compact':'workflow-diagram'} aria-hidden={compact || undefined}><p className="diagram-label">{flow.title}</p><ol className="workflow-steps">{flow.steps.map((step,index)=><li key={step}><span className="workflow-step-number">0{index+1}</span>{step}</li>)}</ol></div>

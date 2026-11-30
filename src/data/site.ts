@@ -23,7 +23,7 @@ const projectProfiles: Record<string, { slug: string; category: string; diagram:
   'Shipping Estimate Service': { slug: 'shipping-estimate-service', category: 'Commerce services', diagram: 'shipping', approach: 'Supported a shipping-estimate service within a distributed order journey, working across API behavior, validation, and production troubleshooting.' },
   MuniAI: { slug: 'muniai', category: 'Applied AI', diagram: 'local-chat', approach: 'Built a local-first assistant with Spring Boot, React, PostgreSQL conversation and memory persistence, Ollama inference and embeddings, Qdrant retrieval, grounded citations, and explicit memory approval.' },
   DharmaAI: { slug: 'dharmaai', category: 'Applied AI', diagram: 'voice', approach: 'Built a PDF knowledge assistant with a custom RAG pipeline, local Ollama embeddings and inference, source inspection, and browser voice interaction.' },
-  HelpCorner: { slug: 'helpcorner', category: 'Full-stack & AWS', diagram: 'helpcorner', approach: 'Combined donation coordination with MongoDB records, SQS location messages, containerization, and practical AWS setup.' },
+  HelpCorner: { slug: 'helpcorner', category: 'Mobile & backend', diagram: 'helpcorner', approach: 'Connected Flutter screens with Java 17 and Spring Boot donation workflow APIs, MongoDB backend records, asynchronous work through SQS, and push and SMS updates.' },
   'Himaja Communication ERP': { slug: 'himaja-communication-erp', category: 'Wholesale & ERP', diagram: 'wholesale-erp', approach: 'Connected a Next.js storefront and customer quote journey with Prisma-backed product, inventory, sales, purchase and ledger records in PostgreSQL.' },
 }
 export const portfolioProjects = projects.map(project => ({

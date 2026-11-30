@@ -56,3 +56,4 @@ Public source repositories and demos for MuniAI, DharmaAI, HelpCorner, Himaja ER
 ## Validation
 See the final handoff for completed checks. Browser review artifacts are saved under `D:/Workspace/portfolio/preview-review/`. Review covers the requested 320, 390, 768, and desktop widths; final results are recorded after checks complete.
 
+- HelpCorner was refreshed from the owner's HelpCorner-Codex.zip public copy and supplied artwork/video on 30 November 2026. This supersedes older React, location-message and application-JAR descriptions for that project. The app uses Flutter/Dart, Java 17/Spring Boot and MongoDB; S3 is described as configured donation-file storage. Firebase/Firestore and MongoDB responsibilities are listed separately without synchronization guarantees. The groceries example illustrates the workflow. No private repository or invented usage/performance metrics are included.
