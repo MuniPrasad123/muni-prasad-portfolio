@@ -12,6 +12,7 @@ These preferences were requested by the owner. Apply them to future work in this
 ## Explain every lesson from a real-world problem
 
 1. Begin with what a shopper or other real user experiences and why it matters.
+   - Explain with a senior engineer's reasoning and a beginner's vocabulary: name the exact user action, expected result, visible failure and business impact before introducing the technical diagnosis. Describe the normal flow before the bug, define each unfamiliar term when first used, and connect symptom → mechanism → evidence → fix → verified customer outcome across the article, simulator and narration. Avoid replacing an explanation with unexplained phrases such as “post-GC live set,” “retained copies,” or “bounded cache.”
 2. Describe the normal successful workflow before the failure. Separate completed business actions from delayed notifications, read models, and UI updates.
 3. Explain the specific failure sequence and root cause in plain language. Define unfamiliar terms before relying on them.
 4. Show how each part of the solution prevents or recovers the failure, including trade-offs and what happens if recovery cannot complete.

@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / '.cache/episode015/python'))
 import edge_tts
 
-PUBLIC = ROOT / 'public/blog/episodes/018/redesign'
+PUBLIC = ROOT / 'public/blog/episodes/018/clarity'
 SCENES = json.loads((ROOT / 'video/episode018/scenes.json').read_text(encoding='utf-8'))
 PROBE = ROOT / 'node_modules/@remotion/compositor-win32-x64-msvc/ffprobe.exe'
 
@@ -61,7 +61,7 @@ async def main():
         for current, following in zip(local_cues, local_cues[1:]):
             current['end'] = min(current['end'], following['start'])
         for cue in local_cues: cues.append({**cue,'start':cue['start']+start/30,'end':cue['end']+start/30})
-        scenes.append({**scene,'from':start,'frames':frames,'audio':f'blog/episodes/018/redesign/speech/scene-{index+1}.mp3','cues':local_cues})
+        scenes.append({**scene,'from':start,'frames':frames,'audio':f'blog/episodes/018/clarity/speech/scene-{index+1}.mp3','cues':local_cues})
         start += frames
         print(f'Scene {index+1}: {duration:.2f}s narration / {frames/30:.2f}s scene', flush=True)
     assert 60 <= start/30 <= 90, f'Video must be 60–90 seconds; actual {start/30:.2f}'

@@ -3,7 +3,7 @@ import array,json,math,re,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT/'.cache/episode015/python'))
 import imageio_ffmpeg
-public=ROOT/'public/blog/episodes/018/redesign';video=public/'lesson.mp4'
+public=ROOT/'public/blog/episodes/018/clarity';video=public/'lesson.mp4'
 timeline=json.loads((public/'timeline.json').read_text())
 assert timeline['voice']=='en-IN-PrabhatNeural'
 assert video.stat().st_mtime >= (public/'timeline.json').stat().st_mtime
@@ -34,7 +34,7 @@ for scene in timeline['scenes']:
  part=array.array('h',raw_scene);level=20*math.log10(max(math.sqrt(sum((x/32768)**2 for x in part)/len(part)),1e-10));assert level>-35,scene['title']+' is silent';scene_levels.append(round(level,2))
 for a,b in zip(timeline['cues'],timeline['cues'][1:]):assert a['start']<a['end']<=b['start']+.001
 for s in timeline['scenes']:assert ' '.join(c['text'] for c in s['cues'])==s['voice']
-review=ROOT/'.cache/episode018/review';review.mkdir(exist_ok=True)
+review=ROOT/'.cache/episode018/clarity-review';review.mkdir(exist_ok=True)
 for i,scene in enumerate(timeline['scenes']):
  subprocess.run([ffmpeg,'-v','error','-y','-ss',str(scene['from']/30+2),'-i',str(video),'-frames:v','1',str(review/f'scene-{i+1}.png')],check=True)
 subprocess.run([ffmpeg,'-v','error','-y','-ss','2','-i',str(video),'-frames:v','1',str(public/'poster.png')],check=True)

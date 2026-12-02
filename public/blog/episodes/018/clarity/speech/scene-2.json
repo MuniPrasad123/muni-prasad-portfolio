@@ -1,0 +1,122 @@
+[
+  {
+    "start": 0.098541,
+    "end": 0.656791,
+    "text": "Normally"
+  },
+  {
+    "start": 0.911666,
+    "end": 1.299999,
+    "text": "Spring"
+  },
+  {
+    "start": 1.3,
+    "end": 1.59125,
+    "text": "Boot"
+  },
+  {
+    "start": 1.59125,
+    "end": 2.040291,
+    "text": "saves"
+  },
+  {
+    "start": 2.040291,
+    "end": 2.270874,
+    "text": "her"
+  },
+  {
+    "start": 2.270875,
+    "end": 2.671375,
+    "text": "cart"
+  },
+  {
+    "start": 2.744166,
+    "end": 2.841249,
+    "text": "in"
+  },
+  {
+    "start": 2.865541,
+    "end": 2.986916,
+    "text": "the"
+  },
+  {
+    "start": 2.999041,
+    "end": 3.678666,
+    "text": "database"
+  },
+  {
+    "start": 4.514583,
+    "end": 4.550958,
+    "text": "A"
+  },
+  {
+    "start": 4.550958,
+    "end": 4.915041,
+    "text": "cache"
+  },
+  {
+    "start": 4.927166,
+    "end": 5.303374,
+    "text": "keeps"
+  },
+  {
+    "start": 5.364083,
+    "end": 5.449041,
+    "text": "a"
+  },
+  {
+    "start": 5.449041,
+    "end": 6.067957,
+    "text": "temporary"
+  },
+  {
+    "start": 6.067958,
+    "end": 6.480583,
+    "text": "memory"
+  },
+  {
+    "start": 6.517,
+    "end": 6.929625,
+    "text": "copy"
+  },
+  {
+    "start": 6.929625,
+    "end": 7.172333,
+    "text": "so"
+  },
+  {
+    "start": 7.172333,
+    "end": 7.597083,
+    "text": "repeat"
+  },
+  {
+    "start": 7.645625,
+    "end": 8.05825,
+    "text": "reads"
+  },
+  {
+    "start": 8.240291,
+    "end": 8.458749,
+    "text": "can"
+  },
+  {
+    "start": 8.45875,
+    "end": 8.822833,
+    "text": "avoid"
+  },
+  {
+    "start": 8.90775,
+    "end": 8.992708,
+    "text": "a"
+  },
+  {
+    "start": 8.992708,
+    "end": 9.611624,
+    "text": "database"
+  },
+  {
+    "start": 9.623791,
+    "end": 10.024291,
+    "text": "call"
+  }
+]

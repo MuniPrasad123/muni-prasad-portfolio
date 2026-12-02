@@ -1,0 +1,127 @@
+[
+  {
+    "start": 0.098541,
+    "end": 0.329124,
+    "text": "Now"
+  },
+  {
+    "start": 0.329125,
+    "end": 0.438333,
+    "text": "the"
+  },
+  {
+    "start": 0.438333,
+    "end": 0.814541,
+    "text": "cache"
+  },
+  {
+    "start": 0.814583,
+    "end": 1.142249,
+    "text": "has"
+  },
+  {
+    "start": 1.154375,
+    "end": 1.227208,
+    "text": "a"
+  },
+  {
+    "start": 1.239333,
+    "end": 1.724749,
+    "text": "defined"
+  },
+  {
+    "start": 1.736875,
+    "end": 2.392208,
+    "text": "lifetime"
+  },
+  {
+    "start": 2.452916,
+    "end": 2.816999,
+    "text": "instead"
+  },
+  {
+    "start": 2.817,
+    "end": 3.011166,
+    "text": "of"
+  },
+  {
+    "start": 3.035416,
+    "end": 3.472291,
+    "text": "keeping"
+  },
+  {
+    "start": 3.545125,
+    "end": 3.909208,
+    "text": "every"
+  },
+  {
+    "start": 3.909208,
+    "end": 4.321833,
+    "text": "shopper"
+  },
+  {
+    "start": 4.321833,
+    "end": 4.892208,
+    "text": "forever"
+  },
+  {
+    "start": 5.740291,
+    "end": 6.128624,
+    "text": "Repeat"
+  },
+  {
+    "start": 6.152916,
+    "end": 6.286416,
+    "text": "the"
+  },
+  {
+    "start": 6.286416,
+    "end": 6.905332,
+    "text": "workload"
+  },
+  {
+    "start": 6.990291,
+    "end": 7.111666,
+    "text": "to"
+  },
+  {
+    "start": 7.135916,
+    "end": 7.657749,
+    "text": "verify"
+  },
+  {
+    "start": 7.65775,
+    "end": 8.155333,
+    "text": "memory"
+  },
+  {
+    "start": 8.385916,
+    "end": 8.834957,
+    "text": "errors"
+  },
+  {
+    "start": 9.101958,
+    "end": 9.696624,
+    "text": "response"
+  },
+  {
+    "start": 9.70875,
+    "end": 10.121375,
+    "text": "times"
+  },
+  {
+    "start": 10.206291,
+    "end": 10.436874,
+    "text": "and"
+  },
+  {
+    "start": 10.436875,
+    "end": 11.043666,
+    "text": "database"
+  },
+  {
+    "start": 11.043708,
+    "end": 11.407791,
+    "text": "load"
+  }
+]

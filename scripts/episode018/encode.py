@@ -4,13 +4,13 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'.cache/episode015/python'))
 import imageio_ffmpeg
-public=ROOT/'public/blog/episodes/018/redesign'
+public=ROOT/'public/blog/episodes/018/clarity'
 timeline=json.loads((public/'timeline.json').read_text())
-folder=ROOT/'.cache/episode018/story-frames'
+folder=ROOT/'.cache/episode018/clarity-final-frames'
 frames=json.loads((folder/'frames.json').read_text())
 files=sorted(folder.glob('element-*.png'))
 assert len(files)==len(frames)
-sequence=ROOT/'.cache/episode018/story-sequence';sequence.mkdir(exist_ok=True)
+sequence=ROOT/'.cache/episode018/clarity-final-sequence';sequence.mkdir(exist_ok=True)
 cursor=0
 for frame in range(timeline['durationInFrames']):
  while cursor+1<len(frames) and frames[cursor+1]<=frame:cursor+=1

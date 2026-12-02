@@ -2,57 +2,57 @@
   {
     "phase": "morning",
     "label": "THE CUSTOMER PROBLEM",
-    "title": "Two products. A slower cart by evening.",
-    "note": "Asha's cart is small. The service remembers many abandoned copies.",
+    "title": "One quantity change. The cart keeps loading.",
+    "note": "Expected: quantity 2 and a refreshed total. Observed: a spinner.",
     "seconds": 7,
-    "voice": "Asha adds two products to her cart. In the morning it works. By evening the same action may time out. What changed?"
+    "voice": "Asha changes a cart quantity from one to two. The page keeps loading. She cannot confirm the new quantity or total."
   },
   {
     "phase": "retention",
-    "label": "FOLLOW THE REFERENCE",
-    "title": "Customers leave. Their cached copies stay.",
-    "note": "Live singleton \u2192 map \u2192 cart snapshots",
+    "label": "FIRST, THE NORMAL FLOW",
+    "title": "A saved cart and a temporary fast copy.",
+    "note": "Database: original saved cart. Cache: a reusable copy in server memory.",
     "seconds": 7,
-    "voice": "Each new cart adds a cached snapshot. Customers leave, but a long lived map still holds their copies. A thread safe map has no automatic size limit."
+    "voice": "Normally, Spring Boot saves her cart in the database. A cache keeps a temporary memory copy so repeat reads can avoid a database call."
   },
   {
     "phase": "gc",
-    "label": "WHY GC CANNOT FIX IT",
-    "title": "Reachable does not mean useful.",
-    "note": "GC can reclaim unreachable objects, not business-obsolete data.",
+    "label": "THE LIFECYCLE BUG",
+    "title": "The server keeps abandoned copies.",
+    "note": "The issue is copies across many shoppers, not the size of Asha's cart.",
     "seconds": 7,
-    "voice": "GC frees unreachable objects. The map still holds these copies, so Java keeps them. A different collector cannot remove that reference."
+    "voice": "Our bug keeps abandoned shoppers' copies without a limit. They consume space needed by current requests, which can increase garbage collection work and delays."
   },
   {
     "phase": "diagnose",
-    "label": "FIND THE RETAINING OWNER",
-    "title": "Prove retention before changing code.",
-    "note": "Post-GC live set \u00b7 JFR \u00b7 heap reference paths",
+    "label": "CONFIRM THE CAUSE",
+    "title": "Java still sees a live reference.",
+    "note": "A reference is a link to an object. The map keeps those links alive.",
     "seconds": 7,
-    "voice": "Compare post collection live sets under similar workloads. Use flight recordings and heap reference paths to identify the retaining owner."
+    "voice": "Garbage collection cannot remove copies still referenced by the map. We check recordings and heap reference paths to confirm this retaining owner."
   },
   {
     "phase": "bounded",
-    "label": "CHANGE THE CACHE LIFECYCLE",
-    "title": "Bound copies. Preserve the real cart.",
-    "note": "Size limit + idle expiry + invalidation after commit",
+    "label": "MAKE THE LIFETIME EXPLICIT",
+    "title": "Limit copies. Save real cart changes.",
+    "note": "Caffeine: size limit + idle expiry. Invalidate the copy after a committed update.",
     "seconds": 7,
-    "voice": "Bound cached entries, expire idle copies, and invalidate after committed updates. Keep small snapshots in the cache and the actual cart in authoritative storage."
+    "voice": "Use Caffeine to limit cached copies and expire idle ones. Save cart changes in the database first, then invalidate the cached copy."
   },
   {
     "phase": "reload",
-    "label": "ASHA RETURNS",
-    "title": "Eviction is not cart deletion.",
-    "note": "Cache miss \u2192 authorized store reload \u2192 return the saved cart",
+    "label": "KEEP THE SHOPPER'S CART SAFE",
+    "title": "A missing copy is recoverable.",
+    "note": "Cache miss: load the saved cart from the database.",
     "seconds": 7,
-    "voice": "When Asha returns, reload her saved cart on a cache miss. If storage fails, return a controlled error, never an invented empty cart."
+    "voice": "If Asha's copy was evicted, reload her saved cart. Her data is not deleted. If the database is unavailable, show a retry message."
   },
   {
     "phase": "validate",
-    "label": "MEASURE THE CUSTOMER OUTCOME",
-    "title": "Same workload. Evidence before promises.",
-    "note": "Entry counts are a teaching model, not latency or heap measurements.",
+    "label": "PROVE THE IMPROVEMENT",
+    "title": "Check the same cart-update workload.",
+    "note": "Measure response times and errors as well as retained memory.",
     "seconds": 7,
-    "voice": "Repeat the workload. Compare memory, errors, latency and database load. These teaching entry counts are not measured heap savings or production speedups."
+    "voice": "Now the cache has a defined lifetime instead of keeping every shopper forever. Repeat the workload to verify memory, errors, response times and database load."
   }
 ]

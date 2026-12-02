@@ -1,0 +1,390 @@
+{
+  "fps": 30,
+  "durationInFrames": 2475,
+  "voice": "en-IN-PrabhatNeural",
+  "scenes": [
+    {
+      "phase": "morning",
+      "label": "THE CUSTOMER PROBLEM",
+      "title": "One quantity change. The cart keeps loading.",
+      "note": "Expected: quantity 2 and a refreshed total. Observed: a spinner.",
+      "seconds": 7,
+      "voice": "Asha changes a cart quantity from one to two. The page keeps loading. She cannot confirm the new quantity or total.",
+      "from": 0,
+      "frames": 314,
+      "audio": "blog/episodes/018/clarity/speech/scene-1.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 2.744166,
+          "text": "Asha changes a cart quantity from one to"
+        },
+        {
+          "start": 2.780583,
+          "end": 3.023291,
+          "text": "two."
+        },
+        {
+          "start": 3.919916,
+          "end": 5.279124,
+          "text": "The page keeps loading."
+        },
+        {
+          "start": 6.152916,
+          "end": 9.089791,
+          "text": "She cannot confirm the new quantity or total."
+        }
+      ]
+    },
+    {
+      "phase": "retention",
+      "label": "FIRST, THE NORMAL FLOW",
+      "title": "A saved cart and a temporary fast copy.",
+      "note": "Database: original saved cart. Cache: a reusable copy in server memory.",
+      "seconds": 7,
+      "voice": "Normally, Spring Boot saves her cart in the database. A cache keeps a temporary memory copy so repeat reads can avoid a database call.",
+      "from": 314,
+      "frames": 341,
+      "audio": "blog/episodes/018/clarity/speech/scene-2.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 2.986916,
+          "text": "Normally, Spring Boot saves her cart in the"
+        },
+        {
+          "start": 2.999041,
+          "end": 3.678666,
+          "text": "database."
+        },
+        {
+          "start": 4.514583,
+          "end": 7.172333,
+          "text": "A cache keeps a temporary memory copy so"
+        },
+        {
+          "start": 7.172333,
+          "end": 10.024291,
+          "text": "repeat reads can avoid a database call."
+        }
+      ]
+    },
+    {
+      "phase": "gc",
+      "label": "THE LIFECYCLE BUG",
+      "title": "The server keeps abandoned copies.",
+      "note": "The issue is copies across many shoppers, not the size of Asha's cart.",
+      "seconds": 7,
+      "voice": "Our bug keeps abandoned shoppers' copies without a limit. They consume space needed by current requests, which can increase garbage collection work and delays.",
+      "from": 655,
+      "frames": 381,
+      "audio": "blog/episodes/018/clarity/speech/scene-3.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 3.375249,
+          "text": "Our bug keeps abandoned shoppers' copies without a"
+        },
+        {
+          "start": 3.37525,
+          "end": 3.77575,
+          "text": "limit."
+        },
+        {
+          "start": 4.672333,
+          "end": 8.216,
+          "text": "They consume space needed by current requests, which"
+        },
+        {
+          "start": 8.216,
+          "end": 11.347083,
+          "text": "can increase garbage collection work and delays."
+        }
+      ]
+    },
+    {
+      "phase": "diagnose",
+      "label": "CONFIRM THE CAUSE",
+      "title": "Java still sees a live reference.",
+      "note": "A reference is a link to an object. The map keeps those links alive.",
+      "seconds": 7,
+      "voice": "Garbage collection cannot remove copies still referenced by the map. We check recordings and heap reference paths to confirm this retaining owner.",
+      "from": 1036,
+      "frames": 346,
+      "audio": "blog/episodes/018/clarity/speech/scene-4.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 3.897083,
+          "text": "Garbage collection cannot remove copies still referenced by"
+        },
+        {
+          "start": 3.897083,
+          "end": 4.431083,
+          "text": "the map."
+        },
+        {
+          "start": 5.279125,
+          "end": 8.264541,
+          "text": "We check recordings and heap reference paths to"
+        },
+        {
+          "start": 8.288833,
+          "end": 10.121374,
+          "text": "confirm this retaining owner."
+        }
+      ]
+    },
+    {
+      "phase": "bounded",
+      "label": "MAKE THE LIFETIME EXPLICIT",
+      "title": "Limit copies. Save real cart changes.",
+      "note": "Caffeine: size limit + idle expiry. Invalidate the copy after a committed update.",
+      "seconds": 7,
+      "voice": "Use Caffeine to limit cached copies and expire idle ones. Save cart changes in the database first, then invalidate the cached copy.",
+      "from": 1382,
+      "frames": 340,
+      "audio": "blog/episodes/018/clarity/speech/scene-5.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 3.350958,
+          "text": "Use Caffeine to limit cached copies and expire"
+        },
+        {
+          "start": 3.435916,
+          "end": 4.224749,
+          "text": "idle ones."
+        },
+        {
+          "start": 5.084958,
+          "end": 8.276666,
+          "text": "Save cart changes in the database first, then"
+        },
+        {
+          "start": 8.3495,
+          "end": 9.963583,
+          "text": "invalidate the cached copy."
+        }
+      ]
+    },
+    {
+      "phase": "reload",
+      "label": "KEEP THE SHOPPER'S CART SAFE",
+      "title": "A missing copy is recoverable.",
+      "note": "Cache miss: load the saved cart from the database.",
+      "seconds": 7,
+      "voice": "If Asha's copy was evicted, reload her saved cart. Her data is not deleted. If the database is unavailable, show a retry message.",
+      "from": 1722,
+      "frames": 369,
+      "audio": "blog/episodes/018/clarity/speech/scene-6.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 3.350999,
+          "text": "If Asha's copy was evicted, reload her saved"
+        },
+        {
+          "start": 3.3995,
+          "end": 3.812125,
+          "text": "cart."
+        },
+        {
+          "start": 4.684458,
+          "end": 6.541249,
+          "text": "Her data is not deleted."
+        },
+        {
+          "start": 7.427166,
+          "end": 10.388333,
+          "text": "If the database is unavailable, show a retry"
+        },
+        {
+          "start": 10.388333,
+          "end": 10.861624,
+          "text": "message."
+        }
+      ]
+    },
+    {
+      "phase": "validate",
+      "label": "PROVE THE IMPROVEMENT",
+      "title": "Check the same cart-update workload.",
+      "note": "Measure response times and errors as well as retained memory.",
+      "seconds": 7,
+      "voice": "Now the cache has a defined lifetime instead of keeping every shopper forever. Repeat the workload to verify memory, errors, response times and database load.",
+      "from": 2091,
+      "frames": 384,
+      "audio": "blog/episodes/018/clarity/speech/scene-7.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 2.816999,
+          "text": "Now the cache has a defined lifetime instead"
+        },
+        {
+          "start": 2.817,
+          "end": 4.892208,
+          "text": "of keeping every shopper forever."
+        },
+        {
+          "start": 5.740291,
+          "end": 9.696624,
+          "text": "Repeat the workload to verify memory, errors, response"
+        },
+        {
+          "start": 9.70875,
+          "end": 11.407791,
+          "text": "times and database load."
+        }
+      ]
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.098541,
+      "end": 2.744166,
+      "text": "Asha changes a cart quantity from one to"
+    },
+    {
+      "start": 2.780583,
+      "end": 3.023291,
+      "text": "two."
+    },
+    {
+      "start": 3.919916,
+      "end": 5.279124,
+      "text": "The page keeps loading."
+    },
+    {
+      "start": 6.152916,
+      "end": 9.089791,
+      "text": "She cannot confirm the new quantity or total."
+    },
+    {
+      "start": 10.565207666666668,
+      "end": 13.453582666666666,
+      "text": "Normally, Spring Boot saves her cart in the"
+    },
+    {
+      "start": 13.465707666666667,
+      "end": 14.145332666666667,
+      "text": "database."
+    },
+    {
+      "start": 14.981249666666667,
+      "end": 17.638999666666667,
+      "text": "A cache keeps a temporary memory copy so"
+    },
+    {
+      "start": 17.638999666666667,
+      "end": 20.490957666666667,
+      "text": "repeat reads can avoid a database call."
+    },
+    {
+      "start": 21.931874333333333,
+      "end": 25.208582333333332,
+      "text": "Our bug keeps abandoned shoppers' copies without a"
+    },
+    {
+      "start": 25.208583333333333,
+      "end": 25.60908333333333,
+      "text": "limit."
+    },
+    {
+      "start": 26.50566633333333,
+      "end": 30.04933333333333,
+      "text": "They consume space needed by current requests, which"
+    },
+    {
+      "start": 30.04933333333333,
+      "end": 33.18041633333333,
+      "text": "can increase garbage collection work and delays."
+    },
+    {
+      "start": 34.63187433333333,
+      "end": 38.43041633333333,
+      "text": "Garbage collection cannot remove copies still referenced by"
+    },
+    {
+      "start": 38.43041633333333,
+      "end": 38.96441633333333,
+      "text": "the map."
+    },
+    {
+      "start": 39.81245833333333,
+      "end": 42.79787433333333,
+      "text": "We check recordings and heap reference paths to"
+    },
+    {
+      "start": 42.82216633333333,
+      "end": 44.654707333333334,
+      "text": "confirm this retaining owner."
+    },
+    {
+      "start": 46.16520766666667,
+      "end": 49.41762466666667,
+      "text": "Use Caffeine to limit cached copies and expire"
+    },
+    {
+      "start": 49.50258266666667,
+      "end": 50.29141566666667,
+      "text": "idle ones."
+    },
+    {
+      "start": 51.15162466666667,
+      "end": 54.34333266666667,
+      "text": "Save cart changes in the database first, then"
+    },
+    {
+      "start": 54.41616666666667,
+      "end": 56.03024966666667,
+      "text": "invalidate the cached copy."
+    },
+    {
+      "start": 57.498540999999996,
+      "end": 60.750999,
+      "text": "If Asha's copy was evicted, reload her saved"
+    },
+    {
+      "start": 60.7995,
+      "end": 61.212125,
+      "text": "cart."
+    },
+    {
+      "start": 62.084458,
+      "end": 63.941249,
+      "text": "Her data is not deleted."
+    },
+    {
+      "start": 64.827166,
+      "end": 67.788333,
+      "text": "If the database is unavailable, show a retry"
+    },
+    {
+      "start": 67.788333,
+      "end": 68.261624,
+      "text": "message."
+    },
+    {
+      "start": 69.798541,
+      "end": 72.516999,
+      "text": "Now the cache has a defined lifetime instead"
+    },
+    {
+      "start": 72.517,
+      "end": 74.592208,
+      "text": "of keeping every shopper forever."
+    },
+    {
+      "start": 75.440291,
+      "end": 79.396624,
+      "text": "Repeat the workload to verify memory, errors, response"
+    },
+    {
+      "start": 79.40875,
+      "end": 81.107791,
+      "text": "times and database load."
+    }
+  ]
+}

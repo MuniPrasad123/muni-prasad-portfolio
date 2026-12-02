@@ -1,0 +1,112 @@
+[
+  {
+    "start": 0.098541,
+    "end": 0.389791,
+    "text": "Use"
+  },
+  {
+    "start": 0.401958,
+    "end": 0.935916,
+    "text": "Caffeine"
+  },
+  {
+    "start": 0.935916,
+    "end": 1.069416,
+    "text": "to"
+  },
+  {
+    "start": 1.105833,
+    "end": 1.421374,
+    "text": "limit"
+  },
+  {
+    "start": 1.445625,
+    "end": 1.785416,
+    "text": "cached"
+  },
+  {
+    "start": 1.821833,
+    "end": 2.380083,
+    "text": "copies"
+  },
+  {
+    "start": 2.525708,
+    "end": 2.756291,
+    "text": "and"
+  },
+  {
+    "start": 2.792708,
+    "end": 3.350958,
+    "text": "expire"
+  },
+  {
+    "start": 3.435916,
+    "end": 3.775707,
+    "text": "idle"
+  },
+  {
+    "start": 3.775708,
+    "end": 4.224749,
+    "text": "ones"
+  },
+  {
+    "start": 5.084958,
+    "end": 5.461166,
+    "text": "Save"
+  },
+  {
+    "start": 5.461166,
+    "end": 5.813124,
+    "text": "cart"
+  },
+  {
+    "start": 5.861666,
+    "end": 6.407791,
+    "text": "changes"
+  },
+  {
+    "start": 6.468458,
+    "end": 6.565541,
+    "text": "in"
+  },
+  {
+    "start": 6.577666,
+    "end": 6.686874,
+    "text": "the"
+  },
+  {
+    "start": 6.699041,
+    "end": 7.305832,
+    "text": "database"
+  },
+  {
+    "start": 7.305833,
+    "end": 7.694166,
+    "text": "first"
+  },
+  {
+    "start": 7.985416,
+    "end": 8.276666,
+    "text": "then"
+  },
+  {
+    "start": 8.3495,
+    "end": 9.04125,
+    "text": "invalidate"
+  },
+  {
+    "start": 9.04125,
+    "end": 9.186875,
+    "text": "the"
+  },
+  {
+    "start": 9.186875,
+    "end": 9.526666,
+    "text": "cached"
+  },
+  {
+    "start": 9.550958,
+    "end": 9.963583,
+    "text": "copy"
+  }
+]

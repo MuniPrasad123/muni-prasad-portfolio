@@ -1,0 +1,88 @@
+WEBVTT
+
+00:00:00.099 --> 00:00:02.744
+Asha changes a cart quantity from one to
+
+00:00:02.781 --> 00:00:03.023
+two.
+
+00:00:03.920 --> 00:00:05.279
+The page keeps loading.
+
+00:00:06.153 --> 00:00:09.090
+She cannot confirm the new quantity or total.
+
+00:00:10.565 --> 00:00:13.454
+Normally, Spring Boot saves her cart in the
+
+00:00:13.466 --> 00:00:14.145
+database.
+
+00:00:14.981 --> 00:00:17.639
+A cache keeps a temporary memory copy so
+
+00:00:17.639 --> 00:00:20.491
+repeat reads can avoid a database call.
+
+00:00:21.932 --> 00:00:25.209
+Our bug keeps abandoned shoppers' copies without a
+
+00:00:25.209 --> 00:00:25.609
+limit.
+
+00:00:26.506 --> 00:00:30.049
+They consume space needed by current requests, which
+
+00:00:30.049 --> 00:00:33.180
+can increase garbage collection work and delays.
+
+00:00:34.632 --> 00:00:38.430
+Garbage collection cannot remove copies still referenced by
+
+00:00:38.430 --> 00:00:38.964
+the map.
+
+00:00:39.812 --> 00:00:42.798
+We check recordings and heap reference paths to
+
+00:00:42.822 --> 00:00:44.655
+confirm this retaining owner.
+
+00:00:46.165 --> 00:00:49.418
+Use Caffeine to limit cached copies and expire
+
+00:00:49.503 --> 00:00:50.291
+idle ones.
+
+00:00:51.152 --> 00:00:54.343
+Save cart changes in the database first, then
+
+00:00:54.416 --> 00:00:56.030
+invalidate the cached copy.
+
+00:00:57.499 --> 00:01:00.751
+If Asha's copy was evicted, reload her saved
+
+00:01:00.800 --> 00:01:01.212
+cart.
+
+00:01:02.084 --> 00:01:03.941
+Her data is not deleted.
+
+00:01:04.827 --> 00:01:07.788
+If the database is unavailable, show a retry
+
+00:01:07.788 --> 00:01:08.262
+message.
+
+00:01:09.799 --> 00:01:12.517
+Now the cache has a defined lifetime instead
+
+00:01:12.517 --> 00:01:14.592
+of keeping every shopper forever.
+
+00:01:15.440 --> 00:01:19.397
+Repeat the workload to verify memory, errors, response
+
+00:01:19.409 --> 00:01:21.108
+times and database load.

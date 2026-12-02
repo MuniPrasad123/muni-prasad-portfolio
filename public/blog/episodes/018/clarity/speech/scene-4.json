@@ -1,0 +1,112 @@
+[
+  {
+    "start": 0.098541,
+    "end": 0.644666,
+    "text": "Garbage"
+  },
+  {
+    "start": 0.656791,
+    "end": 1.202916,
+    "text": "collection"
+  },
+  {
+    "start": 1.227166,
+    "end": 1.651916,
+    "text": "cannot"
+  },
+  {
+    "start": 1.664083,
+    "end": 2.137374,
+    "text": "remove"
+  },
+  {
+    "start": 2.161666,
+    "end": 2.671374,
+    "text": "copies"
+  },
+  {
+    "start": 2.768458,
+    "end": 3.120374,
+    "text": "still"
+  },
+  {
+    "start": 3.120375,
+    "end": 3.642208,
+    "text": "referenced"
+  },
+  {
+    "start": 3.6665,
+    "end": 3.897083,
+    "text": "by"
+  },
+  {
+    "start": 3.897083,
+    "end": 4.030583,
+    "text": "the"
+  },
+  {
+    "start": 4.030583,
+    "end": 4.431083,
+    "text": "map"
+  },
+  {
+    "start": 5.279125,
+    "end": 5.412625,
+    "text": "We"
+  },
+  {
+    "start": 5.461166,
+    "end": 5.740291,
+    "text": "check"
+  },
+  {
+    "start": 5.752416,
+    "end": 6.432041,
+    "text": "recordings"
+  },
+  {
+    "start": 6.614083,
+    "end": 6.832541,
+    "text": "and"
+  },
+  {
+    "start": 6.856791,
+    "end": 7.123791,
+    "text": "heap"
+  },
+  {
+    "start": 7.148041,
+    "end": 7.633457,
+    "text": "reference"
+  },
+  {
+    "start": 7.645625,
+    "end": 8.0825,
+    "text": "paths"
+  },
+  {
+    "start": 8.167458,
+    "end": 8.264541,
+    "text": "to"
+  },
+  {
+    "start": 8.288833,
+    "end": 8.834958,
+    "text": "confirm"
+  },
+  {
+    "start": 8.834958,
+    "end": 9.101958,
+    "text": "this"
+  },
+  {
+    "start": 9.1505,
+    "end": 9.696625,
+    "text": "retaining"
+  },
+  {
+    "start": 9.745166,
+    "end": 10.121374,
+    "text": "owner"
+  }
+]
