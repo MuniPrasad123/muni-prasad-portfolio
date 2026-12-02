@@ -1,0 +1,5 @@
+import { PracticeFrame } from './PracticeFrame'
+
+export function CartCacheWindow({originalLab}:{originalLab:string}){
+ return <><section id="interactive-lab" className="lesson-panel"><h2>Follow Asha&apos;s cart, its cached copy and the saved original</h2><p>Step through morning traffic, abandoned copies, GC, bounded retention and a returning shopper. Then try idle expiry, storage failure and a healthy bounded cache.</p><a className="text-link" href="/blog/episodes/018/retention-lab.html" target="_blank" rel="noreferrer">Open the cart-cache incident simulator ↗</a><PracticeFrame title="Episode 018: cart copies, retained references and safe recovery" src="/blog/episodes/018/retention-lab.html"/></section><details className="lesson-panel" id="original-cart-cache-lab"><summary>Original comparison lab and controls</summary><p>The previous unbounded-retention and healthy-growth comparison remains available with its original controls.</p><a className="text-link" href={originalLab} target="_blank" rel="noreferrer">Open original comparison lab ↗</a><PracticeFrame title="Original Episode 018 comparison lab" src={originalLab}/></details></>
+}

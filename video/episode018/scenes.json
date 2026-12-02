@@ -1,0 +1,58 @@
+[
+  {
+    "phase": "morning",
+    "label": "THE CUSTOMER PROBLEM",
+    "title": "Two products. A slower cart by evening.",
+    "note": "Asha's cart is small. The service remembers many abandoned copies.",
+    "seconds": 7,
+    "voice": "Asha adds two products to her cart. In the morning it works. By evening the same action may time out. What changed?"
+  },
+  {
+    "phase": "retention",
+    "label": "FOLLOW THE REFERENCE",
+    "title": "Customers leave. Their cached copies stay.",
+    "note": "Live singleton \u2192 map \u2192 cart snapshots",
+    "seconds": 7,
+    "voice": "Each new cart adds a cached snapshot. Customers leave, but a long lived map still holds their copies. A thread safe map has no automatic size limit."
+  },
+  {
+    "phase": "gc",
+    "label": "WHY GC CANNOT FIX IT",
+    "title": "Reachable does not mean useful.",
+    "note": "GC can reclaim unreachable objects, not business-obsolete data.",
+    "seconds": 7,
+    "voice": "GC frees unreachable objects. The map still holds these copies, so Java keeps them. A different collector cannot remove that reference."
+  },
+  {
+    "phase": "diagnose",
+    "label": "FIND THE RETAINING OWNER",
+    "title": "Prove retention before changing code.",
+    "note": "Post-GC live set \u00b7 JFR \u00b7 heap reference paths",
+    "seconds": 7,
+    "voice": "Compare post collection live sets under similar workloads. Use flight recordings and heap reference paths to identify the retaining owner."
+  },
+  {
+    "phase": "bounded",
+    "label": "CHANGE THE CACHE LIFECYCLE",
+    "title": "Bound copies. Preserve the real cart.",
+    "note": "Size limit + idle expiry + invalidation after commit",
+    "seconds": 7,
+    "voice": "Bound cached entries, expire idle copies, and invalidate after committed updates. Keep small snapshots in the cache and the actual cart in authoritative storage."
+  },
+  {
+    "phase": "reload",
+    "label": "ASHA RETURNS",
+    "title": "Eviction is not cart deletion.",
+    "note": "Cache miss \u2192 authorized store reload \u2192 return the saved cart",
+    "seconds": 7,
+    "voice": "When Asha returns, reload her saved cart on a cache miss. If storage fails, return a controlled error, never an invented empty cart."
+  },
+  {
+    "phase": "validate",
+    "label": "MEASURE THE CUSTOMER OUTCOME",
+    "title": "Same workload. Evidence before promises.",
+    "note": "Entry counts are a teaching model, not latency or heap measurements.",
+    "seconds": 7,
+    "voice": "Repeat the workload. Compare memory, errors, latency and database load. These teaching entry counts are not measured heap savings or production speedups."
+  }
+]

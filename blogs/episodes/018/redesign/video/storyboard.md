@@ -1,0 +1,8 @@
+# Timed storyboard
+- 0.0–7.4s: Morning: cart works — animate packet and heap occupancy; highlight active state; narration: Asha adds two items to her cart. In the morning it works. By evening the same action may time out.
+- 7.4–16.8s: The hidden problem — animate packet and heap occupancy; highlight active state; narration: Every new cart creates a cached snapshot. Customers leave, but the application keeps their old snapshots in a long lived map.
+- 16.8–26.3s: Why GC cannot help — animate packet and heap occupancy; highlight active state; narration: Garbage collection frees unreachable objects. These snapshots are still reachable through the map, so Java correctly keeps them alive.
+- 26.3–37.7s: Diagnose first — animate packet and heap occupancy; highlight active state; narration: Check the live heap after collection, request latency and garbage collection activity. Use flight recordings and heap dumps to find the retaining references.
+- 37.7–47.9s: Bound the cache — animate packet and heap occupancy; highlight active state; narration: Limit the number of cached entries, expire idle snapshots and invalidate after committed changes. Keep the actual cart in durable storage.
+- 47.9–57.4s: Customer returns — animate packet and heap occupancy; highlight active state; narration: When Asha returns, reload her cart from storage on a cache miss. Never delete the real cart just because a cached copy was evicted.
+- 57.4–66.8s: Validate the fix — animate packet and heap occupancy; highlight active state; narration: Repeat the same workload and compare memory, errors and latency. The teaching model shows entry counts, not measured performance.

@@ -1,0 +1,13 @@
+Asha adds two items to her cart. In the morning it works. By evening the same action may time out.
+
+Every new cart creates a cached snapshot. Customers leave, but the application keeps their old snapshots in a long lived map.
+
+Garbage collection frees unreachable objects. These snapshots are still reachable through the map, so Java correctly keeps them alive.
+
+Check the live heap after collection, request latency and garbage collection activity. Use flight recordings and heap dumps to find the retaining references.
+
+Limit the number of cached entries, expire idle snapshots and invalidate after committed changes. Keep the actual cart in durable storage.
+
+When Asha returns, reload her cart from storage on a cache miss. Never delete the real cart just because a cached copy was evicted.
+
+Repeat the same workload and compare memory, errors and latency. The teaching model shows entry counts, not measured performance.

@@ -1,0 +1,111 @@
+1
+00:00:00,099 --> 00:00:02,259
+Asha adds two products to her cart.
+
+2
+00:00:03,131 --> 00:00:04,502
+In the morning it works.
+
+3
+00:00:05,340 --> 00:00:07,949
+By evening the same action may time out.
+
+4
+00:00:08,799 --> 00:00:09,600
+What changed?
+
+5
+00:00:11,065 --> 00:00:13,589
+Each new cart adds a cached snapshot.
+
+6
+00:00:14,450 --> 00:00:17,241
+Customers leave, but a long lived map still
+
+7
+00:00:17,241 --> 00:00:18,600
+holds their copies.
+
+8
+00:00:19,425 --> 00:00:22,156
+A thread safe map has no automatic size
+
+9
+00:00:22,156 --> 00:00:22,569
+limit.
+
+10
+00:00:24,099 --> 00:00:26,404
+GC frees unreachable objects.
+
+11
+00:00:27,228 --> 00:00:30,068
+The map still holds these copies, so Java
+
+12
+00:00:30,080 --> 00:00:30,772
+keeps them.
+
+13
+00:00:31,609 --> 00:00:34,340
+A different collector cannot remove that reference.
+
+14
+00:00:35,799 --> 00:00:39,500
+Compare post collection live sets under similar workloads.
+
+15
+00:00:40,348 --> 00:00:43,734
+Use flight recordings and heap reference paths to
+
+16
+00:00:43,795 --> 00:00:45,494
+identify the retaining owner.
+
+17
+00:00:46,965 --> 00:00:51,455
+Bound cached entries, expire idle copies, and invalidate
+
+18
+00:00:51,528 --> 00:00:53,070
+after committed updates.
+
+19
+00:00:53,930 --> 00:00:56,600
+Keep small snapshots in the cache and the
+
+20
+00:00:56,600 --> 00:00:58,905
+actual cart in authoritative storage.
+
+21
+00:01:00,465 --> 00:01:03,875
+When Asha returns, reload her saved cart on
+
+22
+00:01:03,912 --> 00:01:04,652
+a cache miss.
+
+23
+00:01:05,512 --> 00:01:09,080
+If storage fails, return a controlled error, never
+
+24
+00:01:09,165 --> 00:01:10,791
+an invented empty cart.
+
+25
+00:01:12,265 --> 00:01:13,491
+Repeat the workload.
+
+26
+00:01:14,363 --> 00:01:18,174
+Compare memory, errors, latency and database load.
+
+27
+00:01:19,048 --> 00:01:22,130
+These teaching entry counts are not measured heap
+
+28
+00:01:22,130 --> 00:01:24,133
+savings or production speedups.

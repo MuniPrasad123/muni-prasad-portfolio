@@ -1,0 +1,107 @@
+[
+  {
+    "start": 0.098541,
+    "end": 0.583957,
+    "text": "GC"
+  },
+  {
+    "start": 0.584,
+    "end": 1.00875,
+    "text": "frees"
+  },
+  {
+    "start": 1.069416,
+    "end": 1.736874,
+    "text": "unreachable"
+  },
+  {
+    "start": 1.797583,
+    "end": 2.404374,
+    "text": "objects"
+  },
+  {
+    "start": 3.228166,
+    "end": 3.313124,
+    "text": "The"
+  },
+  {
+    "start": 3.313125,
+    "end": 3.6165,
+    "text": "map"
+  },
+  {
+    "start": 3.6165,
+    "end": 3.956291,
+    "text": "still"
+  },
+  {
+    "start": 3.956291,
+    "end": 4.356791,
+    "text": "holds"
+  },
+  {
+    "start": 4.356791,
+    "end": 4.684457,
+    "text": "these"
+  },
+  {
+    "start": 4.70875,
+    "end": 5.230583,
+    "text": "copies"
+  },
+  {
+    "start": 5.497583,
+    "end": 5.703874,
+    "text": "so"
+  },
+  {
+    "start": 5.703875,
+    "end": 6.067958,
+    "text": "Java"
+  },
+  {
+    "start": 6.080083,
+    "end": 6.407749,
+    "text": "keeps"
+  },
+  {
+    "start": 6.40775,
+    "end": 6.771833,
+    "text": "them"
+  },
+  {
+    "start": 7.609208,
+    "end": 7.6456239,
+    "text": "A"
+  },
+  {
+    "start": 7.669916,
+    "end": 8.118916,
+    "text": "different"
+  },
+  {
+    "start": 8.118916,
+    "end": 8.555791,
+    "text": "collector"
+  },
+  {
+    "start": 8.555833,
+    "end": 9.004874,
+    "text": "cannot"
+  },
+  {
+    "start": 9.004875,
+    "end": 9.453875,
+    "text": "remove"
+  },
+  {
+    "start": 9.453875,
+    "end": 9.733,
+    "text": "that"
+  },
+  {
+    "start": 9.733,
+    "end": 10.339791,
+    "text": "reference"
+  }
+]

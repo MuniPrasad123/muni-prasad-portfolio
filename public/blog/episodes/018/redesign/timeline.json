@@ -1,0 +1,380 @@
+{
+  "fps": 30,
+  "durationInFrames": 2565,
+  "voice": "en-IN-PrabhatNeural",
+  "scenes": [
+    {
+      "phase": "morning",
+      "label": "THE CUSTOMER PROBLEM",
+      "title": "Two products. A slower cart by evening.",
+      "note": "Asha's cart is small. The service remembers many abandoned copies.",
+      "seconds": 7,
+      "voice": "Asha adds two products to her cart. In the morning it works. By evening the same action may time out. What changed?",
+      "from": 0,
+      "frames": 329,
+      "audio": "blog/episodes/018/redesign/speech/scene-1.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 2.258708,
+          "text": "Asha adds two products to her cart."
+        },
+        {
+          "start": 3.131083,
+          "end": 4.502416,
+          "text": "In the morning it works."
+        },
+        {
+          "start": 5.339791,
+          "end": 7.949041,
+          "text": "By evening the same action may time out."
+        },
+        {
+          "start": 8.798541,
+          "end": 9.599541,
+          "text": "What changed?"
+        }
+      ]
+    },
+    {
+      "phase": "retention",
+      "label": "FOLLOW THE REFERENCE",
+      "title": "Customers leave. Their cached copies stay.",
+      "note": "Live singleton \u2192 map \u2192 cart snapshots",
+      "seconds": 7,
+      "voice": "Each new cart adds a cached snapshot. Customers leave, but a long lived map still holds their copies. A thread safe map has no automatic size limit.",
+      "from": 329,
+      "frames": 391,
+      "audio": "blog/episodes/018/redesign/speech/scene-2.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 2.622791,
+          "text": "Each new cart adds a cached snapshot."
+        },
+        {
+          "start": 3.483,
+          "end": 6.274249,
+          "text": "Customers leave, but a long lived map still"
+        },
+        {
+          "start": 6.274291,
+          "end": 7.6335,
+          "text": "holds their copies."
+        },
+        {
+          "start": 8.45875,
+          "end": 11.189333,
+          "text": "A thread safe map has no automatic size"
+        },
+        {
+          "start": 11.189333,
+          "end": 11.601958,
+          "text": "limit."
+        }
+      ]
+    },
+    {
+      "phase": "gc",
+      "label": "WHY GC CANNOT FIX IT",
+      "title": "Reachable does not mean useful.",
+      "note": "GC can reclaim unreachable objects, not business-obsolete data.",
+      "seconds": 7,
+      "voice": "GC frees unreachable objects. The map still holds these copies, so Java keeps them. A different collector cannot remove that reference.",
+      "from": 720,
+      "frames": 351,
+      "audio": "blog/episodes/018/redesign/speech/scene-3.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 2.404374,
+          "text": "GC frees unreachable objects."
+        },
+        {
+          "start": 3.228166,
+          "end": 6.067958,
+          "text": "The map still holds these copies, so Java"
+        },
+        {
+          "start": 6.080083,
+          "end": 6.771833,
+          "text": "keeps them."
+        },
+        {
+          "start": 7.609208,
+          "end": 10.339791,
+          "text": "A different collector cannot remove that reference."
+        }
+      ]
+    },
+    {
+      "phase": "diagnose",
+      "label": "FIND THE RETAINING OWNER",
+      "title": "Prove retention before changing code.",
+      "note": "Post-GC live set \u00b7 JFR \u00b7 heap reference paths",
+      "seconds": 7,
+      "voice": "Compare post collection live sets under similar workloads. Use flight recordings and heap reference paths to identify the retaining owner.",
+      "from": 1071,
+      "frames": 335,
+      "audio": "blog/episodes/018/redesign/speech/scene-4.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 3.799999,
+          "text": "Compare post collection live sets under similar workloads."
+        },
+        {
+          "start": 4.648041,
+          "end": 8.033958,
+          "text": "Use flight recordings and heap reference paths to"
+        },
+        {
+          "start": 8.094666,
+          "end": 9.793708,
+          "text": "identify the retaining owner."
+        }
+      ]
+    },
+    {
+      "phase": "bounded",
+      "label": "CHANGE THE CACHE LIFECYCLE",
+      "title": "Bound copies. Preserve the real cart.",
+      "note": "Size limit + idle expiry + invalidation after commit",
+      "seconds": 7,
+      "voice": "Bound cached entries, expire idle copies, and invalidate after committed updates. Keep small snapshots in the cache and the actual cart in authoritative storage.",
+      "from": 1406,
+      "frames": 405,
+      "audio": "blog/episodes/018/redesign/speech/scene-5.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 4.588833,
+          "text": "Bound cached entries, expire idle copies, and invalidate"
+        },
+        {
+          "start": 4.661666,
+          "end": 6.202916,
+          "text": "after committed updates."
+        },
+        {
+          "start": 7.063125,
+          "end": 9.733,
+          "text": "Keep small snapshots in the cache and the"
+        },
+        {
+          "start": 9.733,
+          "end": 12.038832,
+          "text": "actual cart in authoritative storage."
+        }
+      ]
+    },
+    {
+      "phase": "reload",
+      "label": "ASHA RETURNS",
+      "title": "Eviction is not cart deletion.",
+      "note": "Cache miss \u2192 authorized store reload \u2192 return the saved cart",
+      "seconds": 7,
+      "voice": "When Asha returns, reload her saved cart on a cache miss. If storage fails, return a controlled error, never an invented empty cart.",
+      "from": 1811,
+      "frames": 354,
+      "audio": "blog/episodes/018/redesign/speech/scene-6.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 3.508708,
+          "text": "When Asha returns, reload her saved cart on"
+        },
+        {
+          "start": 3.545125,
+          "end": 4.285458,
+          "text": "a cache miss."
+        },
+        {
+          "start": 5.145625,
+          "end": 8.713583,
+          "text": "If storage fails, return a controlled error, never"
+        },
+        {
+          "start": 8.798541,
+          "end": 10.424791,
+          "text": "an invented empty cart."
+        }
+      ]
+    },
+    {
+      "phase": "validate",
+      "label": "MEASURE THE CUSTOMER OUTCOME",
+      "title": "Same workload. Evidence before promises.",
+      "note": "Entry counts are a teaching model, not latency or heap measurements.",
+      "seconds": 7,
+      "voice": "Repeat the workload. Compare memory, errors, latency and database load. These teaching entry counts are not measured heap savings or production speedups.",
+      "from": 2165,
+      "frames": 400,
+      "audio": "blog/episodes/018/redesign/speech/scene-7.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 1.324291,
+          "text": "Repeat the workload."
+        },
+        {
+          "start": 2.196583,
+          "end": 6.007291,
+          "text": "Compare memory, errors, latency and database load."
+        },
+        {
+          "start": 6.881083,
+          "end": 9.963582,
+          "text": "These teaching entry counts are not measured heap"
+        },
+        {
+          "start": 9.963583,
+          "end": 11.965999,
+          "text": "savings or production speedups."
+        }
+      ]
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.098541,
+      "end": 2.258708,
+      "text": "Asha adds two products to her cart."
+    },
+    {
+      "start": 3.131083,
+      "end": 4.502416,
+      "text": "In the morning it works."
+    },
+    {
+      "start": 5.339791,
+      "end": 7.949041,
+      "text": "By evening the same action may time out."
+    },
+    {
+      "start": 8.798541,
+      "end": 9.599541,
+      "text": "What changed?"
+    },
+    {
+      "start": 11.065207666666668,
+      "end": 13.589457666666666,
+      "text": "Each new cart adds a cached snapshot."
+    },
+    {
+      "start": 14.449666666666667,
+      "end": 17.240915666666666,
+      "text": "Customers leave, but a long lived map still"
+    },
+    {
+      "start": 17.240957666666667,
+      "end": 18.600166666666667,
+      "text": "holds their copies."
+    },
+    {
+      "start": 19.425416666666667,
+      "end": 22.155999666666666,
+      "text": "A thread safe map has no automatic size"
+    },
+    {
+      "start": 22.155999666666666,
+      "end": 22.568624666666665,
+      "text": "limit."
+    },
+    {
+      "start": 24.098541,
+      "end": 26.404374,
+      "text": "GC frees unreachable objects."
+    },
+    {
+      "start": 27.228166,
+      "end": 30.067958,
+      "text": "The map still holds these copies, so Java"
+    },
+    {
+      "start": 30.080083000000002,
+      "end": 30.771833,
+      "text": "keeps them."
+    },
+    {
+      "start": 31.609208,
+      "end": 34.339791,
+      "text": "A different collector cannot remove that reference."
+    },
+    {
+      "start": 35.798541,
+      "end": 39.499999,
+      "text": "Compare post collection live sets under similar workloads."
+    },
+    {
+      "start": 40.348041,
+      "end": 43.733958,
+      "text": "Use flight recordings and heap reference paths to"
+    },
+    {
+      "start": 43.79466600000001,
+      "end": 45.493708000000005,
+      "text": "identify the retaining owner."
+    },
+    {
+      "start": 46.965207666666664,
+      "end": 51.45549966666667,
+      "text": "Bound cached entries, expire idle copies, and invalidate"
+    },
+    {
+      "start": 51.52833266666667,
+      "end": 53.06958266666667,
+      "text": "after committed updates."
+    },
+    {
+      "start": 53.92979166666667,
+      "end": 56.599666666666664,
+      "text": "Keep small snapshots in the cache and the"
+    },
+    {
+      "start": 56.599666666666664,
+      "end": 58.90549866666667,
+      "text": "actual cart in authoritative storage."
+    },
+    {
+      "start": 60.465207666666664,
+      "end": 63.875374666666666,
+      "text": "When Asha returns, reload her saved cart on"
+    },
+    {
+      "start": 63.911791666666666,
+      "end": 64.65212466666667,
+      "text": "a cache miss."
+    },
+    {
+      "start": 65.51229166666667,
+      "end": 69.08024966666667,
+      "text": "If storage fails, return a controlled error, never"
+    },
+    {
+      "start": 69.16520766666667,
+      "end": 70.79145766666667,
+      "text": "an invented empty cart."
+    },
+    {
+      "start": 72.26520766666667,
+      "end": 73.49095766666667,
+      "text": "Repeat the workload."
+    },
+    {
+      "start": 74.36324966666668,
+      "end": 78.17395766666667,
+      "text": "Compare memory, errors, latency and database load."
+    },
+    {
+      "start": 79.04774966666668,
+      "end": 82.13024866666667,
+      "text": "These teaching entry counts are not measured heap"
+    },
+    {
+      "start": 82.13024966666667,
+      "end": 84.13266566666667,
+      "text": "savings or production speedups."
+    }
+  ]
+}

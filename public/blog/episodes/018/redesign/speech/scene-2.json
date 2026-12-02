@@ -1,0 +1,137 @@
+[
+  {
+    "start": 0.098541,
+    "end": 0.353416,
+    "text": "Each"
+  },
+  {
+    "start": 0.389791,
+    "end": 0.608249,
+    "text": "new"
+  },
+  {
+    "start": 0.632541,
+    "end": 1.008749,
+    "text": "cart"
+  },
+  {
+    "start": 1.081541,
+    "end": 1.397082,
+    "text": "adds"
+  },
+  {
+    "start": 1.4335,
+    "end": 1.506291,
+    "text": "a"
+  },
+  {
+    "start": 1.506291,
+    "end": 1.858249,
+    "text": "cached"
+  },
+  {
+    "start": 1.918916,
+    "end": 2.622791,
+    "text": "snapshot"
+  },
+  {
+    "start": 3.483,
+    "end": 4.029125,
+    "text": "Customers"
+  },
+  {
+    "start": 4.029125,
+    "end": 4.368916,
+    "text": "leave"
+  },
+  {
+    "start": 4.648041,
+    "end": 4.854332,
+    "text": "but"
+  },
+  {
+    "start": 4.878625,
+    "end": 4.9271659,
+    "text": "a"
+  },
+  {
+    "start": 4.927166,
+    "end": 5.279124,
+    "text": "long"
+  },
+  {
+    "start": 5.279125,
+    "end": 5.582541,
+    "text": "lived"
+  },
+  {
+    "start": 5.618916,
+    "end": 5.934457,
+    "text": "map"
+  },
+  {
+    "start": 5.934458,
+    "end": 6.274249,
+    "text": "still"
+  },
+  {
+    "start": 6.274291,
+    "end": 6.674791,
+    "text": "holds"
+  },
+  {
+    "start": 6.723291,
+    "end": 7.050957,
+    "text": "their"
+  },
+  {
+    "start": 7.07525,
+    "end": 7.6335,
+    "text": "copies"
+  },
+  {
+    "start": 8.45875,
+    "end": 8.519416,
+    "text": "A"
+  },
+  {
+    "start": 8.519416,
+    "end": 8.895624,
+    "text": "thread"
+  },
+  {
+    "start": 8.895625,
+    "end": 9.271833,
+    "text": "safe"
+  },
+  {
+    "start": 9.271833,
+    "end": 9.635916,
+    "text": "map"
+  },
+  {
+    "start": 9.635916,
+    "end": 9.939332,
+    "text": "has"
+  },
+  {
+    "start": 9.939333,
+    "end": 10.157791,
+    "text": "no"
+  },
+  {
+    "start": 10.218458,
+    "end": 10.813124,
+    "text": "automatic"
+  },
+  {
+    "start": 10.813125,
+    "end": 11.189333,
+    "text": "size"
+  },
+  {
+    "start": 11.189333,
+    "end": 11.601958,
+    "text": "limit"
+  }
+]

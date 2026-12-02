@@ -1,0 +1,10 @@
+flowchart TD
+ A[Shopper] --> B[Cart API: authenticate and authorize]
+ B --> C{Bounded local cache}
+ C -->|Hit| D[Immutable snapshot]
+ C -->|Miss| E[(Authoritative cart store)]
+ E -->|Reload| C
+ B -->|Update| E
+ E -->|After commit| F[Invalidate cached snapshot]
+ F --> C
+ D --> G[Return cart; revalidate price and stock at checkout]

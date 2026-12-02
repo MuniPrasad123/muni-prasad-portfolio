@@ -1,0 +1,122 @@
+[
+  {
+    "start": 0.098541,
+    "end": 0.438332,
+    "text": "Bound"
+  },
+  {
+    "start": 0.438333,
+    "end": 0.802416,
+    "text": "cached"
+  },
+  {
+    "start": 0.887375,
+    "end": 1.4335,
+    "text": "entries"
+  },
+  {
+    "start": 1.72475,
+    "end": 2.307291,
+    "text": "expire"
+  },
+  {
+    "start": 2.380083,
+    "end": 2.719874,
+    "text": "idle"
+  },
+  {
+    "start": 2.719916,
+    "end": 3.278166,
+    "text": "copies"
+  },
+  {
+    "start": 3.605833,
+    "end": 3.824291,
+    "text": "and"
+  },
+  {
+    "start": 3.897083,
+    "end": 4.588833,
+    "text": "invalidate"
+  },
+  {
+    "start": 4.661666,
+    "end": 5.074291,
+    "text": "after"
+  },
+  {
+    "start": 5.110666,
+    "end": 5.559707,
+    "text": "committed"
+  },
+  {
+    "start": 5.620375,
+    "end": 6.202916,
+    "text": "updates"
+  },
+  {
+    "start": 7.063125,
+    "end": 7.305833,
+    "text": "Keep"
+  },
+  {
+    "start": 7.305833,
+    "end": 7.706291,
+    "text": "small"
+  },
+  {
+    "start": 7.706291,
+    "end": 8.422291,
+    "text": "snapshots"
+  },
+  {
+    "start": 8.495166,
+    "end": 8.592249,
+    "text": "in"
+  },
+  {
+    "start": 8.604375,
+    "end": 8.725708,
+    "text": "the"
+  },
+  {
+    "start": 8.725708,
+    "end": 9.186874,
+    "text": "cache"
+  },
+  {
+    "start": 9.344666,
+    "end": 9.526707,
+    "text": "and"
+  },
+  {
+    "start": 9.57525,
+    "end": 9.733,
+    "text": "the"
+  },
+  {
+    "start": 9.733,
+    "end": 10.182041,
+    "text": "actual"
+  },
+  {
+    "start": 10.182041,
+    "end": 10.570374,
+    "text": "cart"
+  },
+  {
+    "start": 10.643208,
+    "end": 10.788833,
+    "text": "in"
+  },
+  {
+    "start": 10.837375,
+    "end": 11.553375,
+    "text": "authoritative"
+  },
+  {
+    "start": 11.553416,
+    "end": 12.038832,
+    "text": "storage"
+  }
+]

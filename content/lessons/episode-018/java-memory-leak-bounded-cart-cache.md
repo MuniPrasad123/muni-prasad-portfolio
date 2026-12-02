@@ -1,6 +1,6 @@
 ---
-title: "Java Memory Leaks: Finding Retained Cart Sessions and Bounding Cache Growth"
-description: "Checkout slows again after every restart because a long-lived map keeps retaining abandoned cart sessions."
+title: "Java Memory Leaks in Spring Boot: Why Cart Updates Slow Down Over Time"
+description: "Asha has two products, but the service retains abandoned cart copies all day. Follow the reference chain, bound cache retention and recover the saved cart safely."
 slug: "java-memory-leak-bounded-cart-cache"
 folder: "Java & JVM reliability"
 date: "2026-11-14"
@@ -11,113 +11,89 @@ draft: false
 sample: false
 level: "Architecture in Motion · Episode 018"
 lab: "/blog/episodes/018/lab.html"
-overview: {"problem":"Checkout slows again after every restart because a long-lived map keeps retaining abandoned cart sessions.","solution":"Prove unwanted retention through root paths, then bound cache size and lifetime while keeping orders durable.","note":"Illustrative system · animated browser lesson; no rendered MP4 supplied"}
+overview: {"problem": "Cart updates work in the morning but may slow down as abandoned copies accumulate in a long-lived map.", "solution": "Prove unwanted retention, bound disposable copies and recover the original cart from authoritative storage.", "note": "Illustrative entry counts, not a real JVM or production benchmark."}
+updated: "2026-12-02"
+video: "/blog/episodes/018/redesign/lesson.mp4"
+videoPoster: "/blog/episodes/018/redesign/poster.png"
+videoCaptions: "/blog/episodes/018/redesign/captions.vtt"
+videoCaption: "Indian male English neural narration · synchronized visible captions · illustrative model"
+videoSummary: "Asha has two products, but the service keeps many abandoned cart copies reachable. Follow the reference chain, bound retention and recover her saved cart on a cache miss. Eviction is not cart deletion."
+videoChapters: [{"time": 0.0, "label": "Customer problem"}, {"time": 10.966666666666667, "label": "Retained copies"}, {"time": 24.0, "label": "Why GC keeps them"}, {"time": 35.7, "label": "Find the owner"}, {"time": 46.86666666666667, "label": "Bound the cache"}, {"time": 60.36666666666667, "label": "Reload the real cart"}, {"time": 72.16666666666667, "label": "Validate the change"}]
 ---
 
-## Start with the customer
 
-Checkout gets slower over the day. Old cart snapshots stay reachable in a growing cache, so garbage collection cannot reclaim them.
+Asha adds two products to her cart. In the morning, the page responds normally. By evening, the same action shows a spinner and occasionally fails. Restarting the application temporarily helps. Why does the service deteriorate even when her cart has only two products?
 
-**Normal behavior:** Disposable cart snapshots stop being retained when no longer needed. A cache miss can recover from authoritative data without losing committed orders.
+This is an illustrative teaching scenario, not a claim about an actual production incident. Watch the video first, then reproduce the problem in the incident simulator. The counts in the animation are modeled; the Java lab checks entry counts, not latency or heap size.
 
-**What protects the customer:** Prove unwanted retention through root paths, then bound cache size and lifetime while keeping orders durable.
+## What you will learn
+Understand heap memory, references, garbage collection, unwanted retention, diagnosis with JFR and heap dumps, bounded caching, expiration, durable cart recovery, and production validation.
 
-This is an illustrative engineering incident, not an employer case study or a performance benchmark. The article, comparison lab, and any supplied video explain the same core failure.
+## Which feature helps here?
 
-## Follow the incident yourself
+This is an application lifecycle fix, not a new Java 21 collector feature. Java 21 supports the GC and JFR tools used in the diagnosis, but changing collector cannot break a live map reference. The runnable lab uses standard Java 17+ collections; the Spring integration uses Caffeine size and expiry policies.
 
-[Open the interactive lab](#interactive-lab). Choose **Unbounded retention** and predict the outcome before each step. The unsafe and protected paths receive the same situation.
+## 1. Start with a simple mental model
+Imagine a shop with a shelf of photocopies of customer carts. The original carts are in a secure store. Keeping recent copies nearby is useful; keeping every copy forever eventually consumes the entire shelf. The Java heap is memory for objects. A cache is a collection of references to reusable objects. Garbage collection frees unreachable objects, not objects that the business has stopped needing.
 
-1. **Requests add unique cart snapshots.** The sliders model entry counts only. They do not calculate heap bytes, pause duration, or checkout latency. Protected outcome: Retains at most the configured capacity.
-2. **Sessions finish but the static map still refers to them.** A concurrent collection can be thread-safe and still retain obsolete data indefinitely. Protected outcome: Evicted entries can become unreachable.
-3. **GC runs.** GC correctly preserves reachable objects. Changing collector cannot repair a lifecycle bug. Protected outcome: Unreferenced values can be reclaimed.
-4. **The application handles an evicted cart.** Capacity and TTL can evict active data. Recover gracefully from durable state; a cache is not the order database. Protected outcome: Bounded retention and safe recovery.
-
-Then choose **Heap growth without a leak** to test a different cause or a healthy/control path. Previous revisits the teaching state; Reset starts the experiment again. Autoplay and visual motion have separate pause controls.
-
-## Watch the animated walkthrough
-
-Use Auto-play in the interactive lab to follow the failure and recovery, or advance one event at a time. A narrated video is not available for this episode.
-
-**Hook:** At 9 AM, checkout responds normally. By lunchtime, customers see spinning buttons and timeouts. Restarting the service restores speed—until it happens again. What if the database is healthy, but the Java heap keeps retaining abandoned checkout sessions?
-
-## The real customer problem
-During a promotional sale, customers see slow cart updates, delayed payment confirmation, and intermittent HTTP 503 responses. They retry because they cannot tell whether the first request succeeded. These are illustrative symptoms, not observations from a real incident.
-
-## What is a memory leak in Java?
-A Java memory leak is *unwanted retention*: objects remain reachable from GC roots even though the application no longer needs them. Garbage collection correctly preserves reachable objects; it cannot infer business usefulness. A static map holding cart sessions forever is a common example. A rising heap alone is not proof: healthy caches and allocation bursts can also grow usage.
-
-## Request and failure path
-1. Client sends cart update through API gateway to Spring Boot checkout service.
-2. A session-tracking component inserts the customer's cart snapshot into a process-wide map.
-3. The map never evicts entries. The objects remain strongly reachable after sessions expire.
-4. Old-generation occupancy rises, GC frequency and CPU pressure may rise, and eventually allocation can fail with OutOfMemoryError.
-5. The gateway reports slow responses or 5xx; customer retries risk duplicated business actions unless checkout has durable idempotency.
-
-## Investigation before changing code
-* Record heap usage *after GC*, allocation rate, GC pauses, live threads, RSS, and checkout p95/p99 over time. Correlation is evidence, not proof.
-* Enable Java Flight Recorder in a controlled environment; capture `jcmd <pid> GC.heap_dump /secure/path/heap.hprof` when permitted. Heap dumps can contain credentials and personal data; encrypt, restrict access, and apply retention policies.
-* Compare dominator trees and retained sizes across two dumps; find which GC roots keep cart objects alive.
-* Use a controlled load test with bounded requests; measure retained objects after explicit workload completion, not fabricated latency numbers.
-* Examine alternatives: direct/native memory, Metaspace, thread stacks, connection pools, caches, and Kubernetes memory limits.
-
-## Before: an unbounded retention bug
-```java
-private static final Map<String, CartSnapshot> SESSIONS = new ConcurrentHashMap<>();
-public void remember(String id, CartSnapshot cart) { SESSIONS.put(id, cart); }
-```
-This thread-safe map prevents races but does not solve retention; it is not a production session store.
-
-## After: bounded and expiring cache
-The runnable Java 21 example in [RetentionLab.java](/blog/episodes/018/examples/RetentionLab.java) implements a size-bounded map for demonstration (TTL is shown separately in the Caffeine example). In Spring Boot, use a maintained cache library such as Caffeine with `maximumSize` and `expireAfterAccess`, or use Redis with explicit TTL for cross-instance session data. Never store payment secrets or sensitive card data in a session cache.
+## 2. Reproduce the problem
+A shopper calls the cart API. It loads a snapshot and saves it in a singleton map. Another shopper arrives and gets a new key. The first shopper leaves, but the singleton still references the old snapshot. Over hours of unique cart IDs, the map keeps growing. Repeated updates to the same key alone do not necessarily increase map cardinality.
 
 ```java
-@Bean
-Cache<String, CartSnapshot> cartCache() {
-    return Caffeine.newBuilder()
-        .maximumSize(10_000)
-        .expireAfterAccess(Duration.ofMinutes(20))
-        .recordStats()
-        .build();
+private final Map<String, CartSnapshot> snapshots = new ConcurrentHashMap<>();
+void remember(String cartId, CartSnapshot snapshot) {
+    snapshots.put(cartId, snapshot);
 }
 ```
-Add the `com.github.ben-manes.caffeine:caffeine` dependency when using this Spring configuration. Cache expiry is not a replacement for persistent order state, distributed coordination, or payment idempotency.
 
-## Trade-offs, scale and resilience
-A local cache is fast but per-instance; requests routed to another pod may miss. Redis offers shared state but adds network latency and an operational dependency. TTL and size limits prevent indefinite retention but may evict active carts; design graceful misses and persistent cart recovery. Avoid unbounded cardinality in metric labels and logs. Alert on *post-GC live-set growth*, sustained GC overhead, OOM restarts, and customer latency. Set heap and container limits together, leaving native-memory headroom.
+`ConcurrentHashMap` coordinates concurrent access; it has no automatic size cap or TTL. A live singleton holds the map, the map holds entries, and entries hold snapshots. GC sees a reachable chain and preserves it. The root may be a static field, a live thread or another long-lived reference. More retained data can increase GC work and reduce allocation headroom; a timeout or OOM is possible, not inevitable. A rising heap graph by itself is not proof of a leak.
 
-## Security and validation
-Restrict heap dump access; sanitize logs; protect session identifiers; avoid secrets in caches. Test expiry, capacity, concurrency, multi-pod behavior, graceful cache misses, and duplicate checkout submissions. Confirm improvement using the same workload and heap/JFR analysis; do not declare success based on a single restart.
+## 3. Architecture before and after
+Before: shopper → gateway → cart API → ever-growing map → heap pressure → possible latency or restart. After: shopper → authorized API → bounded cache → hit or reload from authoritative store → return snapshot. Writes commit to the store first and then invalidate cached copies. Checkout independently validates stock, price and payment state. The simulator shows the same reference chain and recovery path. The [architecture source](/blog/episodes/018/redesign/architecture.mmd) describes the responsibilities.
 
-## Common pitfalls
-* Calling every rising heap chart a leak.
-* Increasing `-Xmx` indefinitely instead of finding retention roots.
-* Treating `ConcurrentHashMap` as a bounded cache.
-* Assuming a GC change repairs an application-level leak.
-* Using `System.gc()` as a production fix.
+## 4. Diagnose with evidence
+Compare post-GC live-set trends during comparable workload phases; collect allocation rate, GC pause and CPU metrics, RSS, restart reason and endpoint p95/p99. Check for alternative causes such as slow dependencies, direct buffers, native allocations and thread stacks. Run `jcmd <pid> GC.class_histogram` in an approved environment; histogram counts identify candidates, not reference owners. Record JFR using `jcmd <pid> JFR.start name=cart settings=profile duration=60s filename=/secure/cart.jfr`. For suspected retention, capture controlled heap dumps using `jcmd <pid> GC.heap_dump /secure/cart.hprof`; check disk capacity and operational impact first. Inspect dominator tree and paths to GC roots in Eclipse MAT. Compare retained sizes, not merely shallow object size. Dumps can contain sensitive customer data: restrict access, encrypt and delete according to policy. Never publish production dumps.
 
-## Interview Q&A
-**Q: Why doesn't GC remove unused cart sessions?** Because a static map still strongly references them.
-**Q: What is retained size?** The memory that becomes reclaimable if an object and its exclusively dominated objects become unreachable.
-**Q: Heap leak or native leak?** Heap dumps primarily explain Java heap retention; compare process RSS and native memory tracking for off-heap growth.
-**Q: Why not simply restart?** Restart temporarily releases retained memory but does not repair the underlying lifecycle bug.
-**Q: Which customer metric matters?** Checkout success rate and tail latency, correlated with heap and GC telemetry.
+## 5. Implement the fix
+Use Caffeine maximumSize and expireAfterAccess. The [Spring/Caffeine fragment](/blog/episodes/018/examples/SpringCartCache.java.txt) shows a 10,000-entry cap and 20-minute idle expiry as illustrative starting values, not recommended universal defaults. Add the Caffeine dependency using your Spring Boot dependency management. Authorize before fetching cache entries; keys include tenant and cart identity. Cache only small immutable DTOs, never entire session graphs, payment secrets or mutable entities. Size is a count, not a byte limit; consider maximumWeight and a defensible weight estimator when values vary widely. Expiry and eviction maintenance may be asynchronous in Caffeine, so do not treat the configured count as a strict instantaneous physical heap bound. TTL alone allows large bursts, and repeatedly accessed entries can remain live. A size cap complements expiry.
 
-## Three hands-on exercises
-1. Run `RetentionLab.java` and compare bounded vs unbounded entries after 20,000 insertions.
-2. Add a TTL expiration test with a fake clock, and prove stale entries disappear without sleeping.
-3. Design a two-pod checkout where cache eviction cannot lose committed orders or duplicate payment capture.
+Cache eviction is not cart deletion. On a miss, reload from persistent storage. If storage fails, return a controlled retryable error rather than inventing an empty cart. Updates must invalidate after commit; a concurrent stale load can race invalidation. For strong consistency, use version checks or bypass cache for critical reads; across pods use durable invalidation/versioning and define acceptable staleness. Do not rely on local cache for distributed session truth. Payment retries require durable idempotency separately.
 
-## Key takeaway
-**Garbage collection reclaims unreachable memory, not business-obsolete objects.** Diagnose retained references, bound cache lifetimes, and validate customer outcomes under controlled load.
+## 6. Runnable lab
+Download [RetentionLab.java](/blog/episodes/018/examples/RetentionLab.java), run `javac --release 17 -d out RetentionLab.java`, then `java -cp out RetentionLab`. This demonstration uses a synchronized LRU map and explicit fake time, not Caffeine. The mock authoritative store is deliberately in memory; it is not a production storage implementation or an isolated heap benchmark. It inserts 20,000 unique cart IDs, checks the unbounded map retains 20,000 entries while the teaching cache retains 100, advances time, reloads an evicted cart and validates update invalidation. The integration reruns this Java lab locally; see the verification note below for its scope. For production tests use separate JVMs, realistic bounded payloads, persistent storage and the same load profile before/after.
 
-## Teaching source files
+### Why the examples use different capacities
 
-- [RetentionLab.java](/blog/episodes/018/examples/RetentionLab.java)
+| Example | Capacity | Purpose |
+| --- | --- | --- |
+| Visual story and simulator | 8 cached copies | Show thirty reachable copies becoming a bounded population |
+| Runnable Java teaching map | 100 cached copies | Check 20,000 distinct keys, expiry and reload without a framework |
+| Spring/Caffeine fragment | 10,000 entries, 20-minute idle expiry | Illustrate configuration to size and validate for a real workload |
 
-These are supplied teaching examples, not a complete deployable checkout service. They have not been executed as JVM or database tests in this integration. Read their dependencies and limits before running them in an isolated environment.
+These are distinct teaching scales, not interchangeable heap or performance measurements. The mock authoritative store in the Java lab also retains records; it deliberately prevents this exercise from being an isolated heap-memory benchmark. The Java checks include exact-TTL reload, repeated writes to one key and missing-cart handling. The Caffeine integration fragment is not compiled or integration-tested here.
 
-## Primary references used for this lesson
+## 7. Validate and roll out
+Use JMeter in staging to exercise unique cart IDs, repeat visits, writes and cache misses. Ramp traffic, hold steady, stop arrivals and observe recovery; compare post-GC live set, GC overhead, p95/p99, success rate, hit ratio, eviction count, DB load and RSS. Verify logout/revisit, two pods, store failure, tenant isolation and stale-load races. Avoid cart-ID metric labels. Choose heap/container limits with native headroom. Canary rollout; monitor miss storms and revert safely if backend load rises. Larger heaps or a different collector may buy time but do not repair a retention root. Restart is mitigation, not resolution.
 
-- [Reference 1](https://docs.oracle.com/en/java/javase/21/troubleshoot/troubleshooting-memory-leaks.html)
-- [Reference 2](https://github.com/ben-manes/caffeine/wiki/Eviction)
+## 8. Trade-offs
+Local cache avoids network round trips but duplicates entries per pod. A shared Redis cache supports cross-pod access but introduces network and availability dependencies and still needs memory/TTL policies. No cache is preferable for low reuse or strict freshness when store capacity permits. Bounded caches can increase misses; protect storage with bounded concurrency and request coalescing where appropriate. Do not promise latency improvements until measured.
+
+## 9. Exercises
+1. Run the lab with 200 unique IDs and capacity 10. Predict retained entries.
+2. Add an expiry test at exactly TTL and verify reload from the store.
+3. Design a multi-pod stale-load race test and a version-aware invalidation strategy.
+
+Solutions: 1: 200 versus 10. 2: advance fake time to last access + TTL, assert expiry and reload. 3: pause a load of version 1, commit version 2, invalidate, release old load; reject or bypass stale version using authoritative version semantics. Test missed invalidation and recovery.
+
+## 10. Interview Q&A
+Why can Java leak memory with GC? Reachable but obsolete objects remain live. Is a thread-safe map a cache? Not necessarily; concurrency safety is separate from lifecycle. Does TTL bound peak memory? No. Does eviction delete a cart? Not if cache and authoritative storage are separated. Is retained size the same as shallow size? No; retained size includes exclusively dominated objects. Can increasing heap fix this leak? It can delay failure but leaves retention unchanged. How do you distinguish heap and native leaks? Compare heap live set with RSS and native-memory evidence.
+
+**Takeaway:** A cache should remember useful data, not every customer forever. Bound retention, preserve durable cart state, and validate the customer outcome.
+
+
+## Additional pitfalls and primary references
+
+Do not call every rising heap a leak, use `System.gc()` as a production repair, or assume a thread-safe collection manages business expiry. Larger heaps and restarts can temporarily mitigate symptoms without releasing the retaining root.
+
+- [Oracle JDK 21: troubleshooting memory leaks](https://docs.oracle.com/en/java/javase/21/troubleshoot/troubleshooting-memory-leaks.html)
+- [Caffeine eviction and expiration policies](https://github.com/ben-manes/caffeine/wiki/Eviction)

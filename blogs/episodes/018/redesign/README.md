@@ -1,0 +1,2 @@
+# Episode 018 redesign
+Open index.html after extracting the whole archive. Read ARTICLE.md and CODEX_PUBLISHING_PROMPT.md. lesson.mp4 is a synthetic narrated preview; captions are also provided. Java lab uses standard Java 17+; Spring fragment requires Spring Boot and Caffeine and is not compiled here. No deployment or production benchmarks. The original archived Episode 018 article was inspected; live page could not be fetched. The reference Episode 009 page was inspected for layout.

@@ -1,0 +1,23 @@
+Duration 66.83333333333333
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 540,
+            "height": 960,
+            "duration": "66.833333"
+        },
+        {
+            "codec_type": "audio",
+            "duration": "66.833016"
+        }
+    ]
+}
+[Parsed_volumedetect_0 @ 0x7f5d90002400] mean_volume: -21.9 dB
+[Parsed_volumedetect_0 @ 0x7f5d90002400] max_volume: -0.7 dB

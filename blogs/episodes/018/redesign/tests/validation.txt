@@ -1,0 +1,4 @@
+Unbounded entries: 20000; bounded entries: 100
+PASS: expiry, durable reload and invalidation (mock store; no heap benchmark)
+
+Browser execution and Spring/Caffeine integration not tested. No production heap measurements.

@@ -1,0 +1,112 @@
+[
+  {
+    "start": 0.098541,
+    "end": 0.511166,
+    "text": "Repeat"
+  },
+  {
+    "start": 0.523291,
+    "end": 0.681041,
+    "text": "the"
+  },
+  {
+    "start": 0.681083,
+    "end": 1.324291,
+    "text": "workload"
+  },
+  {
+    "start": 2.196583,
+    "end": 2.669874,
+    "text": "Compare"
+  },
+  {
+    "start": 2.669916,
+    "end": 3.191749,
+    "text": "memory"
+  },
+  {
+    "start": 3.398041,
+    "end": 3.847082,
+    "text": "errors"
+  },
+  {
+    "start": 4.053416,
+    "end": 4.720874,
+    "text": "latency"
+  },
+  {
+    "start": 4.793708,
+    "end": 5.036416,
+    "text": "and"
+  },
+  {
+    "start": 5.036416,
+    "end": 5.643207,
+    "text": "database"
+  },
+  {
+    "start": 5.643208,
+    "end": 6.007291,
+    "text": "load"
+  },
+  {
+    "start": 6.881083,
+    "end": 7.245124,
+    "text": "These"
+  },
+  {
+    "start": 7.245125,
+    "end": 7.742708,
+    "text": "teaching"
+  },
+  {
+    "start": 7.803416,
+    "end": 8.118916,
+    "text": "entry"
+  },
+  {
+    "start": 8.118916,
+    "end": 8.543666,
+    "text": "counts"
+  },
+  {
+    "start": 8.6165,
+    "end": 8.834958,
+    "text": "are"
+  },
+  {
+    "start": 8.834958,
+    "end": 9.138333,
+    "text": "not"
+  },
+  {
+    "start": 9.138333,
+    "end": 9.648041,
+    "text": "measured"
+  },
+  {
+    "start": 9.648041,
+    "end": 9.963582,
+    "text": "heap"
+  },
+  {
+    "start": 9.963583,
+    "end": 10.485416,
+    "text": "savings"
+  },
+  {
+    "start": 10.594666,
+    "end": 10.788832,
+    "text": "or"
+  },
+  {
+    "start": 10.788833,
+    "end": 11.359208,
+    "text": "production"
+  },
+  {
+    "start": 11.359208,
+    "end": 11.965999,
+    "text": "speedups"
+  }
+]
