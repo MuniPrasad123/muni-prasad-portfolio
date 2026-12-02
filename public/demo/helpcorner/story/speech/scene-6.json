@@ -1,0 +1,132 @@
+[
+  {
+    "start": 0.098541,
+    "end": 0.244166,
+    "text": "I"
+  },
+  {
+    "start": 0.244166,
+    "end": 0.535416,
+    "text": "built"
+  },
+  {
+    "start": 0.596125,
+    "end": 1.057291,
+    "text": "Java"
+  },
+  {
+    "start": 1.117958,
+    "end": 1.348541,
+    "text": "and"
+  },
+  {
+    "start": 1.348541,
+    "end": 1.761166,
+    "text": "Spring"
+  },
+  {
+    "start": 1.761166,
+    "end": 2.052416,
+    "text": "Boot"
+  },
+  {
+    "start": 2.088833,
+    "end": 2.707749,
+    "text": "workflow"
+  },
+  {
+    "start": 2.780583,
+    "end": 3.460208,
+    "text": "APIs"
+  },
+  {
+    "start": 3.581541,
+    "end": 3.812124,
+    "text": "for"
+  },
+  {
+    "start": 3.812125,
+    "end": 3.921333,
+    "text": "the"
+  },
+  {
+    "start": 3.921375,
+    "end": 4.382541,
+    "text": "Flutter"
+  },
+  {
+    "start": 4.431083,
+    "end": 4.770874,
+    "text": "app"
+  },
+  {
+    "start": 5.618916,
+    "end": 6.334916,
+    "text": "MongoDB"
+  },
+  {
+    "start": 6.334958,
+    "end": 6.808249,
+    "text": "stores"
+  },
+  {
+    "start": 6.844666,
+    "end": 7.317957,
+    "text": "backend"
+  },
+  {
+    "start": 7.317958,
+    "end": 7.924749,
+    "text": "records"
+  },
+  {
+    "start": 8.762125,
+    "end": 9.320375,
+    "text": "SQS"
+  },
+  {
+    "start": 9.320375,
+    "end": 9.660166,
+    "text": "queues"
+  },
+  {
+    "start": 9.660208,
+    "end": 10.218458,
+    "text": "background"
+  },
+  {
+    "start": 10.218458,
+    "end": 10.618958,
+    "text": "work"
+  },
+  {
+    "start": 11.007291,
+    "end": 11.322832,
+    "text": "while"
+  },
+  {
+    "start": 11.322833,
+    "end": 12.038833,
+    "text": "Firebase"
+  },
+  {
+    "start": 12.184458,
+    "end": 12.427166,
+    "text": "and"
+  },
+  {
+    "start": 12.427166,
+    "end": 12.839791,
+    "text": "Twilio"
+  },
+  {
+    "start": 12.839791,
+    "end": 13.276666,
+    "text": "deliver"
+  },
+  {
+    "start": 13.3495,
+    "end": 13.919875,
+    "text": "updates"
+  }
+]

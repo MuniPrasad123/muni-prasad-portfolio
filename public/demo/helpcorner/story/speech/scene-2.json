@@ -1,0 +1,122 @@
+[
+  {
+    "start": 0.098541,
+    "end": 0.741749,
+    "text": "HelpCorner"
+  },
+  {
+    "start": 0.74175,
+    "end": 1.215041,
+    "text": "connects"
+  },
+  {
+    "start": 1.215041,
+    "end": 1.579124,
+    "text": "them"
+  },
+  {
+    "start": 2.402916,
+    "end": 2.487874,
+    "text": "The"
+  },
+  {
+    "start": 2.487875,
+    "end": 2.876208,
+    "text": "donor"
+  },
+  {
+    "start": 2.876208,
+    "end": 3.555833,
+    "text": "registers"
+  },
+  {
+    "start": 3.604375,
+    "end": 3.871375,
+    "text": "through"
+  },
+  {
+    "start": 3.871375,
+    "end": 4.502458,
+    "text": "Firebase"
+  },
+  {
+    "start": 4.563125,
+    "end": 5.412625,
+    "text": "Authentication"
+  },
+  {
+    "start": 5.764583,
+    "end": 6.189333,
+    "text": "creates"
+  },
+  {
+    "start": 6.262125,
+    "end": 6.347083,
+    "text": "a"
+  },
+  {
+    "start": 6.347083,
+    "end": 6.965999,
+    "text": "Firestore"
+  },
+  {
+    "start": 6.966,
+    "end": 7.597083,
+    "text": "profile"
+  },
+  {
+    "start": 7.742708,
+    "end": 7.961166,
+    "text": "and"
+  },
+  {
+    "start": 7.961166,
+    "end": 8.434457,
+    "text": "pledges"
+  },
+  {
+    "start": 8.434458,
+    "end": 9.150458,
+    "text": "resources"
+  },
+  {
+    "start": 9.987875,
+    "end": 10.546125,
+    "text": "Donation"
+  },
+  {
+    "start": 10.546125,
+    "end": 11.007291,
+    "text": "history"
+  },
+  {
+    "start": 11.031541,
+    "end": 11.359207,
+    "text": "keeps"
+  },
+  {
+    "start": 11.359208,
+    "end": 11.541249,
+    "text": "the"
+  },
+  {
+    "start": 11.54125,
+    "end": 11.929583,
+    "text": "offer"
+  },
+  {
+    "start": 11.929625,
+    "end": 12.415041,
+    "text": "visible"
+  },
+  {
+    "start": 12.439333,
+    "end": 12.851958,
+    "text": "after"
+  },
+  {
+    "start": 12.851958,
+    "end": 13.628666,
+    "text": "registration"
+  }
+]

@@ -23,6 +23,8 @@ These preferences were requested by the owner. Apply them to future work in this
 
 ## Architecture in Motion narration and delivery standard
 
+- All narrated portfolio project walkthroughs also use a natural, professional Indian male English voice with synchronized visible English captions. Begin with the customer problem and explain how the real user flows resolve it. Do not replace existing media until the new narration and video are verified. HelpCorner excludes IoT work; donor, distributor and recipient workflows follow the owner's clarified December 2026 scope.
+
 - For Episode 016 and upcoming episodes, lead with what the customer sees, then the normal workflow, failure sequence, root cause, protection and recovery. Preserve accurate existing content, canonical URLs, comments and working interactions.
 - Keep the article, simulator and narrated video aligned for beginners. Define unfamiliar concepts before using them, show what the featured technique improves and when that benefit applies, then explain remaining limits. For virtual threads, explain occupied platform threads → supported I/O pauses the virtual thread and frees its carrier → more I/O-heavy requests can progress when dependencies have spare capacity → bounded dependency work and payment-safe recovery. Do not focus only on limitations and omit the benefit.
 - Produce original animated vertical 9:16 explainers, normally 60–90 seconds, with a natural, professional **Indian male English** voice. Clearly disclose synthetic narration when used; do not substitute a different accent or a robotic voice and claim the standard is met.

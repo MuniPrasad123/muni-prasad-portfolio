@@ -1,0 +1,455 @@
+{
+  "fps": 30,
+  "durationInFrames": 3068,
+  "voice": "en-IN-PrabhatNeural",
+  "scenes": [
+    {
+      "phase": "problem",
+      "label": "THE CUSTOMER PROBLEM",
+      "title": "An offer is not yet a handoff.",
+      "note": "Donors, distributors and recipients need one shared journey.",
+      "nodes": [
+        "Groceries available",
+        "Who can collect?",
+        "Who needs support?"
+      ],
+      "voice": "A donor has spare groceries. A family needs support. Without coordination, nobody knows who will collect, who will receive, or what happened after the offer.",
+      "seconds": 7,
+      "from": 0,
+      "frames": 409,
+      "audio": "demo/helpcorner/story/speech/scene-1.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 2.076708,
+          "text": "A donor has spare groceries."
+        },
+        {
+          "start": 2.92475,
+          "end": 4.526707,
+          "text": "A family needs support."
+        },
+        {
+          "start": 5.412625,
+          "end": 9.211166,
+          "text": "Without coordination, nobody knows who will collect, who"
+        },
+        {
+          "start": 9.235416,
+          "end": 12.233041,
+          "text": "will receive, or what happened after the offer."
+        }
+      ]
+    },
+    {
+      "phase": "donor",
+      "label": "1 \u00b7 DONOR",
+      "title": "Register. Pledge. Follow progress.",
+      "note": "Firebase sign-in \u2192 Firestore profile \u2192 donation pledge",
+      "nodes": [
+        "Sign in + profile",
+        "Pledge resources",
+        "Donation history"
+      ],
+      "voice": "HelpCorner connects them. The donor registers through Firebase Authentication, creates a Firestore profile, and pledges resources. Donation history keeps the offer visible after registration.",
+      "seconds": 7,
+      "from": 409,
+      "frames": 451,
+      "audio": "demo/helpcorner/story/speech/scene-2.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 1.579124,
+          "text": "HelpCorner connects them."
+        },
+        {
+          "start": 2.402916,
+          "end": 5.412625,
+          "text": "The donor registers through Firebase Authentication,"
+        },
+        {
+          "start": 5.764583,
+          "end": 9.150458,
+          "text": "creates a Firestore profile, and pledges resources."
+        },
+        {
+          "start": 9.987875,
+          "end": 12.851958,
+          "text": "Donation history keeps the offer visible after"
+        },
+        {
+          "start": 12.851958,
+          "end": 13.628666,
+          "text": "registration."
+        }
+      ]
+    },
+    {
+      "phase": "distributor",
+      "label": "2 \u00b7 DISTRIBUTOR",
+      "title": "Turn an offer into a plan.",
+      "note": "Review pending donations, generate distribution quotes, accept or reject.",
+      "nodes": [
+        "Pending donations",
+        "Quote + decision",
+        "Distribution summary"
+      ],
+      "voice": "A registered distributor reviews pending donations, generates a distribution quote, and accepts or rejects the donation. Accepted work appears in the distribution summary for coordination.",
+      "seconds": 7,
+      "from": 860,
+      "frames": 422,
+      "audio": "demo/helpcorner/story/speech/scene-3.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 3.047583,
+          "text": "A registered distributor reviews pending donations,"
+        },
+        {
+          "start": 3.314583,
+          "end": 6.906791,
+          "text": "generates a distribution quote, and accepts or rejects"
+        },
+        {
+          "start": 6.906791,
+          "end": 7.598541,
+          "text": "the donation."
+        },
+        {
+          "start": 8.45875,
+          "end": 11.844666,
+          "text": "Accepted work appears in the distribution summary for"
+        },
+        {
+          "start": 11.844666,
+          "end": 12.694166,
+          "text": "coordination."
+        }
+      ]
+    },
+    {
+      "phase": "recipient",
+      "label": "3 \u00b7 RECIPIENT",
+      "title": "Connect the need to an offer.",
+      "note": "The distributor coordinates the transfer; matching is not delivery.",
+      "nodes": [
+        "Register need",
+        "Match donor offer",
+        "Coordinate transfer"
+      ],
+      "voice": "A recipient registers a need. The system matches it with appropriate donors, and the distributor coordinates the transfer. Matching an offer is not the same as completing delivery.",
+      "seconds": 7,
+      "from": 1282,
+      "frames": 425,
+      "audio": "demo/helpcorner/story/speech/scene-4.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 1.979624,
+          "text": "A recipient registers a need."
+        },
+        {
+          "start": 2.864083,
+          "end": 6.031541,
+          "text": "The system matches it with appropriate donors, and"
+        },
+        {
+          "start": 6.031541,
+          "end": 8.252416,
+          "text": "the distributor coordinates the transfer."
+        },
+        {
+          "start": 9.114083,
+          "end": 11.67475,
+          "text": "Matching an offer is not the same as"
+        },
+        {
+          "start": 11.67475,
+          "end": 12.803374,
+          "text": "completing delivery."
+        }
+      ]
+    },
+    {
+      "phase": "updates",
+      "label": "KEEP EVERYONE INFORMED",
+      "title": "Show what has actually progressed.",
+      "note": "Pledge created \u2192 accepted \u2192 in transit \u2192 delivered",
+      "nodes": [
+        "Status recorded",
+        "SMS + push",
+        "History updated"
+      ],
+      "voice": "Status updates distinguish a pledge from an accepted or delivered donation. Push notifications and SMS keep participants informed, while the donor follows progress in donation history.",
+      "seconds": 7,
+      "from": 1707,
+      "frames": 442,
+      "audio": "demo/helpcorner/story/speech/scene-5.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 3.751457,
+          "text": "Status updates distinguish a pledge from an accepted"
+        },
+        {
+          "start": 3.860666,
+          "end": 5.244166,
+          "text": "or delivered donation."
+        },
+        {
+          "start": 6.104375,
+          "end": 9.890791,
+          "text": "Push notifications and SMS keep participants informed,"
+        },
+        {
+          "start": 10.254875,
+          "end": 13.337374,
+          "text": "while the donor follows progress in donation history."
+        }
+      ]
+    },
+    {
+      "phase": "architecture",
+      "label": "HOW I BUILT IT",
+      "title": "Mobile journeys. Clear service roles.",
+      "note": "Flutter \u00b7 Java 17 \u00b7 Spring Boot \u00b7 MongoDB",
+      "nodes": [
+        "Flutter app",
+        "Spring Boot APIs",
+        "MongoDB records"
+      ],
+      "voice": "I built Java and Spring Boot workflow APIs for the Flutter app. MongoDB stores backend records. SQS queues background work, while Firebase and Twilio deliver updates.",
+      "seconds": 7,
+      "from": 2149,
+      "frames": 459,
+      "audio": "demo/helpcorner/story/speech/scene-6.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 3.460208,
+          "text": "I built Java and Spring Boot workflow APIs"
+        },
+        {
+          "start": 3.581541,
+          "end": 4.770874,
+          "text": "for the Flutter app."
+        },
+        {
+          "start": 5.618916,
+          "end": 7.924749,
+          "text": "MongoDB stores backend records."
+        },
+        {
+          "start": 8.762125,
+          "end": 12.839791,
+          "text": "SQS queues background work, while Firebase and Twilio"
+        },
+        {
+          "start": 12.839791,
+          "end": 13.919875,
+          "text": "deliver updates."
+        }
+      ]
+    },
+    {
+      "phase": "outcome",
+      "label": "FROM OFFER TO HANDOFF",
+      "title": "A shared next step for each person.",
+      "note": "Identity and service access support the workflow; people coordinate the handoff.",
+      "nodes": [
+        "Donor can follow",
+        "Distributor can act",
+        "Recipient gets updates"
+      ],
+      "voice": "Firebase sign-in, verified phone numbers and AWS permissions support the workflow. HelpCorner gives each participant a clear next step, from an available resource to a coordinated handoff.",
+      "seconds": 7,
+      "from": 2608,
+      "frames": 460,
+      "audio": "demo/helpcorner/story/speech/scene-7.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 4.212624,
+          "text": "Firebase sign-in, verified phone numbers and AWS"
+        },
+        {
+          "start": 4.22475,
+          "end": 6.251457,
+          "text": "permissions support the workflow."
+        },
+        {
+          "start": 7.135916,
+          "end": 10.461166,
+          "text": "HelpCorner gives each participant a clear next step,"
+        },
+        {
+          "start": 10.837375,
+          "end": 13.980583,
+          "text": "from an available resource to a coordinated handoff."
+        }
+      ]
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.098541,
+      "end": 2.076708,
+      "text": "A donor has spare groceries."
+    },
+    {
+      "start": 2.92475,
+      "end": 4.526707,
+      "text": "A family needs support."
+    },
+    {
+      "start": 5.412625,
+      "end": 9.211166,
+      "text": "Without coordination, nobody knows who will collect, who"
+    },
+    {
+      "start": 9.235416,
+      "end": 12.233041,
+      "text": "will receive, or what happened after the offer."
+    },
+    {
+      "start": 13.731874333333334,
+      "end": 15.212457333333333,
+      "text": "HelpCorner connects them."
+    },
+    {
+      "start": 16.036249333333334,
+      "end": 19.04595833333333,
+      "text": "The donor registers through Firebase Authentication,"
+    },
+    {
+      "start": 19.397916333333335,
+      "end": 22.783791333333333,
+      "text": "creates a Firestore profile, and pledges resources."
+    },
+    {
+      "start": 23.621208333333335,
+      "end": 26.485291333333333,
+      "text": "Donation history keeps the offer visible after"
+    },
+    {
+      "start": 26.485291333333333,
+      "end": 27.261999333333335,
+      "text": "registration."
+    },
+    {
+      "start": 28.76520766666667,
+      "end": 31.714249666666667,
+      "text": "A registered distributor reviews pending donations,"
+    },
+    {
+      "start": 31.981249666666667,
+      "end": 35.57345766666667,
+      "text": "generates a distribution quote, and accepts or rejects"
+    },
+    {
+      "start": 35.57345766666667,
+      "end": 36.26520766666667,
+      "text": "the donation."
+    },
+    {
+      "start": 37.125416666666666,
+      "end": 40.51133266666667,
+      "text": "Accepted work appears in the distribution summary for"
+    },
+    {
+      "start": 40.51133266666667,
+      "end": 41.36083266666667,
+      "text": "coordination."
+    },
+    {
+      "start": 42.83187433333333,
+      "end": 44.712957333333335,
+      "text": "A recipient registers a need."
+    },
+    {
+      "start": 45.597416333333335,
+      "end": 48.76487433333333,
+      "text": "The system matches it with appropriate donors, and"
+    },
+    {
+      "start": 48.76487433333333,
+      "end": 50.98574933333333,
+      "text": "the distributor coordinates the transfer."
+    },
+    {
+      "start": 51.847416333333335,
+      "end": 54.40808333333334,
+      "text": "Matching an offer is not the same as"
+    },
+    {
+      "start": 54.40808333333334,
+      "end": 55.53670733333333,
+      "text": "completing delivery."
+    },
+    {
+      "start": 56.998540999999996,
+      "end": 60.651457,
+      "text": "Status updates distinguish a pledge from an accepted"
+    },
+    {
+      "start": 60.760666,
+      "end": 62.144166,
+      "text": "or delivered donation."
+    },
+    {
+      "start": 63.004374999999996,
+      "end": 66.790791,
+      "text": "Push notifications and SMS keep participants informed,"
+    },
+    {
+      "start": 67.154875,
+      "end": 70.237374,
+      "text": "while the donor follows progress in donation history."
+    },
+    {
+      "start": 71.73187433333334,
+      "end": 75.09354133333333,
+      "text": "I built Java and Spring Boot workflow APIs"
+    },
+    {
+      "start": 75.21487433333334,
+      "end": 76.40420733333335,
+      "text": "for the Flutter app."
+    },
+    {
+      "start": 77.25224933333334,
+      "end": 79.55808233333335,
+      "text": "MongoDB stores backend records."
+    },
+    {
+      "start": 80.39545833333334,
+      "end": 84.47312433333335,
+      "text": "SQS queues background work, while Firebase and Twilio"
+    },
+    {
+      "start": 84.47312433333335,
+      "end": 85.55320833333334,
+      "text": "deliver updates."
+    },
+    {
+      "start": 87.03187433333333,
+      "end": 91.14595733333334,
+      "text": "Firebase sign-in, verified phone numbers and AWS"
+    },
+    {
+      "start": 91.15808333333334,
+      "end": 93.18479033333334,
+      "text": "permissions support the workflow."
+    },
+    {
+      "start": 94.06924933333333,
+      "end": 97.39449933333334,
+      "text": "HelpCorner gives each participant a clear next step,"
+    },
+    {
+      "start": 97.77070833333333,
+      "end": 100.91391633333333,
+      "text": "from an available resource to a coordinated handoff."
+    }
+  ]
+}
