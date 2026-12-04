@@ -11,6 +11,15 @@ export const technologyGroups = [
 
 type CaseNotes = { decisions: string[]; validation?: string; lesson?: string; evidence: string }
 export const caseNotes: Record<string, CaseNotes> = {
+  'navicat-postgresql-engineering-evaluation': {
+    decisions: [
+      'Date filtering: the timestamp range moved the date bounds from a separate Filter into Index Cond. Five alternating pairs produced medians of 0.083 ms and 0.074 ms, with overlapping timing ranges.',
+      'Covering index: the same 20 ordered records took 278.733 ms without the index and 0.464 ms with it. Shared buffer hits went from 9,019 to 4 in this single-run comparison.',
+      'Deep pagination: OFFSET took 977.196 ms and keyset took 15.566 ms in single runs. The scan emitted 100,020 rows versus 20. Finding the starting cursor took 110.917 ms separately.',
+    ],
+    validation: 'The PostgreSQL 18.7 lab contained 1,000,000 synthetic orders, of which 200,411 qualified for the example. The measurements describe database execution in this lab. Java and Spring Boot runtime performance was outside the evaluation.',
+    evidence: 'Independent Architecture in Motion research. Navicat provided complimentary evaluation access and offered an annual subscription in connection with publication.',
+  },
   'java-spring-boot-services': { decisions: ['Use a Spring Boot backend to connect the internal utility with Sales Hub APIs.', 'Keep operational log-search needs accessible through an Angular interface.'], validation: 'My broader delivery work includes JUnit, API validation, integration checks, and regression coordination. Project-specific automated test results are not published.', evidence: 'Professional contribution documented in the supplied resume.' },
   'enterprise-checkout-payments': { decisions: ['Treat payment selection, authorization, and order submission as separate integration responsibilities within the customer journey.', 'Account for provider responses and API validation across BNPL, Zip Pay, and virtual-card flows.'], validation: 'Unit and integration validation, API testing, regression support, and investigation of cross-system payment and order issues.', evidence: 'Professional contribution at Intersoft Solutions for Bed Bath & Beyond. The 6+ payment/checkout workflow count was updated directly by the portfolio owner on 25 November 2026.' },
   'oracle-atg-modernization': { decisions: ['Expose existing ATG capabilities through REST services while contributing to the wider team migration.', 'Work across authentication, payment, shipping, tax, and validation boundaries rather than treating modernization as a framework replacement.'], validation: 'Participated in code reviews, builds, deployment preparation, troubleshooting, and release activities.', evidence: 'Professional contribution at Skoruz Technologies for Walmart. This describes my part in a team modernization effort.' },

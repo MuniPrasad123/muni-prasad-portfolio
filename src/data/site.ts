@@ -14,6 +14,7 @@ export const pillars = [
 ]
 
 const projectProfiles: Record<string, { slug: string; category: string; diagram: string; approach: string }> = {
+  'Navicat Premium 18 Engineering Evaluation': { slug: 'navicat-postgresql-engineering-evaluation', category: 'Data engineering', diagram: 'navicat-research', approach: 'I compared a date expression with a timestamp range, added a covering index to match the query and its sort order, and replaced deep OFFSET pagination with a cursor based on timestamp and order ID.' },
   'Java & Spring Boot Service Engineering': { slug: 'java-spring-boot-services', category: 'Java & Spring Boot', diagram: 'service', approach: 'Built an internal application around practical operational needs, combining a Spring Boot backend, Angular interface, and Sales Hub APIs.' },
   'Kafka Order-Event Workflows': { slug: 'kafka-order-events', category: 'Event-driven workflows', diagram: 'kafka', approach: 'Used Kafka to distribute order information for customer email, OMS processing, and post-order analytics at Bed Bath & Beyond.' },
   'PostgreSQL Query & Audit Improvements': { slug: 'postgresql-query-audit', category: 'Data engineering', diagram: 'database', approach: 'Worked on query tuning, relevant-column indexes, and triggers for audit-record updates.' },

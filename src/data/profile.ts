@@ -39,6 +39,15 @@ export const experiences = [
 ]
 
 export const projects = [
+  {
+    title: 'Navicat Premium 18 Engineering Evaluation',
+    category: 'Independent research',
+    problemStatement: 'A shopper opens order history to see 20 recent purchases. This evaluation traces how PostgreSQL finds those orders when the table contains one million synthetic records.',
+    role: 'I designed the order-history benchmark, inspected PostgreSQL plans in Navicat Premium 18, and validated that each rewrite returned the same ordered records. I also assessed Explain, Real-Time Error Detection, Code Insight, and local Fill with AI.',
+    outcome: 'The PostgreSQL SQL and index changes reduced the work seen in the execution plans. Navicat helped diagnose the queries, compare plans, and verify the results.',
+    techStack: ['PostgreSQL 18.7', 'Navicat Premium 18', 'SQL', 'Execution plans'],
+    image: '/assets/project-admin.svg',
+  },
   { title: 'Java & Spring Boot Service Engineering', category: 'Professional contribution', problemStatement: 'Bring enterprise business workflows into backend APIs and service applications.', role: 'Developed a Spring Boot and Angular utility for log search and Sales Hub API integration during the Ilabz engagement through TCS. Worked across REST integration, validation, and service behavior in subsequent commerce engagements.', outcome: 'Connected operational needs with application services and enterprise APIs.', techStack: ['Java', 'Spring Boot', 'REST APIs', 'Angular', 'Enterprise integration'], image: '/assets/project-admin.svg' },
   { title: 'Enterprise Checkout & Payments', category: 'Professional contribution', problemStatement: 'Keep payment choices, authorization, and order submission connected across a multi-step checkout.', role: 'Contributed to payment integrations at Bed Bath & Beyond, including BNPL, Zip Pay, virtual-card authorization, order submission, and REST API validation.', outcome: 'Delivered work across 6+ secure payment and checkout workflows.', techStack: ['Java', 'CyberSource', 'REST APIs', 'BNPL', 'Zip Pay'], image: '/assets/project-checkout.svg' },
   { title: 'Oracle ATG Commerce Modernization', category: 'Professional contribution', problemStatement: 'Move tightly coupled order-flow responsibilities toward clearer REST-based services.', role: 'Built Oracle ATG REST services and contributed to modular services for authentication, payment, shipping, tax, and API validation during an ATG-to-microservices migration.', outcome: 'Contributed to a team-led ATG modernization effort.', techStack: ['Oracle ATG', 'Java', 'REST APIs', 'Microservices', 'Kubernetes'], image: '/assets/project-cicd.svg' },

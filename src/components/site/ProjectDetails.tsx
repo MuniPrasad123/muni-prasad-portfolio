@@ -10,6 +10,7 @@ const flows: Record<string, { title: string; steps: string[] }> = {
   voice: { title: 'Local retrieval and voice workflow', steps: ['PDF text and chunks', 'Ollama embeddings', 'Cosine-similarity retrieval', 'Ollama answer and sources', 'Browser voice input and playback'] },
   workflow: { title: 'Simplified business workflow', steps: ['Customer records', 'Service tracking', 'Operational coordination'] },
   database: { title: 'Documented implementation areas', steps: ['Query tuning', 'Relevant-column indexes', 'Audit-update triggers'] },
+  'navicat-research': { title: 'How I compared the queries', steps: ['Inspect the query plan', 'Change SQL or index', 'Check ordered results and execution'] },
 }
 export function ArchitectureDiagram({type,compact=false}:{type:string;compact?:boolean}) {
   if(type === 'helpcorner') return <div className={compact?'workflow-diagram compact':'workflow-diagram'} aria-hidden={compact || undefined}><p className="diagram-label">Service responsibilities</p><dl className="helpcorner-responsibilities">{helpCorner.components.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></div>

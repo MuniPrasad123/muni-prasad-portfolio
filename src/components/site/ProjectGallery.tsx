@@ -9,6 +9,7 @@ const categories = [
   { value: 'All', label: 'All' },
   { value: 'Professional contribution', label: 'Professional work' },
   { value: 'Independent application', label: 'Independent apps' },
+  { value: 'Independent research', label: 'Independent research' },
 ]
 
 export function ProjectGallery() {
