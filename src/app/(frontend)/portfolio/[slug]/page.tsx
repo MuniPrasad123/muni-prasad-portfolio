@@ -27,6 +27,10 @@ export default async function ProjectDetailPage({params}:Props){
   return <article className="page">
     <header className="page-hero"><Link className="text-link" href="/portfolio"><ArrowLeft size={14}/> Back to selected work</Link><div className="eyebrow" style={{marginTop:25}}><span className="eyebrow-line"/>{project.context}</div><h1>{project.title}</h1><p>{project.problemStatement}</p><div className="detail-meta">{project.stack.map(tag=><span className="tag" key={tag}>{tag}</span>)}</div></header>
     <div className="article-body case-study">
+      {slug==='navicat-postgresql-engineering-evaluation'&&<nav className="hero-actions" aria-label="Navicat research resources">
+        <Link className="button button-gold" href="/portfolio/navicat-postgresql-engineering-evaluation/dashboard">Explore Research Dashboard</Link>
+        <Link className="button button-outline" href="/portfolio/navicat-postgresql-engineering-evaluation/dashboard#demonstration">Watch Technical Demonstration</Link>
+      </nav>}
       {slug==='helpcorner'&&<HelpCornerShowcase/>}
       {slug==='muniai'&&<MuniAiShowcase/>}
       {slug==='dharmaai'&&<DharmaShowcase/>}
