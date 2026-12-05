@@ -1,6 +1,6 @@
 ---
-title: "How Navicat Premium 18 Helped Me Diagnose Three PostgreSQL Performance Problems on One Million Orders"
-description: "Three order-history queries on one million synthetic PostgreSQL orders, with actual Navicat plans, SQL and measured trade-offs."
+title: "Navicat Premium 18: Optimizing PostgreSQL on One Million Orders"
+description: "Three real-world query patterns. One million synthetic orders. Discover how Navicat's execution plan analysis, visual insights and developer tools supported evidence-driven PostgreSQL optimization."
 slug: "navicat-postgresql-performance-one-million-orders"
 date: "2026-12-05"
 tags: ["PostgreSQL", "SQL", "Database performance", "Navicat"]
