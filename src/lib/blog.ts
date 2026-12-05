@@ -33,10 +33,10 @@ export function parseArticle(source: string, filename: string): Article {
   if (typeof data.draft !== 'boolean') fail('draft (boolean)')
   if (!Array.isArray(data.tags) || !data.tags.length || data.tags.some((tag: unknown) => typeof tag !== 'string' || !tag.trim())) fail('tags')
   const cover = text('cover')
-  if (!/^\/blog\/[a-zA-Z0-9/_.-]+\.(svg|png|jpg|jpeg|webp)$/.test(cover) || cover.includes('..')) fail('local cover path')
-  if (data.video && (!/^\/blog\/[a-zA-Z0-9/_.-]+\.mp4$/.test(data.video) || data.video.includes('..'))) fail('video path')
-  if (data.videoPoster && (!/^\/blog\/[a-zA-Z0-9/_.-]+\.(svg|png|jpg|jpeg|webp)$/.test(data.videoPoster) || data.videoPoster.includes('..'))) fail('video poster path')
-  if (data.videoCaptions && (!/^\/blog\/[a-zA-Z0-9/_.-]+\.vtt$/.test(data.videoCaptions) || data.videoCaptions.includes('..'))) fail('captions path')
+  if (!/^\/(?:blog|research\/navicat)\/[a-zA-Z0-9/_.-]+\.(svg|png|jpg|jpeg|webp)$/.test(cover) || cover.includes('..')) fail('local cover path')
+  if (data.video && (!/^\/(?:blog|research\/navicat)\/[a-zA-Z0-9/_.-]+\.mp4$/.test(data.video) || data.video.includes('..'))) fail('video path')
+  if (data.videoPoster && (!/^\/(?:blog|research\/navicat)\/[a-zA-Z0-9/_.-]+\.(svg|png|jpg|jpeg|webp)$/.test(data.videoPoster) || data.videoPoster.includes('..'))) fail('video poster path')
+  if (data.videoCaptions && (!/^\/(?:blog|research\/navicat)\/[a-zA-Z0-9/_.-]+\.vtt$/.test(data.videoCaptions) || data.videoCaptions.includes('..'))) fail('captions path')
   if (data.lab && (!/^\/blog\/episodes\/\d{3}\/lab\.html$/.test(data.lab) || !fs.existsSync(path.join(process.cwd(), 'public', data.lab)))) fail('lab path')
   if (data.simulation && !['rate-limiting', 'outbox', 'payment-idempotency', 'locking', 'kafka-retries', 'circuit-breaker', 'cache-stampede'].includes(data.simulation)) fail('simulation')
   if (data.overview && (typeof data.overview.problem !== 'string' || typeof data.overview.solution !== 'string' || (data.overview.note !== undefined && typeof data.overview.note !== 'string'))) fail('overview')
@@ -71,10 +71,20 @@ export function relatedArticles(article: Article): ArticleMeta[] {
     .sort((a, b) => b.score - a.score).slice(0, 3).map(item => item.post)
 }
 const escape = (text: string) => text.replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]!))
-export function renderMarkdown(body: string) {
+export function renderMarkdown(body: string, { evidenceFigures = false } = {}) {
   const toc: { id: string; title: string; depth: number }[] = []
   const used = new Map<string, number>()
   const markdown = new Marked({ gfm: true, renderer: {
+    paragraph({ tokens }) {
+      if (!evidenceFigures || tokens.length !== 1 || tokens[0].type !== 'image') return false
+      return this.parser.parseInline(tokens)
+    },
+    image({ href, text }) {
+      if (!evidenceFigures || !/^\/research\/navicat\/[a-z-]+\.(png|webp)$/.test(href)) return false
+      const infographic = href.endsWith('/research-completion.webp')
+      const caption = escape(text)
+      return `<figure class="navicat-evidence"><a href="${href}" target="_blank" rel="noopener" aria-label="Enlarge ${caption}"><img src="${href}" alt="${caption}" loading="lazy" decoding="async"></a><figcaption>${caption} · <a href="${href}" target="_blank" rel="noopener">Open full-size image</a>${infographic ? ` · <a href="${href}" download="navicat-research-infographic.webp">Download Research Infographic</a>` : ''}</figcaption></figure>`
+    },
     html({ text }) { return escape(text) },
     heading({ tokens, depth }) {
       const title = sanitizeHtml(this.parser.parseInline(tokens), { allowedTags: [], allowedAttributes: {} })
@@ -92,9 +102,9 @@ export function renderMarkdown(body: string) {
     },
   } })
   const html = sanitizeHtml(markdown.parse(body, { async: false }), {
-    allowedTags: [...sanitizeHtml.defaults.allowedTags, 'img', 'button'],
+    allowedTags: [...sanitizeHtml.defaults.allowedTags, 'img', 'button', 'figure', 'figcaption'],
     allowedAttributes: { ...sanitizeHtml.defaults.allowedAttributes, '*': ['class'], h2: ['id'], h3: ['id'], h4: ['id'], h5: ['id'], h6: ['id'],
-      pre: ['tabindex'], img: ['src', 'alt', 'width', 'height'], button: ['type', 'data-copy-code', 'aria-label'] },
+      a: [...sanitizeHtml.defaults.allowedAttributes.a, 'rel', 'aria-label', 'download'], pre: ['tabindex'], img: ['src', 'alt', 'width', 'height', 'loading', 'decoding'], button: ['type', 'data-copy-code', 'aria-label'] },
     allowedSchemes: ['http', 'https', 'mailto'], allowProtocolRelative: false,
   })
   return { html, toc }

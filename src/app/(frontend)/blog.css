@@ -38,3 +38,12 @@
 .gc-article .page-hero{display:block;padding-top:42px;padding-bottom:26px}.gc-article .page-hero h1{font-size:clamp(32px,3.3vw,48px);line-height:1.12;max-width:100%}.gc-article .page-hero p{max-width:850px}.gc-article .article-byline{margin:16px 0}.gc-article #interactive-lab{scroll-margin-top:90px}
 
 .technical-article .cart-cache-hero{display:block}.technical-article .cart-cache-hero>div{max-width:none}
+
+/* Scoped to the Navicat evaluation. */
+body:has(.navicat-article) .site-playback-controls { display: none; }
+.navicat-article .article-main { min-width: 0; }
+.navicat-article .article-prose .code-block { min-width: 0; max-width: 100%; }
+.navicat-article .article-prose pre { overflow-x: auto; padding: 1rem; font-size: .95rem; }
+.navicat-article .navicat-evidence { margin: 1.5rem 0; }
+.navicat-article .navicat-evidence img { display: block; width: 100%; height: auto; max-height: none; object-fit: contain; }
+.navicat-article .navicat-evidence figcaption { padding: .5rem 0; font-size: .9rem; }

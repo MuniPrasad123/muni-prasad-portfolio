@@ -1,0 +1,32 @@
+.research, .walkthrough { margin: 2.5rem 0; }
+.research h2, .walkthrough h2 { margin: 0 0 .7rem; }
+.research h3, .research h4 { margin: 0 0 .55rem; }
+.research p, .walkthrough p { margin: .65rem 0 1rem; overflow-wrap: anywhere; }
+.overview, .card { background: #0e261e; color: #edf2e9; border: 1px solid #446653; border-radius: 18px; padding: clamp(1rem, 3vw, 2rem); min-width: 0; }
+.overview { margin-bottom: 2rem; }
+.overview h2, .card h3 { color: #f5deaa; }
+.context { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .65rem; margin: 1.4rem 0; }
+.context > div { min-width: 0; display: flex; flex-direction: column-reverse; gap: .3rem; background: #19372b; border-radius: 10px; padding: .75rem; }
+.context dt { font-size: .82rem; overflow-wrap: anywhere; }
+.context dd { margin: 0; color: #f5deaa; font-size: clamp(1rem, 2vw, 1.55rem); font-weight: 750; font-variant-numeric: tabular-nums; }
+.results { display: grid; gap: 1rem; }
+.flow { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .65rem; padding: 0; margin: .5rem 0 1rem; }
+.flow li { display: inline-flex; align-items: center; gap: .45rem; font-size: .9rem; overflow-wrap: anywhere; }
+.flow li:not(:last-child)::after { content: "→" / ""; color: #e1ba6d; flex: none; }
+.flows, .charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+.flows > div { min-width: 0; padding: .75rem; background: #112f24; border-radius: 10px; }
+.comparison { min-width: 0; margin: .65rem 0; }
+.comparison h4 { font-size: .95rem; }
+.measurement { display: grid; grid-template-columns: 3.8rem 1fr; gap: .15rem .5rem; margin-bottom: .45rem; font: inherit; font-variant-numeric: tabular-nums; }
+.measurement strong { font-size: 1.15rem; }
+.track { grid-column: 1 / -1; height: 5px; background: #284537; border-radius: 4px; }
+.track > span { display: block; height: 100%; border-radius: inherit; background: #d7b16c; }
+.measurement:last-child .track > span { background: #7fd3ae; }
+.neutral .measurement:last-child .track > span { background: #d7b16c; }
+.note { color: #d8e5d9; border-top: 1px solid #446653; padding-top: .85rem; margin-bottom: 0 !important; }
+.walkthrough video { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #050c08; border-radius: 14px; }
+.walkthrough a { text-decoration: underline; }
+@media (max-width: 640px) {
+  .context { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .flows, .charts { grid-template-columns: minmax(0, 1fr); gap: .4rem; }
+}
