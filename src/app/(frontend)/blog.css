@@ -72,3 +72,17 @@ body:has(.navicat-article) .site-playback-controls { display: none; }
   .navicat-article #section-evidence-backed-workflow + ol,
   .navicat-article .navicat-feature-showcase { grid-template-columns: minmax(0,1fr); }
 }
+
+/* Official Navicat mark on the evaluation card. */
+.blog-grid .article-card[href="/blog/navicat-postgresql-performance-one-million-orders"] { position: relative; }
+.blog-grid .article-card[href="/blog/navicat-postgresql-performance-one-million-orders"]::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 1.35rem;
+  right: 6%;
+  width: clamp(1.65rem, 11%, 3.25rem);
+  aspect-ratio: 1;
+  background: url("/research/navicat/navicat-icon.png") center / contain no-repeat;
+  pointer-events: none;
+}
