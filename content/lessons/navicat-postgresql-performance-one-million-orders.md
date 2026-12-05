@@ -4,8 +4,8 @@ description: "Three order-history queries on one million synthetic PostgreSQL or
 slug: "navicat-postgresql-performance-one-million-orders"
 date: "2026-12-05"
 tags: ["PostgreSQL", "SQL", "Database performance", "Navicat"]
-cover: "/research/navicat/research-completion.webp"
-coverAlt: "Navicat and PostgreSQL research infographic with the three measured comparisons"
+cover: "/research/navicat/article-thumbnail.png"
+coverAlt: "One Million Orders. Three PostgreSQL Performance Problems: date filtering, covering index, and keyset pagination"
 draft: false
 sample: false
 level: "Engineering evaluation"
