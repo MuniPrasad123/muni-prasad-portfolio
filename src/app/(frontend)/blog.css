@@ -47,3 +47,28 @@ body:has(.navicat-article) .site-playback-controls { display: none; }
 .navicat-article .navicat-evidence { margin: 1.5rem 0; }
 .navicat-article .navicat-evidence img { display: block; width: 100%; height: auto; max-height: none; object-fit: contain; }
 .navicat-article .navicat-evidence figcaption { padding: .5rem 0; font-size: .9rem; }
+
+.navicat-article #section-evidence-backed-workflow + ol,
+.navicat-article #section-conceptual-backend-investigation + ol {
+  list-style: none; counter-reset: navicat-step; display: grid; gap: .65rem; padding: 0;
+}
+.navicat-article #section-evidence-backed-workflow + ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.navicat-article #section-evidence-backed-workflow + ol li,
+.navicat-article #section-conceptual-backend-investigation + ol li {
+  counter-increment: navicat-step; padding: .75rem 1rem; border: 1px solid #446653; border-radius: 10px; background: #112f24;
+}
+.navicat-article #section-evidence-backed-workflow + ol li::before,
+.navicat-article #section-conceptual-backend-investigation + ol li::before {
+  content: counter(navicat-step) ". "; color: #f5deaa; font-weight: 750; margin-right: .25rem;
+}
+.navicat-article .navicat-matrix { max-width: 100%; overflow: auto; margin: 1.5rem 0; }
+.navicat-article .navicat-matrix table { display: table; min-width: 620px; width: 100%; border-collapse: collapse; margin: 0; }
+.navicat-article .navicat-matrix th, .navicat-article .navicat-matrix td { padding: .7rem; vertical-align: top; text-align: left; }
+.navicat-article .navicat-feature-showcase { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .85rem; margin: 1rem 0 2rem; }
+.navicat-article .navicat-feature-showcase blockquote { margin: 0; padding: 1rem; border: 1px solid #446653; border-radius: 12px; background: #112f24; }
+.navicat-article .navicat-feature-showcase h4 { color: #f5deaa; margin-top: 0; }
+.navicat-article .navicat-feature-showcase p:last-child { margin-bottom: 0; }
+@media (max-width: 640px) {
+  .navicat-article #section-evidence-backed-workflow + ol,
+  .navicat-article .navicat-feature-showcase { grid-template-columns: minmax(0,1fr); }
+}

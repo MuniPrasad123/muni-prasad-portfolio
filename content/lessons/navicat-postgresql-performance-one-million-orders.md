@@ -118,25 +118,60 @@ LIMIT 20;
 
 Both approaches used an Index Only Scan in the measured comparison. The scan produced **100,020 rows with OFFSET and 20 with keyset**, and both queries returned the same 20 full records in order. Native PostgreSQL execution measured **977.196 ms → 15.566 ms** in single runs (about 98.41% lower execution time). Finding the boundary separately took **110.917 ms**. A client following a next-page link can reuse the cursor it already has. A client jumping to an arbitrary page needs some way to obtain that boundary.
 
-## What I would carry into a Spring Boot order service
+## A backend engineer’s workflow
 
-I would bind the UTC boundaries as typed parameters and use a half-open interval so adjacent windows do not count midnight twice. For sequential navigation, I would return an opaque cursor containing both the timestamp and order ID, and bind it to the same customer scope and filters. In repository tests backed by PostgreSQL, I would compare whole ordered records, including ties at the cursor boundary.
+Suppose a shopper reports that their order history loads slowly. Here is how I would investigate it on a Java and Spring Boot team.
 
-I would also measure the trade-off of a wider index on write-heavy commerce tables. This experiment measured database execution on synthetic data. It did not measure JDBC, Spring Boot, HTTP, or end-to-end application performance.
+### Conceptual backend investigation
 
-## What Navicat contributed to the workflow
+1. **Identify the SQL.** Trace the order-history endpoint to its repository query. Record the actual filter, sort and pagination parameters.
+2. **Reproduce in a representative database.** Use an appropriate test environment, with comparable data distribution, indexes and statistics.
+3. **Inspect the plan in Navicat.** Run the SQL in the editor. Use Explain and Visual Explain to locate extra scanning, sorting or filtering. Use analyzed PostgreSQL output for actual rows and timings.
+4. **Change one thing and compare.** Run the revised query or index design, then compare full ordered business records and plan measurements.
+5. **Validate at the application boundary.** Test the Spring Boot repository and API with PostgreSQL, tie cases and representative traffic before deployment.
 
-**Explain and Visual Explain.** I selected the SQL in the editor and inspected the diagram and node properties. Visual made plan shape easy to follow. Text and JSON exposed more detail, Statistics summarized operators, and Info helped confirm the statement context. Estimated plans describe the optimizer’s expectations. Actual rows, buffer hits, and execution time came from analyzed execution. I used native PostgreSQL output to cross-check interpretations.
+I would bind UTC boundaries as typed parameters and use a half-open interval. For sequential navigation, I would return an opaque cursor containing both the timestamp and order ID and bind it to the same customer scope and filters. I would also measure the write cost of a wider index. The research measured PostgreSQL execution on synthetic data. Java, Spring Boot, REST API latency and production customer experience were outside its scope.
 
-**Real-Time Error Detection.** The editor visibly flagged two of seven invalid statements before execution. PostgreSQL rejected all seven, and the four valid controls succeeded. Editor feedback caught a syntax typo and a missing-column example early. Database-backed tests remain useful for errors the editor does not flag.
+## How Navicat supported the investigation
 
-**Code Insight.** I saw keyword and table suggestions, JOIN-condition column completion, CTE assistance, hover metadata, and object navigation. Coverage varied with cursor position and query context, which matters when relying on suggestions inside joins and CTEs.
+### Evidence-backed workflow
 
-**Fill with AI.** Local Ollama produced a selectable preview. A corrected ten-row batch passed storage validation. In a larger trial, PostgreSQL rejected a duplicate order ID, and subsequent SQL found that 30 new rows had persisted, for 42 sandbox rows in total. The persisted subset repeated values heavily. The preview and small-batch workflow are useful for supervised fixture creation. For performance testing, I would generate repeatable distributions and validate them explicitly. AI timing was unmeasured, and the 100-row trial was skipped. The million-order dataset was generated independently of Fill with AI.
+1. **Prepare and run SQL** in the editor.
+2. **Inspect text and visual plans** to locate database work.
+3. **Run the SQL or index comparison** under the same query conditions.
+4. **Check ordered results and actual measurements** before drawing a conclusion.
+
+| Feature | Engineering question | How Navicat helped | Developer benefit |
+| --- | --- | --- | --- |
+| SQL Editor | How can I prepare and run reproducible queries? | I used the same query, parameters and ordering across comparisons. | Makes it easier to rerun the statements and isolate the effect of a change. |
+| Explain | Why is PostgreSQL performing this operation? | Analyzed Text Explain exposed actual rows, shared buffer hits and execution time. I cross-checked with native PostgreSQL output. | Connects a plan operator to the work measured in a run. |
+| Visual Explain | How can I understand and communicate the execution plan? | The diagram and node properties showed where the date condition moved and where the sort disappeared. | Makes plan shape and predicate placement easier to explain. |
+| Result Grid | Did the optimized query return the expected records? | I inspected the returned order data in the grid and used SQL to verify equivalent ordered records. | Helps catch an apparent speedup that changes the business result. |
+| Real-Time Error Detection | Can some SQL mistakes be spotted before execution? | The editor visibly flagged a syntax typo and a missing-column example. PostgreSQL rejected all seven invalid cases. | Provides an early signal while retaining database validation. |
+| Code Insight | How can I discover relevant database objects while writing SQL? | Suggestions and hover metadata helped with keywords, tables, JOIN columns and CTEs. Coverage varied by query context. | Helps find names and inspect metadata while editing a query. |
+| Fill with AI | How can I prepare sample records for development and testing? | Local Ollama produced a selectable preview. I validated the stored records with SQL. | Provides a starting point for supervised sample generation. |
+
+### Four Navicat feature areas in practice
+
+> #### Explain and Visual Explain
+> Visual made plan shape easy to follow. Text and JSON exposed more detail, Statistics summarized operators, and Info showed statement context. Estimated plans described the optimizer’s expectations. Actual rows, buffer hits and timings came from analyzed PostgreSQL execution.
+
+> #### Real-Time Error Detection
+> Two of seven invalid statements were visibly flagged before execution. PostgreSQL rejected all seven, and the four valid controls succeeded. Editor feedback caught some mistakes early. Database-backed tests remain useful for cases the editor misses.
+
+> #### Code Insight
+> I saw keyword and table suggestions, JOIN-condition completion, CTE assistance, hover metadata and object navigation. Suggestions varied with cursor position and query context, especially inside joins and CTEs.
+
+> #### Fill with AI
+> Local Ollama produced a selectable preview. A corrected ten-row batch passed storage validation. In a larger trial, PostgreSQL rejected a duplicate order ID. SQL confirmed 30 new rows persisted, yielding 42 sandbox rows. The stored subset repeated values heavily. AI timing was unmeasured and the 100-row trial was skipped. The million-order performance dataset was generated independently.
+
+## What I found valuable about Navicat
+
+I could prepare SQL, inspect the schema and plans, then compare results in the same workflow. Text Explain helped me check the actual work PostgreSQL performed. Visual Explain made it easier to point to the operator that changed when discussing the query with another engineer. SQL suggestions and early warnings helped during authoring. The AI preview gave me a way to inspect sample records before applying them, with SQL validation still needed afterward.
 
 ## Research limitations and engineering takeaways
 
-The most useful parts of this investigation were the differences I could explain and verify. The date condition moved into the index scan. The covering index removed a sort. The cursor removed the need to traverse earlier results. PostgreSQL produced those changes in execution. Navicat helped me inspect the plans, compare the SQL, and capture the evidence.
+This evaluation reinforced a habit I use when investigating slow queries. Start by understanding what the database does, then change one thing and compare the plan and returned records. In these trials, the date condition moved into the index scan, the covering index removed a sort, and the cursor avoided traversing earlier results. PostgreSQL SQL and index changes produced the measured execution differences. Navicat helped me identify the work, explain why the plans changed, and validate the results.
 
 For an order-history endpoint, I would start with the query and its plan, verify that the results match after the change, and then repeat the measurement on data and traffic that resemble the system I intend to ship.
 
