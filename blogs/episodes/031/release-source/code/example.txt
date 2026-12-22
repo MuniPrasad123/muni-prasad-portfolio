@@ -1,0 +1,4 @@
+SELECT category, product_id, sales FROM (
+ SELECT category,product_id,sales,ROW_NUMBER() OVER(PARTITION BY category ORDER BY sales DESC,product_id) rn
+ FROM product_sales
+) r WHERE rn<=3;

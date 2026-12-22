@@ -1,0 +1,3 @@
+UPDATE account SET balance=balance+:delta,version=version+1
+WHERE id=:id AND version=:expected_version;
+-- Zero updated rows: reload then retry if business conditions still hold.

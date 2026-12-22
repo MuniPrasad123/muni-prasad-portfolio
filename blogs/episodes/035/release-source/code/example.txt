@@ -1,0 +1,3 @@
+SELECT s.id,c.name FROM shipment s
+LEFT JOIN carrier c ON c.id=s.carrier_id AND c.active=true;
+-- Avoid WHERE c.active=true if unmatched shipments must remain.

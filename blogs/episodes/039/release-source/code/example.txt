@@ -1,0 +1,3 @@
+CREATE TABLE shipment_history(id bigint, shipped_at date) PARTITION BY RANGE(shipped_at);
+CREATE TABLE shipment_2026_01 PARTITION OF shipment_history FOR VALUES FROM ('2026-01-01') TO ('2026-02-01');
+-- SQL Server: evaluate clustered columnstore for suitable analytic tables.

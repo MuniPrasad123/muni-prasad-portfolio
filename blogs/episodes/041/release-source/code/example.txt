@@ -1,0 +1,4 @@
+ALTER TABLE appointment ENABLE ROW LEVEL SECURITY;
+ALTER TABLE appointment FORCE ROW LEVEL SECURITY;
+CREATE POLICY tenant_only ON appointment USING (tenant_id=current_setting('app.tenant_id',true)::int);
+-- Set tenant context transaction-locally from a trusted authorization layer.

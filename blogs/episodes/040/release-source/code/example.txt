@@ -1,0 +1,4 @@
+ALTER TABLE orders ADD COLUMN new_status varchar(32);
+-- Deploy dual-compatible application; backfill in bounded batches.
+-- Validate readers before a later contract migration.
+-- SQL Server: use TRY/CATCH with transaction handling for your specific procedure.

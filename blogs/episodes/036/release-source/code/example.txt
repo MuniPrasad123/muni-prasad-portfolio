@@ -1,0 +1,3 @@
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
+CREATE INDEX product_name_trgm ON product USING gin ((details->>'name') gin_trgm_ops);
+SELECT id FROM product WHERE (details->>'name') % :query ORDER BY similarity(details->>'name',:query) DESC;

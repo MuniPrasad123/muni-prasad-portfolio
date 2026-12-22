@@ -1,0 +1,3 @@
+# Episode 036 publishing instructions
+
+Read root CODEX_MASTER_PROMPT.md. Inspect existing portfolio schema and slugs; add episode 036 only, preserve 001–021 and the separate Navicat article. Use article.md and lab/index.html, media/poster.png and media/highlights.gif. Verify links and rendering. Code fragments are educational, not automatic migrations. **Do not label the silent lesson-preview.mp4 as narrated or publish it as final.** Generate or record approved Indian male narration using NARRATION.md, sync subtitles, mux audio and burn captions, review visual and audio quality. Use final lesson.mp4 and captions.vtt only after sign-off. Build and test site; report exact files, routes and evidence.
