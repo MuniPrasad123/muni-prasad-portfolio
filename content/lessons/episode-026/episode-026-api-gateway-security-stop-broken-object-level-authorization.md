@@ -7,11 +7,11 @@ tags: ["Healthcare", "Backend engineering"]
 folder: "Systems engineering"
 cover: "/blog/episodes/026/cover.svg"
 coverAlt: "Architecture in Motion, episode 026"
-draft: true
+draft: false
 sample: false
 level: "Architecture in Motion · Episode 026"
 lab: "/blog/episodes/026/lab.html"
-overview: {"problem": "Meera changes a record ID and can view another patient's appointment.", "solution": "Validate token claims and enforce tenant, object and action permissions in the data access path.", "note": "Local review draft · illustrative simulator"}
+overview: {"problem": "Meera changes a record ID and can view another patient's appointment.", "solution": "Validate token claims and enforce tenant, object and action permissions in the data access path.", "note": "Illustrative simulator · synthetic teaching scenario"}
 updated: "2026-12-18"
 video: "/blog/episodes/026/redesign/lesson.mp4"
 videoPoster: "/blog/episodes/026/redesign/poster.png"

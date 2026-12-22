@@ -7,11 +7,11 @@ tags: ["Commerce", "Backend engineering"]
 folder: "Systems engineering"
 cover: "/blog/episodes/025/cover.svg"
 coverAlt: "Architecture in Motion, episode 025"
-draft: true
+draft: false
 sample: false
 level: "Architecture in Motion · Episode 025"
 lab: "/blog/episodes/025/lab.html"
-overview: {"problem": "Asha receives two refund notifications for one return.", "solution": "Use a unique event ID in an inbox and update the local ledger transactionally; acknowledge after commit.", "note": "Local review draft · illustrative simulator"}
+overview: {"problem": "Asha receives two refund notifications for one return.", "solution": "Use a unique event ID in an inbox and update the local ledger transactionally; acknowledge after commit.", "note": "Illustrative simulator · synthetic teaching scenario"}
 updated: "2026-12-18"
 video: "/blog/episodes/025/redesign/lesson.mp4"
 videoPoster: "/blog/episodes/025/redesign/poster.png"

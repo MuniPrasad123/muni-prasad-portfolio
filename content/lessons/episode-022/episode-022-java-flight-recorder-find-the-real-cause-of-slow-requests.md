@@ -7,11 +7,11 @@ tags: ["Commerce", "Backend engineering"]
 folder: "Systems engineering"
 cover: "/blog/episodes/022/cover.svg"
 coverAlt: "Architecture in Motion, episode 022"
-draft: true
+draft: false
 sample: false
 level: "Architecture in Motion · Episode 022"
 lab: "/blog/episodes/022/lab.html"
-overview: {"problem": "Asha waits for her order history while CPU spikes.", "solution": "Capture a bounded JFR recording under representative load and inspect allocation stacks, GC and CPU in JDK Mission Control.", "note": "Local review draft · illustrative simulator"}
+overview: {"problem": "Asha waits for her order history while CPU spikes.", "solution": "Capture a bounded JFR recording under representative load and inspect allocation stacks, GC and CPU in JDK Mission Control.", "note": "Illustrative simulator · synthetic teaching scenario"}
 updated: "2026-12-18"
 video: "/blog/episodes/022/redesign/lesson.mp4"
 videoPoster: "/blog/episodes/022/redesign/poster.png"

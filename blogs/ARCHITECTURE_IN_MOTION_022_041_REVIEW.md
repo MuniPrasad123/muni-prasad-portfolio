@@ -1,6 +1,6 @@
 # Architecture in Motion 022–041 review
 
-The twenty imports are drafts. Run the portfolio in development mode and open the links below. The production listing retains episodes 001–021 and the independent Navicat evaluation. Episode 042 is outside the package.
+Episodes 022–026 were approved for publication. Episodes 027–041 remain drafts. Run the portfolio in development mode to open the draft links below. The independent Navicat evaluation remains separate. Episode 042 is outside the package.
 
 The package supplies one narrated Episode 023 reference cut and silent motion previews for the other episodes. No supplied silent preview is attached to a lesson. A model-test pass verifies deterministic teaching calculations. It does not verify an application, database engine or benchmark.
 
@@ -8,11 +8,11 @@ Episode 022 has a Java Flight Recorder smoke fixture that wrote and read one syn
 
 | Batch | Draft | Lab model | Media release status |
 | --- | --- | --- | --- |
-| 022–030 | [022 · Java Flight Recorder: Find the Real Cause of Slow Requests](http://localhost:3004/blog/episode-022-java-flight-recorder-find-the-real-cause-of-slow-requests) | Pass | Narrated local preview; listening review pending |
-| 022–030 | [023 · Service Discovery and Graceful Routing](http://localhost:3004/blog/episode-023-service-discovery-and-graceful-routing) | Pass | Narrated local preview; listening review pending |
-| 022–030 | [024 · Distributed Transactions: Saga Orchestration](http://localhost:3004/blog/episode-024-distributed-transactions-saga-orchestration) | Pass | Narrated local preview; listening review pending |
-| 022–030 | [025 · Kafka Idempotent Consumers: Prevent Duplicate Refunds](http://localhost:3004/blog/episode-025-kafka-idempotent-consumers-prevent-duplicate-refunds) | Pass | Narrated local preview; listening review pending |
-| 022–030 | [026 · API Gateway Security: Stop Broken Object-Level Authorization](http://localhost:3004/blog/episode-026-api-gateway-security-stop-broken-object-level-authorization) | Pass | Narrated local preview; listening review pending |
+| 022–030 | [022 · Java Flight Recorder: Find the Real Cause of Slow Requests](http://localhost:3004/blog/episode-022-java-flight-recorder-find-the-real-cause-of-slow-requests) | Pass | Approved narrated release |
+| 022–030 | [023 · Service Discovery and Graceful Routing](http://localhost:3004/blog/episode-023-service-discovery-and-graceful-routing) | Pass | Approved narrated release |
+| 022–030 | [024 · Distributed Transactions: Saga Orchestration](http://localhost:3004/blog/episode-024-distributed-transactions-saga-orchestration) | Pass | Approved narrated release |
+| 022–030 | [025 · Kafka Idempotent Consumers: Prevent Duplicate Refunds](http://localhost:3004/blog/episode-025-kafka-idempotent-consumers-prevent-duplicate-refunds) | Pass | Approved narrated release |
+| 022–030 | [026 · API Gateway Security: Stop Broken Object-Level Authorization](http://localhost:3004/blog/episode-026-api-gateway-security-stop-broken-object-level-authorization) | Pass | Approved narrated release |
 | 022–030 | [027 · OpenTelemetry: Trace a Slow Checkout](http://localhost:3004/blog/episode-027-opentelemetry-trace-a-slow-checkout) | Pass | Final narration and animation pending |
 | 022–030 | [028 · Backpressure and Load Shedding: Protect Checkout](http://localhost:3004/blog/episode-028-backpressure-and-load-shedding-protect-checkout) | Pass | Final narration and animation pending |
 | 022–030 | [029 · Event-Driven Orders: Reliable State Changes](http://localhost:3004/blog/episode-029-event-driven-orders-reliable-state-changes) | Pass | Final narration and animation pending |
@@ -49,4 +49,4 @@ Each draft includes a 1080 × 1920 H.264/AAC video, synthetic Prabhat Neural Ind
 | 025 | 80.0 s | 26 | SQLite fixture checked rollback and intent deduplication on redelivery. |
 | 026 | 76.1 s | 22 | SQLite fixture checked ownership, tenant-scoped IDs and missing records. |
 
-Owner listening review and production approval are pending. Episodes 027–041 remain drafts.
+The owner approved publication of Episodes 022–026. Episodes 027–041 remain drafts.

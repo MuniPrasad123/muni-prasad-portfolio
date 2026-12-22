@@ -7,11 +7,11 @@ tags: ["Banking", "Backend engineering"]
 folder: "Systems engineering"
 cover: "/blog/episodes/024/cover.svg"
 coverAlt: "Architecture in Motion, episode 024"
-draft: true
+draft: false
 sample: false
 level: "Architecture in Motion · Episode 024"
 lab: "/blog/episodes/024/lab.html"
-overview: {"problem": "Ravi sees a debit but the transfer workflow cannot finish.", "solution": "Persist saga state, use idempotent steps and compensate only confirmed effects when business rules permit.", "note": "Local review draft · illustrative simulator"}
+overview: {"problem": "Ravi sees a debit but the transfer workflow cannot finish.", "solution": "Persist saga state, use idempotent steps and compensate only confirmed effects when business rules permit.", "note": "Illustrative simulator · synthetic teaching scenario"}
 updated: "2026-12-18"
 video: "/blog/episodes/024/redesign/lesson.mp4"
 videoPoster: "/blog/episodes/024/redesign/poster.png"

@@ -7,11 +7,11 @@ tags: ["Commerce", "Backend engineering"]
 folder: "Systems engineering"
 cover: "/blog/episodes/023/cover.svg"
 coverAlt: "Architecture in Motion, episode 023"
-draft: true
+draft: false
 sample: false
 level: "Architecture in Motion · Episode 023"
 lab: "/blog/episodes/023/lab.html"
-overview: {"problem": "Asha sees errors while a checkout instance is being replaced.", "solution": "Use readiness checks, remove draining endpoints, and allow in-flight requests to finish within a shutdown deadline.", "note": "Local review draft · illustrative simulator"}
+overview: {"problem": "Asha sees errors while a checkout instance is being replaced.", "solution": "Use readiness checks, remove draining endpoints, and allow in-flight requests to finish within a shutdown deadline.", "note": "Illustrative simulator · synthetic teaching scenario"}
 updated: "2026-12-18"
 video: "/blog/episodes/023/redesign/lesson.mp4"
 videoPoster: "/blog/episodes/023/redesign/poster.png"
