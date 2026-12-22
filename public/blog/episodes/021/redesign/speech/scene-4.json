@@ -1,0 +1,147 @@
+[
+  {
+    "start": 0.098541,
+    "end": 0.159207,
+    "text": "A"
+  },
+  {
+    "start": 0.159208,
+    "end": 0.498999,
+    "text": "late"
+  },
+  {
+    "start": 0.523291,
+    "end": 0.875249,
+    "text": "paid"
+  },
+  {
+    "start": 0.960208,
+    "end": 1.324291,
+    "text": "event"
+  },
+  {
+    "start": 1.324291,
+    "end": 1.700499,
+    "text": "still"
+  },
+  {
+    "start": 1.7005,
+    "end": 2.113125,
+    "text": "needs"
+  },
+  {
+    "start": 2.185916,
+    "end": 2.282999,
+    "text": "a"
+  },
+  {
+    "start": 2.283,
+    "end": 2.659208,
+    "text": "fresh"
+  },
+  {
+    "start": 2.70775,
+    "end": 3.266,
+    "text": "dispatch"
+  },
+  {
+    "start": 3.302416,
+    "end": 3.824249,
+    "text": "decision"
+  },
+  {
+    "start": 4.660208,
+    "end": 4.745166,
+    "text": "The"
+  },
+  {
+    "start": 4.757291,
+    "end": 5.364082,
+    "text": "database"
+  },
+  {
+    "start": 5.364083,
+    "end": 5.728166,
+    "text": "checks"
+  },
+  {
+    "start": 5.728166,
+    "end": 5.849499,
+    "text": "the"
+  },
+  {
+    "start": 5.8495,
+    "end": 6.237833,
+    "text": "current"
+  },
+  {
+    "start": 6.237875,
+    "end": 6.6505,
+    "text": "state"
+  },
+  {
+    "start": 6.735416,
+    "end": 6.990291,
+    "text": "and"
+  },
+  {
+    "start": 6.990291,
+    "end": 7.512124,
+    "text": "version"
+  },
+  {
+    "start": 8.373791,
+    "end": 8.616499,
+    "text": "When"
+  },
+  {
+    "start": 8.640791,
+    "end": 9.405332,
+    "text": "cancellation"
+  },
+  {
+    "start": 9.405333,
+    "end": 9.805833,
+    "text": "wins"
+  },
+  {
+    "start": 10.121375,
+    "end": 10.679625,
+    "text": "dispatch"
+  },
+  {
+    "start": 10.752416,
+    "end": 10.946582,
+    "text": "is"
+  },
+  {
+    "start": 10.946583,
+    "end": 11.359208,
+    "text": "blocked"
+  },
+  {
+    "start": 11.517,
+    "end": 11.735416,
+    "text": "and"
+  },
+  {
+    "start": 11.735416,
+    "end": 11.881041,
+    "text": "the"
+  },
+  {
+    "start": 11.881083,
+    "end": 12.354374,
+    "text": "refund"
+  },
+  {
+    "start": 12.354375,
+    "end": 12.815541,
+    "text": "remains"
+  },
+  {
+    "start": 12.815541,
+    "end": 13.288832,
+    "text": "pending"
+  }
+]

@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00:00.099 --> 00:00:02.150
+Asha cancels her paid order.
+
+00:00:03.010 --> 00:00:06.214
+But a generic message handler treats the cancellation
+
+00:00:06.214 --> 00:00:07.561
+like permission to ship.
+
+00:00:08.422 --> 00:00:11.286
+Now the warehouse is preparing a parcel she
+
+00:00:11.286 --> 00:00:12.585
+thought she had stopped.
+
+00:00:14.065 --> 00:00:16.723
+Imagine a warehouse clerk with two slips.
+
+00:00:17.571 --> 00:00:18.627
+One says paid.
+
+00:00:19.513 --> 00:00:21.649
+The other says hold this parcel.
+
+00:00:22.474 --> 00:00:25.010
+If every slip goes into the ship tray,
+
+00:00:25.350 --> 00:00:27.353
+the parcel can leave by mistake.
+
+00:00:28.865 --> 00:00:31.936
+In Java twenty one, sealed events list the
+
+00:00:31.948 --> 00:00:33.004
+allowed messages.
+
+00:00:33.864 --> 00:00:36.170
+Each record carries its own data.
+
+00:00:36.995 --> 00:00:40.454
+A pattern matching switch sends Cancellation Requested to
+
+00:00:40.454 --> 00:00:41.412
+the hold branch.
+
+00:00:42.899 --> 00:00:45.459
+A late paid event still needs a fresh
+
+00:00:45.508 --> 00:00:46.624
+dispatch decision.
+
+00:00:47.460 --> 00:00:50.312
+The database checks the current state and version.
+
+00:00:51.174 --> 00:00:54.681
+When cancellation wins, dispatch is blocked and the
+
+00:00:54.681 --> 00:00:56.089
+refund remains pending.
+
+00:00:57.565 --> 00:01:00.587
+The payment provider confirms the refund separately.
+
+00:01:01.435 --> 00:01:03.777
+Then Asha sees the refund confirmed.
+
+00:01:04.651 --> 00:01:07.406
+The event types keep the code clear, and
+
+00:01:07.406 --> 00:01:10.367
+the database guard keeps the parcel from shipping.

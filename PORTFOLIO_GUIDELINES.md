@@ -63,3 +63,10 @@ These preferences were requested by the owner. Apply them to future work in this
 - When the owner requests local changes for review, do not commit or push until approved. The current Kafka editorial, layout, animation, and theme refinements are local-review work.
 - Honor the owner's publishing instructions for each task; a previous general publishing preference does not override a newer local-only request.
 
+
+## Character-driven Architecture in Motion videos
+
+- Apply the animation standard to existing episodes when replacing media and to every new lesson in the approved series roadmap. Start with a character experiencing the problem, introduce a visual analogy, then show it becoming the architecture.
+- Use animated customers, engineers, servers, database mascots and request messengers as appropriate. Show the failing and corrected paths with purposeful motion, expressive characters, camera movement, code highlights and changing state counters. Finish with the customer outcome and engineering takeaway.
+- Target a 1080 × 1920 MP4 of 45–90 seconds. Include consistent Architecture in Motion branding, muniprasad.in/blog, synchronized visible English subtitles and a separate caption track. Use clear Indian male English narration and disclose synthetic voices.
+- Verify the rendered video, audible speech, caption synchronization, media paths and desktop and mobile playback before publishing. Use a full infographic canvas with sequential highlights for animated GIFs.

@@ -1,0 +1,70 @@
+WEBVTT
+
+00:00:00.099 --> 00:00:01.700
+Asha taps Place Order.
+
+00:00:02.549 --> 00:00:05.837
+She expects a confirmation, but the spinner keeps
+
+00:00:05.837 --> 00:00:06.323
+turning.
+
+00:00:07.184 --> 00:00:10.777
+Before retrying, check whether her original payment went
+
+00:00:10.813 --> 00:00:11.165
+through.
+
+00:00:12.665 --> 00:00:15.469
+Imagine two engineers, each holding one key.
+
+00:00:16.329 --> 00:00:19.848
+The checkout worker holds inventory and needs payment.
+
+00:00:20.722 --> 00:00:24.193
+The callback worker holds payment and needs inventory.
+
+00:00:25.699 --> 00:00:28.089
+Each worker waits for the other to release
+
+00:00:28.162 --> 00:00:28.648
+a lock.
+
+00:00:29.532 --> 00:00:30.697
+Neither can finish.
+
+00:00:31.559 --> 00:00:34.908
+In our local Java experiment, the detector finds
+
+00:00:34.945 --> 00:00:36.619
+both owners in a cycle.
+
+00:00:38.065 --> 00:00:39.898
+Use one order everywhere.
+
+00:00:40.758 --> 00:00:43.331
+Acquire inventory first, then payment.
+
+00:00:44.205 --> 00:00:47.360
+The second worker waits with empty hands, so
+
+00:00:47.384 --> 00:00:50.151
+the first can finish and release both keys.
+
+00:00:51.599 --> 00:00:54.851
+Keep remote payments outside locks and database
+
+00:00:54.851 --> 00:00:55.688
+transactions.
+
+00:00:56.512 --> 00:01:00.141
+Verify uncertain payments using the original operation
+
+00:01:00.189 --> 00:01:00.869
+identity.
+
+00:01:01.718 --> 00:01:05.177
+The lock fix restores progress, while reconciliation
+
+00:01:05.177 --> 00:01:06.403
+protects the customer.

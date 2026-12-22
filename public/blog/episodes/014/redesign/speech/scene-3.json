@@ -1,0 +1,142 @@
+[
+  {
+    "start": 0.098541,
+    "end": 0.207749,
+    "text": "The"
+  },
+  {
+    "start": 0.292708,
+    "end": 0.656791,
+    "text": "order"
+  },
+  {
+    "start": 0.656791,
+    "end": 1.178624,
+    "text": "service"
+  },
+  {
+    "start": 1.215041,
+    "end": 1.639791,
+    "text": "saves"
+  },
+  {
+    "start": 1.639791,
+    "end": 2.015999,
+    "text": "Paid"
+  },
+  {
+    "start": 2.016,
+    "end": 2.537833,
+    "text": "version"
+  },
+  {
+    "start": 2.537875,
+    "end": 2.768458,
+    "text": "two"
+  },
+  {
+    "start": 2.817,
+    "end": 3.059708,
+    "text": "and"
+  },
+  {
+    "start": 3.071833,
+    "end": 3.205333,
+    "text": "an"
+  },
+  {
+    "start": 3.205333,
+    "end": 3.787874,
+    "text": "outbox"
+  },
+  {
+    "start": 3.848541,
+    "end": 4.212624,
+    "text": "event"
+  },
+  {
+    "start": 4.212625,
+    "end": 4.734458,
+    "text": "together"
+  },
+  {
+    "start": 5.606791,
+    "end": 6.043666,
+    "text": "Kafka"
+  },
+  {
+    "start": 6.043708,
+    "end": 6.504874,
+    "text": "carries"
+  },
+  {
+    "start": 6.504875,
+    "end": 6.6505,
+    "text": "the"
+  },
+  {
+    "start": 6.6505,
+    "end": 7.196625,
+    "text": "update"
+  },
+  {
+    "start": 7.524291,
+    "end": 7.754874,
+    "text": "but"
+  },
+  {
+    "start": 7.754875,
+    "end": 7.9005,
+    "text": "the"
+  },
+  {
+    "start": 7.9005,
+    "end": 8.495166,
+    "text": "projection"
+  },
+  {
+    "start": 8.495166,
+    "end": 8.980582,
+    "text": "worker"
+  },
+  {
+    "start": 8.980583,
+    "end": 9.381083,
+    "text": "falls"
+  },
+  {
+    "start": 9.381083,
+    "end": 9.915083,
+    "text": "behind"
+  },
+  {
+    "start": 10.800958,
+    "end": 11.249999,
+    "text": "History"
+  },
+  {
+    "start": 11.25,
+    "end": 11.614083,
+    "text": "still"
+  },
+  {
+    "start": 11.614083,
+    "end": 12.014583,
+    "text": "reads"
+  },
+  {
+    "start": 12.026708,
+    "end": 12.463583,
+    "text": "Pending"
+  },
+  {
+    "start": 12.463583,
+    "end": 12.936874,
+    "text": "version"
+  },
+  {
+    "start": 12.936875,
+    "end": 13.300958,
+    "text": "one"
+  }
+]

@@ -11,12 +11,21 @@ draft: false
 sample: false
 level: "Architecture in Motion · Episode 020"
 lab: "/blog/episodes/020/lab.html"
-overview: {"problem":"Checkout stops waiting for a payment reply, reports failure, and invites a retry even though the provider may still complete the original request.","solution":"Separate read-only fan-out from payment effects, persist the attempt, reuse provider idempotency, and reconcile unknown outcomes.","note":"Illustrative system · animated browser lesson; no rendered MP4 supplied"}
+overview: {"problem":"Checkout stops waiting for a payment reply, reports failure, and invites a retry even though the provider may still complete the original request.","solution":"Separate read-only fan-out from payment effects, persist the attempt, reuse provider idempotency, and reconcile unknown outcomes.","note":"Illustrative system · animated browser lesson"}
+updated: "2026-12-18"
+video: "/blog/episodes/020/redesign/lesson.mp4"
+videoPoster: "/blog/episodes/020/redesign/poster.png"
+videoCaptions: "/blog/episodes/020/redesign/captions.vtt"
+videoCaption: "Character animation with synthetic Indian male English narration."
+videoSummary: "Follow payment operation A through a local deadline, a retry, verified late success and duplicate delivery."
+videoChapters: [{"time": 0.0, "label": "The screen says payment failed"}, {"time": 13.267, "label": "A receipt can arrive late"}, {"time": 27.267, "label": "The deadline is local"}, {"time": 42.933, "label": "Retry the lookup"}, {"time": 57.067, "label": "One payment, one intent"}]
 ---
 
 ## Start with the customer
 
 Checkout says Payment failed after a timeout. The shopper retries, but the original request may still authorize at the provider. Stopping the wait does not stop the payment.
+
+Think of ordering at a counter where the receipt printer runs out of paper. The cashier has lost the receipt they were waiting for, but the card terminal may already have approved the charge. The checkout API has the same problem when its deadline expires before the provider's response. The customer needs an honest **Payment pending** status and a way to check the original attempt.
 
 **Normal behavior:** Checkout records a logical payment attempt, sends its stable identity to the provider, and confirms only after a known successful result.
 
@@ -38,7 +47,7 @@ Then choose **Known decline** to test a different cause or a healthy/control pat
 
 ## Watch the animated walkthrough
 
-Use Auto-play in the interactive lab to follow the failure and recovery, or advance one event at a time. A narrated video is not available for this episode.
+[Watch the walkthrough](#lesson-video), then [open the lab](#interactive-lab) and choose **Timeout, late success, duplicate event** to replay the same incident. You can also [open the full animated infographic](/blog/episodes/020/redesign/highlights.gif).
 
 **Java 21 CompletableFuture, cancellation, deadlines and checkout failure propagation**
 
@@ -50,11 +59,16 @@ A shopper presses **Place Order**. Inventory reservation returns in 80 ms, but t
 ## The underlying failure
 A common implementation uses `CompletableFuture.supplyAsync()` for inventory, pricing and payment, then `allOf(...).join()`. There are three traps: (1) the default common pool is a shared resource; blocking HTTP calls can starve unrelated work, (2) `orTimeout()` completes the *future* exceptionally but does not reliably interrupt or cancel the underlying network call, and (3) sibling work can continue after one branch fails. `CompletableFuture.cancel(true)` likewise does not guarantee interruption of its running computation. A client disconnect does not reverse a payment.
 
+**Before:** Customer → checkout future → payment provider. A local deadline turns an unknown outcome into a failure message, and the retry can open a second attempt.
+
+**After:** Customer → saved payment attempt → payment provider. A deadline returns pending, and the retry reopens the saved attempt. A verified provider result then lets checkout confirm or decline it.
+
 ## Java 21 code: safe read-only fan-out
 The following JDK-only example runs on Java 21. It illustrates deadline handling, not payment authorization. Java 21's `StructuredTaskScope` is a preview API; this lesson uses standard `CompletableFuture` instead. Spring Boot should manage a dedicated bounded executor, rather than relying on `ForkJoinPool.commonPool()` for blocking I/O.
 
+The downloadable example compiled with `javac --release 21` and printed `Quote[stock=4, shippingCents=799]` locally. That run covers the successful quote path. It does not exercise an HTTP timeout, a payment provider or PostgreSQL.
+
 ```java
-import java.time.Duration;
 import java.util.concurrent.*;
 
 public class CheckoutReadFanout {
@@ -128,7 +142,7 @@ Use concurrency for independent read-only work; use durable orchestration for mo
 - [CheckoutReadFanout.java](/blog/episodes/020/examples/CheckoutReadFanout.java)
 - [schema_postgresql.sql](/blog/episodes/020/examples/schema_postgresql.sql)
 
-These are supplied teaching examples, not a complete deployable checkout service. They have not been executed as JVM or database tests in this integration. Read their dependencies and limits before running them in an isolated environment.
+These teaching files cover separate parts of checkout. The Java quote example ran locally. The PostgreSQL schema still needs a database integration run.
 
 ## Primary references used for this lesson
 

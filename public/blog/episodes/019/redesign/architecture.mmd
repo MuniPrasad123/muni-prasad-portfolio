@@ -1,0 +1,10 @@
+flowchart TD
+ A[Customer] --> G[Gateway] --> C[Checkout service]
+ C --> R[Short DB transaction: reservation and identity]
+ R --> P[Payment API outside locks and transaction]
+ P --> V{Verified outcome?}
+ V -->|Unknown| Q[Persist UNKNOWN and reconcile]
+ Q --> V
+ V -->|Success| O[Order update and outbox in one transaction]
+ O --> F[Fulfillment consumer]
+ V -->|Definitive failure| X[Guarded reservation release]

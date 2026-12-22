@@ -1,0 +1,257 @@
+{
+  "014": {
+    "scenario": "Lag, recovery, and stale replay",
+    "summary": "Follow ORD-101 from confirmed checkout through a delayed My Orders projection, recovery and a stale replay.",
+    "scenes": [
+      {
+        "title": "Payment confirmed. History pending.",
+        "voice": "Asha pays for her sneakers. Checkout confirms the payment, but My Orders still says payment pending. She wonders if she should pay again.",
+        "kind": "customer",
+        "left": "Payment pending",
+        "right": "Checkout confirmed",
+        "status": "ORD-101 • One payment",
+        "seconds": 0
+      },
+      {
+        "title": "One receipt, one display board",
+        "voice": "Think of a cashier who prints a receipt while a notice board still shows yesterday's information. The receipt records what happened. The board needs an update.",
+        "kind": "analogy",
+        "left": "Printed receipt",
+        "right": "Older display board",
+        "status": "Two views of the same order",
+        "seconds": 0
+      },
+      {
+        "title": "The saved order is ahead",
+        "voice": "The order service saves Paid version two and an outbox event together. Kafka carries the update, but the projection worker falls behind. History still reads Pending version one.",
+        "kind": "flow",
+        "left": "Write · PAID v2",
+        "right": "Read · PENDING v1",
+        "status": "Kafka • Consumer backlog",
+        "seconds": 0
+      },
+      {
+        "title": "Catch up without going backwards",
+        "voice": "When the consumer recovers, it writes Paid version two to history. An old Pending version one message arrives again. The database compares versions and keeps version two.",
+        "kind": "repair",
+        "left": "Incoming · PENDING v1",
+        "right": "Stored · PAID v2",
+        "status": "Apply only a newer version",
+        "seconds": 0
+      },
+      {
+        "title": "Show the verified outcome",
+        "voice": "While history catches up, show payment confirmed and history synchronizing when you have verified evidence. The history now shows Paid. Asha can see her order without paying again.",
+        "kind": "result",
+        "left": "Order paid",
+        "right": "History caught up",
+        "status": "ORD-101 • One payment",
+        "seconds": 0
+      }
+    ]
+  },
+  "020": {
+    "scenario": "Timeout, late success, duplicate event",
+    "summary": "Follow payment operation A through a local deadline, a retry, verified late success and duplicate delivery.",
+    "scenes": [
+      {
+        "title": "The screen says payment failed",
+        "voice": "Asha clicks Place Order. Checkout stops waiting and says her payment failed. She reaches for Retry, even though the provider could still approve the original payment.",
+        "kind": "customer",
+        "left": "Payment failed",
+        "right": "Provider still processing",
+        "status": "Operation A • Result unknown",
+        "seconds": 0
+      },
+      {
+        "title": "A receipt can arrive late",
+        "voice": "Think of a card terminal and a receipt printer. The printer can stop waiting for a receipt while the terminal keeps processing. The missing receipt tells you very little about the charge.",
+        "kind": "analogy",
+        "left": "Receipt delayed",
+        "right": "Terminal processing",
+        "status": "A local wait has ended",
+        "seconds": 0
+      },
+      {
+        "title": "The deadline is local",
+        "voice": "A Java future can time out while the payment provider is still working. Save operation A before calling the provider. When the reply is late, keep the outcome unknown and show payment pending.",
+        "kind": "flow",
+        "left": "Future · timed out",
+        "right": "Provider · processing",
+        "status": "Operation A • UNKNOWN",
+        "seconds": 0
+      },
+      {
+        "title": "Retry the lookup",
+        "voice": "Asha retries, and checkout reopens operation A using the same payment identity. A verified late success confirms that attempt and records a fulfillment intent in the same transaction.",
+        "kind": "repair",
+        "left": "Retry · operation A",
+        "right": "Verified late success",
+        "status": "One confirmed attempt",
+        "seconds": 0
+      },
+      {
+        "title": "One payment, one intent",
+        "voice": "When the success event arrives again, the consumer recognizes it. The saved state and deduplication record prevent another fulfillment intent. Asha sees the original order confirmed.",
+        "kind": "result",
+        "left": "Order confirmed",
+        "right": "Duplicate ignored",
+        "status": "Fulfillment intents • 1",
+        "seconds": 0
+      }
+    ]
+  },
+  "021": {
+    "scenario": "Cancellation mistaken for paid event",
+    "summary": "Follow a cancellation request through typed event handling, the dispatch hold and verified refund confirmation.",
+    "scenes": [
+      {
+        "title": "I cancelled. Why is it shipping?",
+        "voice": "Asha cancels her paid order. But a generic message handler treats the cancellation like permission to ship. Now the warehouse is preparing a parcel she thought she had stopped.",
+        "kind": "customer",
+        "left": "Cancellation pending",
+        "right": "Shipment scheduled",
+        "status": "One order • Conflicting actions",
+        "seconds": 0
+      },
+      {
+        "title": "Read the instruction first",
+        "voice": "Imagine a warehouse clerk with two slips. One says paid. The other says hold this parcel. If every slip goes into the ship tray, the parcel can leave by mistake.",
+        "kind": "analogy",
+        "left": "Paid slip",
+        "right": "Hold slip",
+        "status": "Different messages, different actions",
+        "seconds": 0
+      },
+      {
+        "title": "Give events distinct types",
+        "voice": "In Java twenty one, sealed events list the allowed messages. Each record carries its own data. A pattern matching switch sends Cancellation Requested to the hold branch.",
+        "kind": "flow",
+        "left": "Typed cancellation",
+        "right": "Hold fulfillment",
+        "status": "Java 21 • Exhaustive switch",
+        "seconds": 0
+      },
+      {
+        "title": "Check before dispatch",
+        "voice": "A late paid event still needs a fresh dispatch decision. The database checks the current state and version. When cancellation wins, dispatch is blocked and the refund remains pending.",
+        "kind": "repair",
+        "left": "Late paid event",
+        "right": "Dispatch blocked",
+        "status": "Version check • Cancellation wins",
+        "seconds": 0
+      },
+      {
+        "title": "Show the confirmed refund",
+        "voice": "The payment provider confirms the refund separately. Then Asha sees the refund confirmed. The event types keep the code clear, and the database guard keeps the parcel from shipping.",
+        "kind": "result",
+        "left": "Refund confirmed",
+        "right": "Fulfillment on hold",
+        "status": "Dispatches • 0",
+        "seconds": 0
+      }
+    ]
+  },
+  "022": {
+    "scenes": [
+      {
+        "voice": "Asha opens her order history and keeps waiting. The service is using more CPU than usual. We need to find where that work is going before we tune anything.",
+        "seconds": 0,
+        "kind": "customer",
+        "right": "CPU is elevated",
+        "status": "The symptom is slow requests",
+        "title": "Order history is slow",
+        "left": "Order history loading"
+      },
+      {
+        "voice": "Imagine a packing station making fresh boxes for every small task. Clearing the discarded boxes takes time too. In Java, short lived objects can create similar work for the garbage collector.",
+        "seconds": 0,
+        "kind": "analogy",
+        "right": "Clear discarded boxes",
+        "status": "Allocation can add cleanup work",
+        "title": "Follow the discarded boxes",
+        "left": "Create temporary boxes"
+      },
+      {
+        "voice": "Run the same workload while taking a bounded Java Flight Recorder sample. Open it in JDK Mission Control. Compare CPU samples, allocation stacks, and garbage collection pauses.",
+        "seconds": 0,
+        "kind": "flow",
+        "right": "Flight recording",
+        "status": "Match observations to the same time window",
+        "title": "Record a short sample",
+        "left": "Java service"
+      },
+      {
+        "voice": "In this example one history path builds temporary objects it does not need. Remove that verified hotspot, then rerun the same workload. The lab illustrates allocation units, which are a teaching scale.",
+        "seconds": 0,
+        "kind": "repair",
+        "right": "After · fewer allocations",
+        "status": "Compare equivalent workloads",
+        "title": "Fix the verified hotspot",
+        "left": "Before · more allocations"
+      },
+      {
+        "voice": "Check whether the order history returns the same correct results. Then measure request latency and CPU again. A smaller allocation count is a useful signal, and the customer still needs a faster response.",
+        "seconds": 0,
+        "kind": "result",
+        "right": "Recheck response time",
+        "status": "Evidence first, tuning second",
+        "title": "Measure the customer outcome",
+        "left": "Correct order history"
+      }
+    ],
+    "scenario": "Temporary objects per request",
+    "summary": "Follow an order history slowdown from allocation symptoms through a bounded JFR recording and a measured fix."
+  },
+  "023": {
+    "summary": "Follow a checkout request during a service replacement and see how routing and draining protect it.",
+    "scenario": "Requests during replacement",
+    "scenes": [
+      {
+        "left": "Place Order failed",
+        "seconds": 0,
+        "kind": "customer",
+        "voice": "Asha clicks Place Order during a release. One request succeeds and the next one fails. The checkout address stayed the same, but the servers behind it were changing.",
+        "title": "One checkout fails on refresh",
+        "status": "Some requests reach a changing instance",
+        "right": "A release is in progress"
+      },
+      {
+        "left": "Finish current customer",
+        "seconds": 0,
+        "kind": "analogy",
+        "voice": "Imagine a store with two counters. One stops accepting new shoppers and finishes serving the person already there. The floor manager sends arriving shoppers to the other counter.",
+        "title": "Take the closing counter off the sign",
+        "status": "Close to new work, then finish existing work",
+        "right": "Send arrivals elsewhere"
+      },
+      {
+        "left": "Router · old endpoint list",
+        "seconds": 0,
+        "kind": "flow",
+        "voice": "Service discovery gives the router a list of instances. A replacement can still be starting, and an old instance can be draining. An outdated list can send traffic to either one.",
+        "title": "The endpoint list is behind",
+        "status": "Requests can reach an unsuitable target",
+        "right": "Instance · draining"
+      },
+      {
+        "left": "Route fresh requests",
+        "seconds": 0,
+        "kind": "repair",
+        "voice": "Use readiness to admit healthy instances. Withdraw the draining endpoint, allow time for routing updates, and finish active requests within a shutdown deadline. Allow enough time in the platform termination budget.",
+        "title": "Remove, drain, and terminate",
+        "status": "Readiness alone has a propagation delay",
+        "right": "Drain existing requests"
+      },
+      {
+        "left": "Checkout remains reachable",
+        "seconds": 0,
+        "kind": "result",
+        "voice": "Now a fresh request reaches a ready instance, while the old one gets a chance to finish. Try the same replacement load in the simulator. Its counts illustrate routing, not a production guarantee.",
+        "title": "Keep checkout available",
+        "status": "Verify rollout behavior under controlled load",
+        "right": "Existing work can finish"
+      }
+    ]
+  }
+}

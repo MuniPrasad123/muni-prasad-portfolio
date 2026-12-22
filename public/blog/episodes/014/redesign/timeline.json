@@ -1,0 +1,289 @@
+{
+  "fps": 30,
+  "durationInFrames": 2040,
+  "voice": "en-IN-PrabhatNeural",
+  "scenes": [
+    {
+      "title": "Payment confirmed. History pending.",
+      "voice": "Asha pays for her sneakers. Checkout confirms the payment, but My Orders still says payment pending. She wonders if she should pay again.",
+      "kind": "customer",
+      "left": "Payment pending",
+      "right": "Checkout confirmed",
+      "status": "ORD-101 \u2022 One payment",
+      "seconds": 0,
+      "from": 0,
+      "frames": 357,
+      "audio": "blog/episodes/014/redesign/speech/scene-1.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 1.931083,
+          "text": "Asha pays for her sneakers."
+        },
+        {
+          "start": 2.779125,
+          "end": 6.152916,
+          "text": "Checkout confirms the payment, but My Orders still"
+        },
+        {
+          "start": 6.152916,
+          "end": 7.427166,
+          "text": "says payment pending."
+        },
+        {
+          "start": 8.300958,
+          "end": 10.558249,
+          "text": "She wonders if she should pay again."
+        }
+      ]
+    },
+    {
+      "title": "One receipt, one display board",
+      "voice": "Think of a cashier who prints a receipt while a notice board still shows yesterday's information. The receipt records what happened. The board needs an update.",
+      "kind": "analogy",
+      "left": "Printed receipt",
+      "right": "Older display board",
+      "status": "Two views of the same order",
+      "seconds": 0,
+      "from": 357,
+      "frames": 399,
+      "audio": "blog/episodes/014/redesign/speech/scene-2.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 2.537874,
+          "text": "Think of a cashier who prints a receipt"
+        },
+        {
+          "start": 2.598541,
+          "end": 6.166499,
+          "text": "while a notice board still shows yesterday's information."
+        },
+        {
+          "start": 7.026708,
+          "end": 9.101958,
+          "text": "The receipt records what happened."
+        },
+        {
+          "start": 9.975708,
+          "end": 11.893208,
+          "text": "The board needs an update."
+        }
+      ]
+    },
+    {
+      "title": "The saved order is ahead",
+      "voice": "The order service saves Paid version two and an outbox event together. Kafka carries the update, but the projection worker falls behind. History still reads Pending version one.",
+      "kind": "flow",
+      "left": "Write \u00b7 PAID v2",
+      "right": "Read \u00b7 PENDING v1",
+      "status": "Kafka \u2022 Consumer backlog",
+      "seconds": 0,
+      "from": 756,
+      "frames": 440,
+      "audio": "blog/episodes/014/redesign/speech/scene-3.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 3.059708,
+          "text": "The order service saves Paid version two and"
+        },
+        {
+          "start": 3.071833,
+          "end": 4.734458,
+          "text": "an outbox event together."
+        },
+        {
+          "start": 5.606791,
+          "end": 8.980582,
+          "text": "Kafka carries the update, but the projection worker"
+        },
+        {
+          "start": 8.980583,
+          "end": 9.915083,
+          "text": "falls behind."
+        },
+        {
+          "start": 10.800958,
+          "end": 13.300958,
+          "text": "History still reads Pending version one."
+        }
+      ]
+    },
+    {
+      "title": "Catch up without going backwards",
+      "voice": "When the consumer recovers, it writes Paid version two to history. An old Pending version one message arrives again. The database compares versions and keeps version two.",
+      "kind": "repair",
+      "left": "Incoming \u00b7 PENDING v1",
+      "right": "Stored \u00b7 PAID v2",
+      "status": "Apply only a newer version",
+      "seconds": 0,
+      "from": 1196,
+      "frames": 417,
+      "audio": "blog/episodes/014/redesign/speech/scene-4.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 3.350958,
+          "text": "When the consumer recovers, it writes Paid version"
+        },
+        {
+          "start": 3.350958,
+          "end": 4.079124,
+          "text": "two to history."
+        },
+        {
+          "start": 4.939333,
+          "end": 8.264583,
+          "text": "An old Pending version one message arrives again."
+        },
+        {
+          "start": 9.101958,
+          "end": 12.512124,
+          "text": "The database compares versions and keeps version two."
+        }
+      ]
+    },
+    {
+      "title": "Show the verified outcome",
+      "voice": "While history catches up, show payment confirmed and history synchronizing when you have verified evidence. The history now shows Paid. Asha can see her order without paying again.",
+      "kind": "result",
+      "left": "Order paid",
+      "right": "History caught up",
+      "status": "ORD-101 \u2022 One payment",
+      "seconds": 0,
+      "from": 1613,
+      "frames": 427,
+      "audio": "blog/episodes/014/redesign/speech/scene-5.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 3.545124,
+          "text": "While history catches up, show payment confirmed and"
+        },
+        {
+          "start": 3.545125,
+          "end": 6.664083,
+          "text": "history synchronizing when you have verified evidence."
+        },
+        {
+          "start": 7.5,
+          "end": 9.150499,
+          "text": "The history now shows Paid."
+        },
+        {
+          "start": 10.048541,
+          "end": 12.888333,
+          "text": "Asha can see her order without paying again."
+        }
+      ]
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.098541,
+      "end": 1.931083,
+      "text": "Asha pays for her sneakers."
+    },
+    {
+      "start": 2.779125,
+      "end": 6.152916,
+      "text": "Checkout confirms the payment, but My Orders still"
+    },
+    {
+      "start": 6.152916,
+      "end": 7.427166,
+      "text": "says payment pending."
+    },
+    {
+      "start": 8.300958,
+      "end": 10.558249,
+      "text": "She wonders if she should pay again."
+    },
+    {
+      "start": 11.998541000000001,
+      "end": 14.437874,
+      "text": "Think of a cashier who prints a receipt"
+    },
+    {
+      "start": 14.498541,
+      "end": 18.066499,
+      "text": "while a notice board still shows yesterday's information."
+    },
+    {
+      "start": 18.926708,
+      "end": 21.001958000000002,
+      "text": "The receipt records what happened."
+    },
+    {
+      "start": 21.875708,
+      "end": 23.793208,
+      "text": "The board needs an update."
+    },
+    {
+      "start": 25.298541,
+      "end": 28.259708,
+      "text": "The order service saves Paid version two and"
+    },
+    {
+      "start": 28.271833,
+      "end": 29.934458,
+      "text": "an outbox event together."
+    },
+    {
+      "start": 30.806791,
+      "end": 34.180582,
+      "text": "Kafka carries the update, but the projection worker"
+    },
+    {
+      "start": 34.180583,
+      "end": 35.115083,
+      "text": "falls behind."
+    },
+    {
+      "start": 36.000958,
+      "end": 38.500958,
+      "text": "History still reads Pending version one."
+    },
+    {
+      "start": 39.965207666666664,
+      "end": 43.217624666666666,
+      "text": "When the consumer recovers, it writes Paid version"
+    },
+    {
+      "start": 43.217624666666666,
+      "end": 43.94579066666667,
+      "text": "two to history."
+    },
+    {
+      "start": 44.805999666666665,
+      "end": 48.13124966666667,
+      "text": "An old Pending version one message arrives again."
+    },
+    {
+      "start": 48.96862466666667,
+      "end": 52.37879066666667,
+      "text": "The database compares versions and keeps version two."
+    },
+    {
+      "start": 53.86520766666666,
+      "end": 57.31179066666667,
+      "text": "While history catches up, show payment confirmed and"
+    },
+    {
+      "start": 57.311791666666664,
+      "end": 60.430749666666664,
+      "text": "history synchronizing when you have verified evidence."
+    },
+    {
+      "start": 61.266666666666666,
+      "end": 62.91716566666666,
+      "text": "The history now shows Paid."
+    },
+    {
+      "start": 63.815207666666666,
+      "end": 66.65499966666667,
+      "text": "Asha can see her order without paying again."
+    }
+  ]
+}

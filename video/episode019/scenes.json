@@ -1,0 +1,32 @@
+[
+  {
+    "voice": "Asha taps Place Order. She expects a confirmation, but the spinner keeps turning. Before retrying, check whether her original payment went through.",
+    "title": "Waiting for confirmation",
+    "phase": "0",
+    "seconds": 1
+  },
+  {
+    "voice": "Imagine two engineers, each holding one key. The checkout worker holds inventory and needs payment. The callback worker holds payment and needs inventory.",
+    "title": "Two workers, two keys",
+    "phase": "1",
+    "seconds": 1
+  },
+  {
+    "voice": "Each worker waits for the other to release a lock. Neither can finish. In our local Java experiment, the detector finds both owners in a cycle.",
+    "title": "Find the circular wait",
+    "phase": "2",
+    "seconds": 1
+  },
+  {
+    "voice": "Use one order everywhere. Acquire inventory first, then payment. The second worker waits with empty hands, so the first can finish and release both keys.",
+    "title": "Acquire locks in one order",
+    "phase": "3",
+    "seconds": 1
+  },
+  {
+    "voice": "Keep remote payments outside locks and database transactions. Verify uncertain payments using the original operation identity. The lock fix restores progress, while reconciliation protects the customer.",
+    "title": "Verify the payment outcome",
+    "phase": "4",
+    "seconds": 1
+  }
+]

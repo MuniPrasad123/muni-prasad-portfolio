@@ -4,7 +4,6 @@ description: "Payment succeeds for ORD-101, but My Orders still says PENDING. Fo
 slug: "cqrs-eventual-consistency-order-status"
 folder: "Kafka & distributed workflows"
 date: "2026-11-14"
-updated: "2026-11-19"
 tags: ["Java","Spring Boot","Kafka","PostgreSQL","Distributed systems"]
 cover: "/blog/thumbnails/episode-014.svg"
 coverAlt: "A confirmed payment is written first and a separate order-status read model catches up later."
@@ -12,7 +11,14 @@ draft: false
 sample: false
 level: "Architecture in Motion · Episode 014"
 lab: "/blog/episodes/014/lab.html"
-overview: {"problem":"A shopper pays ₹4,999 for ORD-101. Checkout confirms the order, but My Orders still shows PENDING v1.","solution":"Keep one authoritative payment outcome, publish a durable outbox snapshot and update history with an atomic version guard.","note":"Illustrative incident · nine-step journey and eight failure scenarios · narrated video pending"}
+overview: {"problem":"A shopper pays ₹4,999 for ORD-101. Checkout confirms the order, but My Orders still shows PENDING v1.","solution":"Keep one authoritative payment outcome, publish a durable outbox snapshot and update history with an atomic version guard.","note":"Illustrative incident · nine-step journey and eight failure scenarios"}
+updated: "2026-12-18"
+video: "/blog/episodes/014/redesign/lesson.mp4"
+videoPoster: "/blog/episodes/014/redesign/poster.png"
+videoCaptions: "/blog/episodes/014/redesign/captions.vtt"
+videoCaption: "Character animation with synthetic Indian male English narration."
+videoSummary: "Follow ORD-101 from confirmed checkout through a delayed My Orders projection, recovery and a stale replay."
+videoChapters: [{"time": 0.0, "label": "Payment confirmed. History pending."}, {"time": 11.9, "label": "One receipt, one display board"}, {"time": 25.2, "label": "The saved order is ahead"}, {"time": 39.867, "label": "Catch up without going backwards"}, {"time": 53.767, "label": "Show the verified outcome"}]
 ---
 
 ## 1. The customer problem: one purchase, two answers
@@ -46,6 +52,8 @@ Click each architecture component in the lab to inspect it. The write database a
 Kafka carries complete **order-status snapshots** keyed by `ORD-101`. It does not query the payment provider, update PostgreSQL automatically or make the two stores commit together.
 
 ## 5. Follow the nine-step journey
+
+[Watch the walkthrough](#lesson-video), then [open the lab](#interactive-lab) and choose **Lag, recovery, and stale replay** to replay the same incident. You can also [open the full animated infographic](/blog/episodes/014/redesign/highlights.gif).
 
 The original compact simulation window above retains its side-by-side unsafe/protected comparison. Expand **Explore the extended nine-step journey and eight failure scenarios** beneath it, then choose **Nine-step journey**. Each numbered step shows active components, data, customer message, explanation and accumulated trace.
 

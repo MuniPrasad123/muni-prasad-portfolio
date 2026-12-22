@@ -1,0 +1,132 @@
+[
+  {
+    "start": 0.098541,
+    "end": 0.316999,
+    "text": "Each"
+  },
+  {
+    "start": 0.317,
+    "end": 0.766,
+    "text": "worker"
+  },
+  {
+    "start": 0.766,
+    "end": 1.178625,
+    "text": "waits"
+  },
+  {
+    "start": 1.178625,
+    "end": 1.384916,
+    "text": "for"
+  },
+  {
+    "start": 1.384958,
+    "end": 1.530583,
+    "text": "the"
+  },
+  {
+    "start": 1.59125,
+    "end": 1.918916,
+    "text": "other"
+  },
+  {
+    "start": 1.918916,
+    "end": 2.064541,
+    "text": "to"
+  },
+  {
+    "start": 2.064583,
+    "end": 2.489333,
+    "text": "release"
+  },
+  {
+    "start": 2.562125,
+    "end": 2.647083,
+    "text": "a"
+  },
+  {
+    "start": 2.647083,
+    "end": 3.047583,
+    "text": "lock"
+  },
+  {
+    "start": 3.932041,
+    "end": 4.344666,
+    "text": "Neither"
+  },
+  {
+    "start": 4.356791,
+    "end": 4.611666,
+    "text": "can"
+  },
+  {
+    "start": 4.611666,
+    "end": 5.097082,
+    "text": "finish"
+  },
+  {
+    "start": 5.95875,
+    "end": 6.067958,
+    "text": "In"
+  },
+  {
+    "start": 6.1165,
+    "end": 6.347083,
+    "text": "our"
+  },
+  {
+    "start": 6.347083,
+    "end": 6.796124,
+    "text": "local"
+  },
+  {
+    "start": 6.796125,
+    "end": 7.160208,
+    "text": "Java"
+  },
+  {
+    "start": 7.233,
+    "end": 7.888333,
+    "text": "experiment"
+  },
+  {
+    "start": 8.240291,
+    "end": 8.337374,
+    "text": "the"
+  },
+  {
+    "start": 8.337375,
+    "end": 8.8835,
+    "text": "detector"
+  },
+  {
+    "start": 8.8835,
+    "end": 9.30825,
+    "text": "finds"
+  },
+  {
+    "start": 9.344666,
+    "end": 9.660207,
+    "text": "both"
+  },
+  {
+    "start": 9.769416,
+    "end": 10.218457,
+    "text": "owners"
+  },
+  {
+    "start": 10.279125,
+    "end": 10.4005,
+    "text": "in"
+  },
+  {
+    "start": 10.412625,
+    "end": 10.485416,
+    "text": "a"
+  },
+  {
+    "start": 10.485416,
+    "end": 11.019416,
+    "text": "cycle"
+  }
+]

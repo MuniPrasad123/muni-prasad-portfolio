@@ -1,0 +1,319 @@
+{
+  "fps": 30,
+  "durationInFrames": 2152,
+  "voice": "en-IN-PrabhatNeural",
+  "scenes": [
+    {
+      "title": "I cancelled. Why is it shipping?",
+      "voice": "Asha cancels her paid order. But a generic message handler treats the cancellation like permission to ship. Now the warehouse is preparing a parcel she thought she had stopped.",
+      "kind": "customer",
+      "left": "Cancellation pending",
+      "right": "Shipment scheduled",
+      "status": "One order \u2022 Conflicting actions",
+      "seconds": 0,
+      "from": 0,
+      "frames": 419,
+      "audio": "blog/episodes/021/redesign/speech/scene-1.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 2.1495,
+          "text": "Asha cancels her paid order."
+        },
+        {
+          "start": 3.009708,
+          "end": 6.213583,
+          "text": "But a generic message handler treats the cancellation"
+        },
+        {
+          "start": 6.213583,
+          "end": 7.560666,
+          "text": "like permission to ship."
+        },
+        {
+          "start": 8.422333,
+          "end": 11.286416,
+          "text": "Now the warehouse is preparing a parcel she"
+        },
+        {
+          "start": 11.286416,
+          "end": 12.584957,
+          "text": "thought she had stopped."
+        }
+      ]
+    },
+    {
+      "title": "Read the instruction first",
+      "voice": "Imagine a warehouse clerk with two slips. One says paid. The other says hold this parcel. If every slip goes into the ship tray, the parcel can leave by mistake.",
+      "kind": "analogy",
+      "left": "Paid slip",
+      "right": "Hold slip",
+      "status": "Different messages, different actions",
+      "seconds": 0,
+      "from": 419,
+      "frames": 444,
+      "audio": "blog/episodes/021/redesign/speech/scene-2.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 2.756291,
+          "text": "Imagine a warehouse clerk with two slips."
+        },
+        {
+          "start": 3.604375,
+          "end": 4.660208,
+          "text": "One says paid."
+        },
+        {
+          "start": 5.546125,
+          "end": 7.682041,
+          "text": "The other says hold this parcel."
+        },
+        {
+          "start": 8.507291,
+          "end": 11.043708,
+          "text": "If every slip goes into the ship tray,"
+        },
+        {
+          "start": 11.3835,
+          "end": 13.385916,
+          "text": "the parcel can leave by mistake."
+        }
+      ]
+    },
+    {
+      "title": "Give events distinct types",
+      "voice": "In Java twenty one, sealed events list the allowed messages. Each record carries its own data. A pattern matching switch sends Cancellation Requested to the hold branch.",
+      "kind": "flow",
+      "left": "Typed cancellation",
+      "right": "Hold fulfillment",
+      "status": "Java 21 \u2022 Exhaustive switch",
+      "seconds": 0,
+      "from": 863,
+      "frames": 421,
+      "audio": "blog/episodes/021/redesign/speech/scene-3.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 3.168957,
+          "text": "In Java twenty one, sealed events list the"
+        },
+        {
+          "start": 3.181083,
+          "end": 4.236874,
+          "text": "allowed messages."
+        },
+        {
+          "start": 5.097083,
+          "end": 7.402916,
+          "text": "Each record carries its own data."
+        },
+        {
+          "start": 8.228166,
+          "end": 11.686874,
+          "text": "A pattern matching switch sends Cancellation Requested to"
+        },
+        {
+          "start": 11.686875,
+          "end": 12.645624,
+          "text": "the hold branch."
+        }
+      ]
+    },
+    {
+      "title": "Check before dispatch",
+      "voice": "A late paid event still needs a fresh dispatch decision. The database checks the current state and version. When cancellation wins, dispatch is blocked and the refund remains pending.",
+      "kind": "repair",
+      "left": "Late paid event",
+      "right": "Dispatch blocked",
+      "status": "Version check \u2022 Cancellation wins",
+      "seconds": 0,
+      "from": 1284,
+      "frames": 440,
+      "audio": "blog/episodes/021/redesign/speech/scene-4.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 2.659208,
+          "text": "A late paid event still needs a fresh"
+        },
+        {
+          "start": 2.70775,
+          "end": 3.824249,
+          "text": "dispatch decision."
+        },
+        {
+          "start": 4.660208,
+          "end": 7.512124,
+          "text": "The database checks the current state and version."
+        },
+        {
+          "start": 8.373791,
+          "end": 11.881041,
+          "text": "When cancellation wins, dispatch is blocked and the"
+        },
+        {
+          "start": 11.881083,
+          "end": 13.288832,
+          "text": "refund remains pending."
+        }
+      ]
+    },
+    {
+      "title": "Show the confirmed refund",
+      "voice": "The payment provider confirms the refund separately. Then Asha sees the refund confirmed. The event types keep the code clear, and the database guard keeps the parcel from shipping.",
+      "kind": "result",
+      "left": "Refund confirmed",
+      "right": "Fulfillment on hold",
+      "status": "Dispatches \u2022 0",
+      "seconds": 0,
+      "from": 1724,
+      "frames": 428,
+      "audio": "blog/episodes/021/redesign/speech/scene-5.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 3.120374,
+          "text": "The payment provider confirms the refund separately."
+        },
+        {
+          "start": 3.968458,
+          "end": 6.310708,
+          "text": "Then Asha sees the refund confirmed."
+        },
+        {
+          "start": 7.184458,
+          "end": 9.939332,
+          "text": "The event types keep the code clear, and"
+        },
+        {
+          "start": 9.939333,
+          "end": 12.900499,
+          "text": "the database guard keeps the parcel from shipping."
+        }
+      ]
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.098541,
+      "end": 2.1495,
+      "text": "Asha cancels her paid order."
+    },
+    {
+      "start": 3.009708,
+      "end": 6.213583,
+      "text": "But a generic message handler treats the cancellation"
+    },
+    {
+      "start": 6.213583,
+      "end": 7.560666,
+      "text": "like permission to ship."
+    },
+    {
+      "start": 8.422333,
+      "end": 11.286416,
+      "text": "Now the warehouse is preparing a parcel she"
+    },
+    {
+      "start": 11.286416,
+      "end": 12.584957,
+      "text": "thought she had stopped."
+    },
+    {
+      "start": 14.065207666666668,
+      "end": 16.722957666666666,
+      "text": "Imagine a warehouse clerk with two slips."
+    },
+    {
+      "start": 17.571041666666666,
+      "end": 18.626874666666666,
+      "text": "One says paid."
+    },
+    {
+      "start": 19.512791666666665,
+      "end": 21.648707666666667,
+      "text": "The other says hold this parcel."
+    },
+    {
+      "start": 22.473957666666667,
+      "end": 25.010374666666667,
+      "text": "If every slip goes into the ship tray,"
+    },
+    {
+      "start": 25.350166666666667,
+      "end": 27.352582666666667,
+      "text": "the parcel can leave by mistake."
+    },
+    {
+      "start": 28.865207666666667,
+      "end": 31.935623666666665,
+      "text": "In Java twenty one, sealed events list the"
+    },
+    {
+      "start": 31.947749666666667,
+      "end": 33.003540666666666,
+      "text": "allowed messages."
+    },
+    {
+      "start": 33.86374966666666,
+      "end": 36.16958266666666,
+      "text": "Each record carries its own data."
+    },
+    {
+      "start": 36.99483266666667,
+      "end": 40.45354066666667,
+      "text": "A pattern matching switch sends Cancellation Requested to"
+    },
+    {
+      "start": 40.453541666666666,
+      "end": 41.412290666666664,
+      "text": "the hold branch."
+    },
+    {
+      "start": 42.898540999999994,
+      "end": 45.459208,
+      "text": "A late paid event still needs a fresh"
+    },
+    {
+      "start": 45.507749999999994,
+      "end": 46.624249,
+      "text": "dispatch decision."
+    },
+    {
+      "start": 47.460207999999994,
+      "end": 50.312124,
+      "text": "The database checks the current state and version."
+    },
+    {
+      "start": 51.173790999999994,
+      "end": 54.68104099999999,
+      "text": "When cancellation wins, dispatch is blocked and the"
+    },
+    {
+      "start": 54.681083,
+      "end": 56.088832,
+      "text": "refund remains pending."
+    },
+    {
+      "start": 57.565207666666666,
+      "end": 60.58704066666667,
+      "text": "The payment provider confirms the refund separately."
+    },
+    {
+      "start": 61.43512466666667,
+      "end": 63.77737466666667,
+      "text": "Then Asha sees the refund confirmed."
+    },
+    {
+      "start": 64.65112466666668,
+      "end": 67.40599866666668,
+      "text": "The event types keep the code clear, and"
+    },
+    {
+      "start": 67.40599966666667,
+      "end": 70.36716566666666,
+      "text": "the database guard keeps the parcel from shipping."
+    }
+  ]
+}

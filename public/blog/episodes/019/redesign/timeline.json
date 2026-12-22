@@ -1,0 +1,294 @@
+{
+  "fps": 30,
+  "durationInFrames": 2034,
+  "voice": "en-IN-PrabhatNeural",
+  "scenes": [
+    {
+      "voice": "Asha taps Place Order. She expects a confirmation, but the spinner keeps turning. Before retrying, check whether her original payment went through.",
+      "title": "Waiting for confirmation",
+      "phase": "0",
+      "seconds": 1,
+      "from": 0,
+      "frames": 377,
+      "audio": "blog/episodes/019/redesign/speech/scene-1.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 1.700458,
+          "text": "Asha taps Place Order."
+        },
+        {
+          "start": 2.548541,
+          "end": 5.837374,
+          "text": "She expects a confirmation, but the spinner keeps"
+        },
+        {
+          "start": 5.837375,
+          "end": 6.322791,
+          "text": "turning."
+        },
+        {
+          "start": 7.184458,
+          "end": 10.776707,
+          "text": "Before retrying, check whether her original payment went"
+        },
+        {
+          "start": 10.813125,
+          "end": 11.165083,
+          "text": "through."
+        }
+      ]
+    },
+    {
+      "voice": "Imagine two engineers, each holding one key. The checkout worker holds inventory and needs payment. The callback worker holds payment and needs inventory.",
+      "title": "Two workers, two keys",
+      "phase": "1",
+      "seconds": 1,
+      "from": 377,
+      "frames": 391,
+      "audio": "blog/episodes/019/redesign/speech/scene-2.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 2.901958,
+          "text": "Imagine two engineers, each holding one key."
+        },
+        {
+          "start": 3.762125,
+          "end": 7.281541,
+          "text": "The checkout worker holds inventory and needs payment."
+        },
+        {
+          "start": 8.155333,
+          "end": 11.626207,
+          "text": "The callback worker holds payment and needs inventory."
+        }
+      ]
+    },
+    {
+      "voice": "Each worker waits for the other to release a lock. Neither can finish. In our local Java experiment, the detector finds both owners in a cycle.",
+      "title": "Find the circular wait",
+      "phase": "2",
+      "seconds": 1,
+      "from": 768,
+      "frames": 371,
+      "audio": "blog/episodes/019/redesign/speech/scene-3.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 2.489333,
+          "text": "Each worker waits for the other to release"
+        },
+        {
+          "start": 2.562125,
+          "end": 3.047583,
+          "text": "a lock."
+        },
+        {
+          "start": 3.932041,
+          "end": 5.097082,
+          "text": "Neither can finish."
+        },
+        {
+          "start": 5.95875,
+          "end": 9.30825,
+          "text": "In our local Java experiment, the detector finds"
+        },
+        {
+          "start": 9.344666,
+          "end": 11.019416,
+          "text": "both owners in a cycle."
+        }
+      ]
+    },
+    {
+      "voice": "Use one order everywhere. Acquire inventory first, then payment. The second worker waits with empty hands, so the first can finish and release both keys.",
+      "title": "Acquire locks in one order",
+      "phase": "3",
+      "seconds": 1,
+      "from": 1139,
+      "frames": 406,
+      "audio": "blog/episodes/019/redesign/speech/scene-4.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 1.931082,
+          "text": "Use one order everywhere."
+        },
+        {
+          "start": 2.79125,
+          "end": 5.364041,
+          "text": "Acquire inventory first, then payment."
+        },
+        {
+          "start": 6.237875,
+          "end": 9.393166,
+          "text": "The second worker waits with empty hands, so"
+        },
+        {
+          "start": 9.417458,
+          "end": 12.184457,
+          "text": "the first can finish and release both keys."
+        }
+      ]
+    },
+    {
+      "voice": "Keep remote payments outside locks and database transactions. Verify uncertain payments using the original operation identity. The lock fix restores progress, while reconciliation protects the customer.",
+      "title": "Verify the payment outcome",
+      "phase": "4",
+      "seconds": 1,
+      "from": 1545,
+      "frames": 489,
+      "audio": "blog/episodes/019/redesign/speech/scene-5.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 3.350957,
+          "text": "Keep remote payments outside locks and database"
+        },
+        {
+          "start": 3.350958,
+          "end": 4.188333,
+          "text": "transactions."
+        },
+        {
+          "start": 5.012125,
+          "end": 8.640791,
+          "text": "Verify uncertain payments using the original operation"
+        },
+        {
+          "start": 8.689333,
+          "end": 9.368958,
+          "text": "identity."
+        },
+        {
+          "start": 10.218458,
+          "end": 13.677166,
+          "text": "The lock fix restores progress, while reconciliation"
+        },
+        {
+          "start": 13.677166,
+          "end": 14.902916,
+          "text": "protects the customer."
+        }
+      ]
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.098541,
+      "end": 1.700458,
+      "text": "Asha taps Place Order."
+    },
+    {
+      "start": 2.548541,
+      "end": 5.837374,
+      "text": "She expects a confirmation, but the spinner keeps"
+    },
+    {
+      "start": 5.837375,
+      "end": 6.322791,
+      "text": "turning."
+    },
+    {
+      "start": 7.184458,
+      "end": 10.776707,
+      "text": "Before retrying, check whether her original payment went"
+    },
+    {
+      "start": 10.813125,
+      "end": 11.165083,
+      "text": "through."
+    },
+    {
+      "start": 12.665207666666667,
+      "end": 15.468624666666667,
+      "text": "Imagine two engineers, each holding one key."
+    },
+    {
+      "start": 16.328791666666667,
+      "end": 19.848207666666667,
+      "text": "The checkout worker holds inventory and needs payment."
+    },
+    {
+      "start": 20.72199966666667,
+      "end": 24.192873666666667,
+      "text": "The callback worker holds payment and needs inventory."
+    },
+    {
+      "start": 25.698541000000002,
+      "end": 28.089333,
+      "text": "Each worker waits for the other to release"
+    },
+    {
+      "start": 28.162125000000003,
+      "end": 28.647583,
+      "text": "a lock."
+    },
+    {
+      "start": 29.532041,
+      "end": 30.697082,
+      "text": "Neither can finish."
+    },
+    {
+      "start": 31.558750000000003,
+      "end": 34.90825,
+      "text": "In our local Java experiment, the detector finds"
+    },
+    {
+      "start": 34.944666,
+      "end": 36.619416,
+      "text": "both owners in a cycle."
+    },
+    {
+      "start": 38.065207666666666,
+      "end": 39.89774866666667,
+      "text": "Use one order everywhere."
+    },
+    {
+      "start": 40.75791666666667,
+      "end": 43.33070766666667,
+      "text": "Acquire inventory first, then payment."
+    },
+    {
+      "start": 44.20454166666667,
+      "end": 47.35983266666667,
+      "text": "The second worker waits with empty hands, so"
+    },
+    {
+      "start": 47.384124666666665,
+      "end": 50.15112366666667,
+      "text": "the first can finish and release both keys."
+    },
+    {
+      "start": 51.598541,
+      "end": 54.850957,
+      "text": "Keep remote payments outside locks and database"
+    },
+    {
+      "start": 54.850958,
+      "end": 55.688333,
+      "text": "transactions."
+    },
+    {
+      "start": 56.512125,
+      "end": 60.140791,
+      "text": "Verify uncertain payments using the original operation"
+    },
+    {
+      "start": 60.189333,
+      "end": 60.868958,
+      "text": "identity."
+    },
+    {
+      "start": 61.718458,
+      "end": 65.177166,
+      "text": "The lock fix restores progress, while reconciliation"
+    },
+    {
+      "start": 65.177166,
+      "end": 66.402916,
+      "text": "protects the customer."
+    }
+  ]
+}

@@ -1,0 +1,319 @@
+{
+  "fps": 30,
+  "durationInFrames": 2156,
+  "voice": "en-IN-PrabhatNeural",
+  "scenes": [
+    {
+      "title": "The screen says payment failed",
+      "voice": "Asha clicks Place Order. Checkout stops waiting and says her payment failed. She reaches for Retry, even though the provider could still approve the original payment.",
+      "kind": "customer",
+      "left": "Payment failed",
+      "right": "Provider still processing",
+      "status": "Operation A \u2022 Result unknown",
+      "seconds": 0,
+      "from": 0,
+      "frames": 398,
+      "audio": "blog/episodes/020/redesign/speech/scene-1.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 1.676208,
+          "text": "Asha clicks Place Order."
+        },
+        {
+          "start": 2.536416,
+          "end": 5.776666,
+          "text": "Checkout stops waiting and says her payment failed."
+        },
+        {
+          "start": 6.6505,
+          "end": 9.635916,
+          "text": "She reaches for Retry, even though the provider"
+        },
+        {
+          "start": 9.635916,
+          "end": 11.893166,
+          "text": "could still approve the original payment."
+        }
+      ]
+    },
+    {
+      "title": "A receipt can arrive late",
+      "voice": "Think of a card terminal and a receipt printer. The printer can stop waiting for a receipt while the terminal keeps processing. The missing receipt tells you very little about the charge.",
+      "kind": "analogy",
+      "left": "Receipt delayed",
+      "right": "Terminal processing",
+      "status": "A local wait has ended",
+      "seconds": 0,
+      "from": 398,
+      "frames": 420,
+      "audio": "blog/episodes/020/redesign/speech/scene-2.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 2.562166,
+          "text": "Think of a card terminal and a receipt"
+        },
+        {
+          "start": 2.622833,
+          "end": 3.096124,
+          "text": "printer."
+        },
+        {
+          "start": 3.956291,
+          "end": 6.383499,
+          "text": "The printer can stop waiting for a receipt"
+        },
+        {
+          "start": 6.444166,
+          "end": 8.422333,
+          "text": "while the terminal keeps processing."
+        },
+        {
+          "start": 9.271833,
+          "end": 11.965999,
+          "text": "The missing receipt tells you very little about"
+        },
+        {
+          "start": 11.966,
+          "end": 12.572832,
+          "text": "the charge."
+        }
+      ]
+    },
+    {
+      "title": "The deadline is local",
+      "voice": "A Java future can time out while the payment provider is still working. Save operation A before calling the provider. When the reply is late, keep the outcome unknown and show payment pending.",
+      "kind": "flow",
+      "left": "Future \u00b7 timed out",
+      "right": "Provider \u00b7 processing",
+      "status": "Operation A \u2022 UNKNOWN",
+      "seconds": 0,
+      "from": 818,
+      "frames": 470,
+      "audio": "blog/episodes/020/redesign/speech/scene-3.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 2.404374,
+          "text": "A Java future can time out while the"
+        },
+        {
+          "start": 2.404375,
+          "end": 4.758749,
+          "text": "payment provider is still working."
+        },
+        {
+          "start": 5.606791,
+          "end": 8.434458,
+          "text": "Save operation A before calling the provider."
+        },
+        {
+          "start": 9.30825,
+          "end": 12.087374,
+          "text": "When the reply is late, keep the outcome"
+        },
+        {
+          "start": 12.160208,
+          "end": 14.271832,
+          "text": "unknown and show payment pending."
+        }
+      ]
+    },
+    {
+      "title": "Retry the lookup",
+      "voice": "Asha retries, and checkout reopens operation A using the same payment identity. A verified late success confirms that attempt and records a fulfillment intent in the same transaction.",
+      "kind": "repair",
+      "left": "Retry \u00b7 operation A",
+      "right": "Verified late success",
+      "status": "One confirmed attempt",
+      "seconds": 0,
+      "from": 1288,
+      "frames": 424,
+      "audio": "blog/episodes/020/redesign/speech/scene-4.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 3.763583,
+          "text": "Asha retries, and checkout reopens operation A using"
+        },
+        {
+          "start": 3.763583,
+          "end": 5.329124,
+          "text": "the same payment identity."
+        },
+        {
+          "start": 6.189333,
+          "end": 9.575249,
+          "text": "A verified late success confirms that attempt and"
+        },
+        {
+          "start": 9.57525,
+          "end": 12.754833,
+          "text": "records a fulfillment intent in the same transaction."
+        }
+      ]
+    },
+    {
+      "title": "One payment, one intent",
+      "voice": "When the success event arrives again, the consumer recognizes it. The saved state and deduplication record prevent another fulfillment intent. Asha sees the original order confirmed.",
+      "kind": "result",
+      "left": "Order confirmed",
+      "right": "Duplicate ignored",
+      "status": "Fulfillment intents \u2022 1",
+      "seconds": 0,
+      "from": 1712,
+      "frames": 444,
+      "audio": "blog/episodes/020/redesign/speech/scene-5.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 3.253874,
+          "text": "When the success event arrives again, the consumer"
+        },
+        {
+          "start": 3.253875,
+          "end": 4.236874,
+          "text": "recognizes it."
+        },
+        {
+          "start": 5.121375,
+          "end": 8.871374,
+          "text": "The saved state and deduplication record prevent another"
+        },
+        {
+          "start": 8.871375,
+          "end": 10.024249,
+          "text": "fulfillment intent."
+        },
+        {
+          "start": 10.861666,
+          "end": 13.398041,
+          "text": "Asha sees the original order confirmed."
+        }
+      ]
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.098541,
+      "end": 1.676208,
+      "text": "Asha clicks Place Order."
+    },
+    {
+      "start": 2.536416,
+      "end": 5.776666,
+      "text": "Checkout stops waiting and says her payment failed."
+    },
+    {
+      "start": 6.6505,
+      "end": 9.635916,
+      "text": "She reaches for Retry, even though the provider"
+    },
+    {
+      "start": 9.635916,
+      "end": 11.893166,
+      "text": "could still approve the original payment."
+    },
+    {
+      "start": 13.365207666666668,
+      "end": 15.828832666666667,
+      "text": "Think of a card terminal and a receipt"
+    },
+    {
+      "start": 15.889499666666667,
+      "end": 16.36279066666667,
+      "text": "printer."
+    },
+    {
+      "start": 17.222957666666666,
+      "end": 19.650165666666666,
+      "text": "The printer can stop waiting for a receipt"
+    },
+    {
+      "start": 19.71083266666667,
+      "end": 21.688999666666668,
+      "text": "while the terminal keeps processing."
+    },
+    {
+      "start": 22.538499666666667,
+      "end": 25.23266566666667,
+      "text": "The missing receipt tells you very little about"
+    },
+    {
+      "start": 25.232666666666667,
+      "end": 25.839498666666668,
+      "text": "the charge."
+    },
+    {
+      "start": 27.365207666666667,
+      "end": 29.671040666666666,
+      "text": "A Java future can time out while the"
+    },
+    {
+      "start": 29.671041666666667,
+      "end": 32.02541566666667,
+      "text": "payment provider is still working."
+    },
+    {
+      "start": 32.87345766666667,
+      "end": 35.701124666666665,
+      "text": "Save operation A before calling the provider."
+    },
+    {
+      "start": 36.57491666666667,
+      "end": 39.35404066666666,
+      "text": "When the reply is late, keep the outcome"
+    },
+    {
+      "start": 39.42687466666666,
+      "end": 41.53849866666667,
+      "text": "unknown and show payment pending."
+    },
+    {
+      "start": 43.03187433333333,
+      "end": 46.69691633333333,
+      "text": "Asha retries, and checkout reopens operation A using"
+    },
+    {
+      "start": 46.69691633333333,
+      "end": 48.26245733333333,
+      "text": "the same payment identity."
+    },
+    {
+      "start": 49.12266633333333,
+      "end": 52.50858233333333,
+      "text": "A verified late success confirms that attempt and"
+    },
+    {
+      "start": 52.508583333333334,
+      "end": 55.68816633333333,
+      "text": "records a fulfillment intent in the same transaction."
+    },
+    {
+      "start": 57.16520766666667,
+      "end": 60.32054066666667,
+      "text": "When the success event arrives again, the consumer"
+    },
+    {
+      "start": 60.32054166666667,
+      "end": 61.30354066666667,
+      "text": "recognizes it."
+    },
+    {
+      "start": 62.18804166666667,
+      "end": 65.93804066666667,
+      "text": "The saved state and deduplication record prevent another"
+    },
+    {
+      "start": 65.93804166666666,
+      "end": 67.09091566666667,
+      "text": "fulfillment intent."
+    },
+    {
+      "start": 67.92833266666668,
+      "end": 70.46470766666667,
+      "text": "Asha sees the original order confirmed."
+    }
+  ]
+}

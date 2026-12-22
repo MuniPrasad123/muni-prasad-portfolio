@@ -1,5 +1,5 @@
 ---
-title: "Java Deadlocks and Thread Dumps: Diagnosing Checkout That Stops Making Progress"
+title: "Java Deadlocks Explained: Two Checkout Workers, Two Locks, Zero Progress"
 description: "The checkout spinner never finishes while CPU stays low; two workers may hold locks that each other needs."
 slug: "java-deadlocks-thread-dump-checkout"
 folder: "Java & JVM reliability"
@@ -11,105 +11,97 @@ draft: false
 sample: false
 level: "Architecture in Motion · Episode 019"
 lab: "/blog/episodes/019/lab.html"
-overview: {"problem":"The checkout spinner never finishes while CPU stays low; two workers may hold locks that each other needs.","solution":"Find the actual wait chain, enforce a consistent lock order where needed, and remove remote calls from locked sections.","note":"Illustrative system · animated browser lesson; no rendered MP4 supplied"}
+overview: {"problem": "Asha submits her order and cannot confirm payment. Two Java workers may each be holding a lock the other needs.", "solution": "Identify the ownership cycle, use a consistent lock order, and reconcile uncertain payments using the original operation identity.", "note": "Fictional customer story. The Java examples run locally. The browser simulator models lock ownership."}
+updated: "2026-12-18"
+video: "/blog/episodes/019/redesign/lesson.mp4"
+videoPoster: "/blog/episodes/019/redesign/poster.png"
+videoCaptions: "/blog/episodes/019/redesign/captions.vtt"
+videoCaption: "67.8-second character animation with synthetic Indian male English narration"
+videoSummary: "Follow Asha’s pending checkout, the two workers holding opposite keys, and the lock order that lets both finish."
+videoChapters: [{"time": 0.0, "label": "Waiting for confirmation"}, {"time": 12.566666666666666, "label": "Two workers, two keys"}, {"time": 25.6, "label": "Find the circular wait"}, {"time": 37.96666666666667, "label": "Acquire locks in one order"}, {"time": 51.5, "label": "Verify the payment outcome"}]
 ---
 
-## Start with the customer
+## 1. The customer problem
+Asha clicks **Place Order** and expects a confirmation. The spinner keeps turning, and she cannot tell whether she has been charged. In the example below, her checkout request and a payment-status callback stop making progress while trying to update shared records. A support agent sees a timeout, but CPU usage may look normal. The customers do not know whether payment succeeded. A timeout is not proof of a failed payment: preserve the original operation identity and verify the provider outcome before retrying.
 
-Two checkout requests stop making progress even though the CPU is quiet. Each thread holds a lock that the other needs.
+## 2. What is a thread? What is a lock?
+A thread is a worker executing Java code. A lock is like a key to a room: only one worker can own that key at a time. Java's synchronized keyword acquires an object's monitor before entering the protected block and releases it when leaving. It protects shared mutable state within one JVM, not across servers. Ordinary contention is like a queue: the current holder eventually leaves. A deadlock is different: each worker holds a key the other needs, so neither can leave.
 
-**Normal behavior:** Each request obtains short-lived resources without a circular wait. Dependency and pool waits remain bounded and observable.
+## 3. Reproduce the incident
+Imagine two code paths in the same checkout JVM. The checkout request acquires the inventory monitor, then needs the payment monitor. A payment-status callback acquires the payment monitor, then needs inventory. Both locks are Java monitors protecting in-memory state inside one JVM. The names describe the records they guard.
 
-**What protects the customer:** Find the actual wait chain, enforce a consistent lock order where needed, and remove remote calls from locked sections.
+| Step | Checkout A | Callback B | Result |
+|---|---|---|---|
+| 1 | Holds inventory | Not started | A can progress |
+| 2 | Holds inventory | Holds payment | Both hold one lock |
+| 3 | Waits for payment | Holds payment | A blocked |
+| 4 | Waits for payment | Waits for inventory | Circular wait |
 
-This is an illustrative engineering incident, not an employer case study or a performance benchmark. The article, comparison lab, and any supplied video explain the same core failure.
+```java
+synchronized (inventoryLock) {
+    synchronized (paymentLock) { /* local state */ }
+}
+// Another path reverses the order:
+synchronized (paymentLock) {
+    synchronized (inventoryLock) { /* local state */ }
+}
+```
+Both locks are mutually exclusive; each thread holds one while waiting for another; monitors cannot be forcibly taken from a live owner; a circular wait exists. These four conditions explain why neither thread progresses. More workers or virtual threads cannot break the cycle. Unrelated requests may still work; the entire service need not freeze.
 
-## Follow the incident yourself
+## 4. Diagnose rather than guess
+Download [DeadlockDemo.java](/blog/episodes/019/redesign/DeadlockDemo.java) and [OrderedDemo.java](/blog/episodes/019/redesign/OrderedDemo.java). Run `javac DeadlockDemo.java OrderedDemo.java` then `java DeadlockDemo`. It intentionally creates a reproducible cycle using two daemon platform threads and a latch. The detector uses ThreadMXBean.findDeadlockedThreads, which detects platform-thread monitor and ownable synchronizer deadlocks, not every distributed wait or virtual-thread deadlock. The process exits after detection because the workers are daemon threads. Never run this deliberate failure inside a live service.
 
-[Open the interactive lab](#interactive-lab). Choose **Circular wait** and predict the outcome before each step. The unsafe and protected paths receive the same situation.
+The [local detector output](/blog/episodes/019/redesign/deadlock-test.txt) contains actual thread names and lock owner IDs. The checkout worker waits for a monitor owned by the payment worker, which waits for the monitor owned by checkout. This is evidence of a cycle, not just a slow response.
 
-1. **A acquires inventory; B acquires payment.** Two code paths acquire the same two monitors in different orders. Protected outcome: Both paths agree to acquire X first.
-2. **Each request asks for the other lock.** Inconsistent order creates a cycle. With consistent order, B waits without holding Y, so A can finish. Protected outcome: No circular wait.
-3. **Inspect repeated ownership snapshots.** This is a deterministic teaching model, not a real JVM dump. A cycle explains lack of progress even when CPU is low. Protected outcome: A releases; B can proceed.
-4. **Redesign the locked work.** Do not call the payment provider while holding these monitors. Use transactional state and idempotency for multi-instance business correctness. Protected outcome: Removes cycle and validates progress.
+For a real JVM incident, identify the process using `jcmd -l`, then collect three distinct dumps 5–10 seconds apart with `jcmd <pid> Thread.print -l` (use authorized access and unique filenames). For Java 21 virtual-thread visibility also consider `jcmd <pid> Thread.dump_to_file -format=json /secure/path/threads.json`; this format has different lock information. Use JFR monitor-blocked events, request traces, CPU, downstream response times and Hikari pending-connection metrics. A BLOCKED state means monitor entry wait; WAITING or TIMED_WAITING can be normal parking, queueing or coordination. A thread dump is a snapshot, not a latency benchmark. Protect dumps, avoid public diagnostic endpoints, and restrict retention.
 
-Then choose **Connection-pool wait** to test a different cause or a healthy/control path. Previous revisits the teaching state; Reset starts the experiment again. Autoplay and visual motion have separate pause controls.
+## 5. Fix the local code
 
-## Watch the animated walkthrough
+| Opposite lock order | Consistent lock order |
+| --- | --- |
+| Checkout A owns inventory → waits for payment owned by B | A takes inventory → takes payment → finishes and releases both |
+| Callback B owns payment → waits for inventory owned by A | B waits for inventory while holding neither lock → takes inventory, then payment |
+| The wait graph forms a cycle | The first worker can finish, so the second has a path forward |
 
-Use Auto-play in the interactive lab to follow the failure and recovery, or advance one event at a time. A narrated video is not available for this episode.
+[Open the full infographic with sequential highlights](/blog/episodes/019/redesign/highlights.gif).
 
-**Java 21 thread dumps, deadlocks, lock contention and production checkout diagnosis**
+```java
+synchronized (inventoryLock) {
+    synchronized (paymentLock) { /* short local update only */ }
+}
+```
+Both paths must use the same global lock order, inventory then payment. B waits for inventory without holding payment; A finishes, releases both monitors, then B proceeds. `OrderedDemo.java` exercises both paths and asserts completion. [Local ordered-run output](/blog/episodes/019/redesign/ordered-test.txt). This finite test is not proof of absence of every deadlock in a larger service. Prefer eliminating nested monitors where practical. ReentrantLock.tryLock with bounded waits and finally-based release can be useful, but retries need jitter and a deadline; never unlock an unacquired lock. A synchronized monitor cannot be timed out by interrupting a blocked thread.
 
-*The checkout button spins. CPU looks normal. Payment requests pile up. Why?*
+## 6. Production checkout architecture
+Customer → gateway → checkout service → short inventory transaction → durable reservation → payment call outside all local locks and database transactions → reconciliation → version-checked order update + transactional outbox → fulfillment. See the [architecture diagram source](/blog/episodes/019/redesign/architecture.mmd). The [Spring JDBC example](/blog/episodes/019/redesign/ReservationService.java) and [PostgreSQL schema](/blog/episodes/019/redesign/schema.sql) illustrate the reservation transaction. They require framework and database integration and were not executed as part of the standalone Java lab.
 
-## 1. Customer impact and the business question
-During a flash sale, customers submit orders and wait indefinitely. Some refresh or retry. A blocked checkout is more than an inconvenience: uncertain payment status drives abandonment and duplicate requests. This is an illustrative incident, not a report of a real retailer.
-
-**Question:** How do we identify whether Java lock contention, a genuine deadlock, slow I/O, or connection-pool exhaustion is causing the delay—and prevent unsafe payment retries?
-
-## 2. Fundamentals: blocked is not deadlocked
-A Java thread in `BLOCKED` is waiting to enter a synchronized monitor. A thread in `WAITING` or `TIMED_WAITING` may be parked for a lock, queue, or I/O coordination; the state alone does not establish root cause. A deadlock is a cycle: thread A owns lock X and needs Y; thread B owns Y and needs X. Lock contention may simply serialize requests without a cycle. Virtual threads do not make shared mutable state safe and cannot fix a deadlock.
-
-## 3. A plausible failure path
-Customer → Gateway → Checkout API → inventory reservation → payment authorization → PostgreSQL order commit. In a flawed checkout coordinator, inventory and payment operations hold nested Java locks in inconsistent order. Under load, one path acquires `inventoryLock` then `paymentLock`, while another acquires them in reverse. Requests stop making progress, even though CPU can remain low. A different but visually similar incident may be an exhausted Hikari connection pool: diagnose rather than assume.
-
-## 4. Reproduce safely, outside production
-[DeadlockDemo.java](/blog/episodes/019/examples/DeadlockDemo.java) intentionally deadlocks two daemon threads, then uses `ThreadMXBean.findDeadlockedThreads()` to identify the cycle. Run `javac code/DeadlockDemo.java && java -cp code DeadlockDemo`; it exits after reporting the detected deadlock. Never execute intentionally deadlocking code inside a production service.
-
-## 5. Capture production evidence
-1. Check p95/p99 latency, request rate, active requests, Hikari pending/active connections, payment latency, and recent deployments.
-2. Capture **three** thread dumps about 5–10 seconds apart using `jcmd <pid> Thread.dump_to_file -format=text /tmp/checkout-threads.txt` on a compatible JDK; use `jcmd <pid> Thread.print -l` if appropriate. Ensure permissions and safe handling of potentially sensitive stack information.
-3. Look for repeated monitor ownership, blocked stacks, deadlock cycles, and pool waits. Compare multiple snapshots and correlate with trace IDs.
-4. Use JFR (`jcmd <pid> JFR.start name=checkout settings=profile duration=60s filename=/tmp/checkout.jfr`) when authorized; inspect Java monitor-blocked events and allocation/CPU context.
-5. Check downstream latency and database locks. Do not treat a single thread dump as a complete performance profile.
-
-## 6. Fix the design rather than hide the symptom
-The preferred design minimizes shared JVM locks in checkout orchestration. Use short database transactions for order state, atomic inventory updates with conditional SQL, durable payment idempotency keys, bounded outbound concurrency, and explicit deadlines. If two in-memory locks are unavoidable, use one globally consistent acquisition order and never call remote services while holding them. Database row locking and distributed coordination have separate semantics; replacing `synchronized` with a distributed lock is not automatically safer.
-
-Example PostgreSQL conditional reservation:
+Use the authoritative database for shared inventory. Example PostgreSQL conditional update (bind named parameters via Spring JDBC):
 ```sql
 UPDATE inventory SET available = available - :qty
-WHERE sku = :sku AND available >= :qty;
--- Require exactly one updated row; otherwise reject reservation.
+WHERE tenant_id = :tenant AND sku = :sku AND available >= :qty;
 ```
-A payment timeout is **unknown**, not necessarily a decline. Reconcile by payment provider idempotency key before retrying. Persist order transitions with optimistic version checks; publish fulfillment via a transactional outbox.
+Validate qty > 0 and require one affected row. Record a unique tenant-scoped reservation/request identity and reservation outcome in the same transaction; on duplicate keys, roll back and retrieve the recorded outcome. Never repeat deductions blindly. Reserve before payment, expire/release safely with guarded state transitions, and reconcile uncertain external payments before release or fulfillment. SQL row locks can also deadlock; consistent SKU order, short transactions and bounded whole-transaction retries are essential. A JVM monitor cannot coordinate other replicas.
 
-## 7. Trade-offs, scaling, resilience, security
-Coarse JVM locks are easy to reason about at low concurrency but serialize throughput and are local to one process. Optimistic database concurrency improves parallelism but requires conflict handling; row locks provide stronger serialization at the cost of waits and deadlock risk. Bounded queues and bulkheads protect the payment provider but require clear overload responses. Instrument lock wait, pool wait, checkout p99, payment authorization outcome, and idempotency conflicts. Protect dumps and traces because they can contain customer identifiers or tokens; never log card data or secrets.
+A Spring Boot service should call a separate transactional reservation bean (proxy boundary), return after its transaction commits, then call the payment client with a stable provider-supported idempotency key and real network deadlines. A separate transactional bean finalizes verified payment and outbox. Do not annotate the entire remote-call orchestration with @Transactional. On unknown payment status persist UNKNOWN and reconcile. Limit concurrent outbound calls and queue length. Authenticate customer and tenant, bind parameters, never log credentials or card data.
 
-## 8. Verification plan
-Run an isolated load test with unique idempotency keys and a controlled slow-payment stub. Verify no deadlock cycles, bounded queue growth, correct inventory non-negativity, one payment authorization per idempotency key, and successful reconciliation after ambiguous timeouts. Compare measured p99 and throughput only after collecting actual test results. No benchmark numbers are asserted here.
+## 7. Validate and monitor
+Track checkout p95/p99, monitor-blocked duration, deadlock detector alerts, pool pending connections, payment timeouts, reconciliation age and inventory invariants. Test with slow provider stubs, retries, duplicate keys, process crashes and competing customers. Compare representative load tests before/after; report actual measurements only. Restarting an affected instance may restore availability after evidence collection, but cannot fix the defect or establish payment outcome. Drain safely and reconcile in-flight operations.
 
-## 9. Common pitfalls
-- Increasing thread count without checking downstream capacity.
-- Treating `WAITING` as proof of deadlock.
-- Holding a Java monitor during a network call.
-- Retrying payment authorization with a new idempotency key after timeout.
-- Assuming JVM locks protect data across replicas.
+## 8. Practice and interviews
+1. Identify who owns inventory and payment in the failing trace. (Answer: A and B respectively.)
+2. Explain why a thread waiting on a monitor is not necessarily deadlocked. (Answer: a cycle is required; the owner can otherwise release.)
+3. Design a multi-instance fix. (Answer: short authoritative DB transactions, request uniqueness, payment idempotency, reconciliation and outbox; no local locks around remote I/O.)
 
-## 10. Interview questions
-**Q: How is deadlock different from contention?** Deadlock forms a circular wait and cannot resolve without intervention; contention can progress when the holder releases the lock.
+Q: Does low CPU prove deadlock? No; slow network calls or pool exhaustion may look similar.
+Q: Can virtual threads fix a cycle? No; cheaper waiting is not progress.
+Q: Is JVM deadlock the same as SQL deadlock? No; they occur in different lock managers. A DB engine may abort a victim; JVM monitors do not automatically recover.
+Q: Does a timeout prove payment failed? No; reconcile using the original operation identity.
 
-**Q: Can virtual threads prevent deadlocks?** No. Scheduling efficiency does not change lock ordering or business consistency.
+## Takeaway
+A lock protects shared state. Consistent lock ordering prevents this circular wait. Durable state transitions protect checkout correctness across servers.
 
-**Q: How do you distinguish Hikari exhaustion from monitor contention?** Correlate connection-pool metrics and stacks waiting for connections with monitor owner/waiter chains and JFR events.
 
-**Q: What if payment times out?** Preserve the original idempotency key, query/reconcile provider state, and avoid blindly creating a new charge.
+## References
 
-## 11. Practice
-1. Run the deliberate deadlock and identify the two lock names.
-2. Change the demonstration to acquire locks in the same order; verify no deadlock is reported.
-3. Design a multi-instance checkout workflow with conditional inventory reservation, durable payment reconciliation and outbox-based fulfillment.
-
-## Teaching source files
-
-- [DeadlockDemo.java](/blog/episodes/019/examples/DeadlockDemo.java)
-- [schema.sql](/blog/episodes/019/examples/schema.sql)
-
-These are supplied teaching examples, not a complete deployable checkout service. They have not been executed as JVM or database tests in this integration. Read their dependencies and limits before running them in an isolated environment.
-
-## Primary references used for this lesson
-
-- [Reference 1](https://docs.oracle.com/en/java/javase/21/docs/api/java.management/java/lang/management/ThreadMXBean.html)
-- [Reference 2](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jcmd.html)
+- [Java 21 ThreadMXBean](https://docs.oracle.com/en/java/javase/21/docs/api/java.management/java/lang/management/ThreadMXBean.html)
+- [Java 21 jcmd](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jcmd.html)

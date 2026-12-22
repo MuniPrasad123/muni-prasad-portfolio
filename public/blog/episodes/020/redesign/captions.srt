@@ -1,0 +1,95 @@
+1
+00:00:00,099 --> 00:00:01,676
+Asha clicks Place Order.
+
+2
+00:00:02,536 --> 00:00:05,777
+Checkout stops waiting and says her payment failed.
+
+3
+00:00:06,650 --> 00:00:09,636
+She reaches for Retry, even though the provider
+
+4
+00:00:09,636 --> 00:00:11,893
+could still approve the original payment.
+
+5
+00:00:13,365 --> 00:00:15,829
+Think of a card terminal and a receipt
+
+6
+00:00:15,889 --> 00:00:16,363
+printer.
+
+7
+00:00:17,223 --> 00:00:19,650
+The printer can stop waiting for a receipt
+
+8
+00:00:19,711 --> 00:00:21,689
+while the terminal keeps processing.
+
+9
+00:00:22,538 --> 00:00:25,233
+The missing receipt tells you very little about
+
+10
+00:00:25,233 --> 00:00:25,839
+the charge.
+
+11
+00:00:27,365 --> 00:00:29,671
+A Java future can time out while the
+
+12
+00:00:29,671 --> 00:00:32,025
+payment provider is still working.
+
+13
+00:00:32,873 --> 00:00:35,701
+Save operation A before calling the provider.
+
+14
+00:00:36,575 --> 00:00:39,354
+When the reply is late, keep the outcome
+
+15
+00:00:39,427 --> 00:00:41,538
+unknown and show payment pending.
+
+16
+00:00:43,032 --> 00:00:46,697
+Asha retries, and checkout reopens operation A using
+
+17
+00:00:46,697 --> 00:00:48,262
+the same payment identity.
+
+18
+00:00:49,123 --> 00:00:52,509
+A verified late success confirms that attempt and
+
+19
+00:00:52,509 --> 00:00:55,688
+records a fulfillment intent in the same transaction.
+
+20
+00:00:57,165 --> 00:01:00,321
+When the success event arrives again, the consumer
+
+21
+00:01:00,321 --> 00:01:01,304
+recognizes it.
+
+22
+00:01:02,188 --> 00:01:05,938
+The saved state and deduplication record prevent another
+
+23
+00:01:05,938 --> 00:01:07,091
+fulfillment intent.
+
+24
+00:01:07,928 --> 00:01:10,465
+Asha sees the original order confirmed.

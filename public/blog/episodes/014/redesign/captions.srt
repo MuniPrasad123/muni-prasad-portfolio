@@ -1,0 +1,83 @@
+1
+00:00:00,099 --> 00:00:01,931
+Asha pays for her sneakers.
+
+2
+00:00:02,779 --> 00:00:06,153
+Checkout confirms the payment, but My Orders still
+
+3
+00:00:06,153 --> 00:00:07,427
+says payment pending.
+
+4
+00:00:08,301 --> 00:00:10,558
+She wonders if she should pay again.
+
+5
+00:00:11,999 --> 00:00:14,438
+Think of a cashier who prints a receipt
+
+6
+00:00:14,499 --> 00:00:18,066
+while a notice board still shows yesterday's information.
+
+7
+00:00:18,927 --> 00:00:21,002
+The receipt records what happened.
+
+8
+00:00:21,876 --> 00:00:23,793
+The board needs an update.
+
+9
+00:00:25,299 --> 00:00:28,260
+The order service saves Paid version two and
+
+10
+00:00:28,272 --> 00:00:29,934
+an outbox event together.
+
+11
+00:00:30,807 --> 00:00:34,181
+Kafka carries the update, but the projection worker
+
+12
+00:00:34,181 --> 00:00:35,115
+falls behind.
+
+13
+00:00:36,001 --> 00:00:38,501
+History still reads Pending version one.
+
+14
+00:00:39,965 --> 00:00:43,218
+When the consumer recovers, it writes Paid version
+
+15
+00:00:43,218 --> 00:00:43,946
+two to history.
+
+16
+00:00:44,806 --> 00:00:48,131
+An old Pending version one message arrives again.
+
+17
+00:00:48,969 --> 00:00:52,379
+The database compares versions and keeps version two.
+
+18
+00:00:53,865 --> 00:00:57,312
+While history catches up, show payment confirmed and
+
+19
+00:00:57,312 --> 00:01:00,431
+history synchronizing when you have verified evidence.
+
+20
+00:01:01,267 --> 00:01:02,917
+The history now shows Paid.
+
+21
+00:01:03,815 --> 00:01:06,655
+Asha can see her order without paying again.

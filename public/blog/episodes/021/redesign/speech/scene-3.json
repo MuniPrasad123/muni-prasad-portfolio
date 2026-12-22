@@ -1,0 +1,137 @@
+[
+  {
+    "start": 0.098541,
+    "end": 0.256291,
+    "text": "In"
+  },
+  {
+    "start": 0.256291,
+    "end": 0.644624,
+    "text": "Java"
+  },
+  {
+    "start": 0.644666,
+    "end": 1.032999,
+    "text": "twenty"
+  },
+  {
+    "start": 1.033,
+    "end": 1.372791,
+    "text": "one"
+  },
+  {
+    "start": 1.676208,
+    "end": 2.040291,
+    "text": "sealed"
+  },
+  {
+    "start": 2.113125,
+    "end": 2.55,
+    "text": "events"
+  },
+  {
+    "start": 2.610666,
+    "end": 2.938332,
+    "text": "list"
+  },
+  {
+    "start": 2.999041,
+    "end": 3.168957,
+    "text": "the"
+  },
+  {
+    "start": 3.181083,
+    "end": 3.581541,
+    "text": "allowed"
+  },
+  {
+    "start": 3.581541,
+    "end": 4.236874,
+    "text": "messages"
+  },
+  {
+    "start": 5.097083,
+    "end": 5.351958,
+    "text": "Each"
+  },
+  {
+    "start": 5.364083,
+    "end": 5.849499,
+    "text": "record"
+  },
+  {
+    "start": 5.8495,
+    "end": 6.359208,
+    "text": "carries"
+  },
+  {
+    "start": 6.395625,
+    "end": 6.638333,
+    "text": "its"
+  },
+  {
+    "start": 6.723291,
+    "end": 6.990291,
+    "text": "own"
+  },
+  {
+    "start": 6.990291,
+    "end": 7.402916,
+    "text": "data"
+  },
+  {
+    "start": 8.228166,
+    "end": 8.2645819,
+    "text": "A"
+  },
+  {
+    "start": 8.264583,
+    "end": 8.762124,
+    "text": "pattern"
+  },
+  {
+    "start": 8.762125,
+    "end": 9.247541,
+    "text": "matching"
+  },
+  {
+    "start": 9.247583,
+    "end": 9.648083,
+    "text": "switch"
+  },
+  {
+    "start": 9.660208,
+    "end": 10.060708,
+    "text": "sends"
+  },
+  {
+    "start": 10.121375,
+    "end": 10.861666,
+    "text": "Cancellation"
+  },
+  {
+    "start": 10.861666,
+    "end": 11.480582,
+    "text": "Requested"
+  },
+  {
+    "start": 11.553416,
+    "end": 11.686874,
+    "text": "to"
+  },
+  {
+    "start": 11.686875,
+    "end": 11.820375,
+    "text": "the"
+  },
+  {
+    "start": 11.820375,
+    "end": 12.148041,
+    "text": "hold"
+  },
+  {
+    "start": 12.148041,
+    "end": 12.645624,
+    "text": "branch"
+  }
+]

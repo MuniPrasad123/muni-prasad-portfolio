@@ -1,5 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { mkdtempSync, readFileSync, rmdirSync, unlinkSync, writeFileSync } from 'node:fs'
+import { basename, join } from 'node:path'
 import { initialLimiter, advance, burst } from '../src/lib/rate-limit.ts'
 import { getArticles, parseArticle, renderMarkdown, rssFeed } from '../src/lib/blog.ts'
 test('eight requests: fixed window admits five then waits for aligned boundary',()=>{
@@ -18,9 +20,24 @@ test('boundary burst and invalid input',()=>{
  assert.throws(()=>advance(initialLimiter(),-1));assert.throws(()=>burst(initialLimiter(),NaN,'fixed'));assert.throws(()=>burst(initialLimiter(),51,'fixed'))
 })
 test('production content and RSS exclude every draft',()=>{
- const drafts=getArticles(true).filter(post=>post.draft);assert.ok(drafts.length)
- for(const draft of drafts){assert.ok(!getArticles(false).some(post=>post.slug===draft.slug));assert.ok(!rssFeed().includes(draft.slug))}
- assert.ok(getArticles(false).some(post=>post.sample));assert.ok(rssFeed().includes('rate-limiting-shopping-apis'))
+ const directory = mkdtempSync(join('content', 'lessons', 'test-draft-'))
+ const slug = basename(directory).toLowerCase()
+ const file = join(directory, `${slug}.md`)
+ try {
+  const template = readFileSync('content/lessons/episode-001/rate-limiting-shopping-apis.md', 'utf8')
+  writeFileSync(file, template.replace(/^slug:.*$/m, `slug: "${slug}"`).replace(/^draft:.*$/m, 'draft: true'))
+  assert.equal(getArticles(true).find(post => post.slug === slug)?.draft, true)
+  const published = getArticles(false)
+  const feed = rssFeed()
+  for (const draft of getArticles(true).filter(post => post.draft)) {
+   assert.ok(!published.some(post => post.slug === draft.slug))
+   assert.ok(!feed.includes(`/blog/${draft.slug}</`))
+  }
+  assert.ok(published.some(post => post.sample))
+  assert.ok(feed.includes('rate-limiting-shopping-apis'))
+ } finally {
+  try { unlinkSync(file) } finally { rmdirSync(directory) }
+ }
 })
 test('Markdown handles duplicate headings, highlighted code and hostile content safely',()=>{
  const rendered=renderMarkdown('## Same\n\n## Same\n\n```java\nclass Example {}\n```\n\n<script>alert(1)</script>\n\n[x](javascript:alert)')

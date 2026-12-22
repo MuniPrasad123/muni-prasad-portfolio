@@ -11,12 +11,21 @@ draft: false
 sample: false
 level: "Architecture in Motion · Episode 021"
 lab: "/blog/episodes/021/lab.html"
-overview: {"problem":"A permissive event handler treats a cancellation or refund event like a paid order and schedules shipment incorrectly.","solution":"Model event variants explicitly, handle sealed types exhaustively when rebuilt, and enforce durable state and fulfillment authorization.","note":"Illustrative system · animated browser lesson; no rendered MP4 supplied"}
+overview: {"problem":"A permissive event handler treats a cancellation or refund event like a paid order and schedules shipment incorrectly.","solution":"Model event variants explicitly, handle sealed types exhaustively when rebuilt, and enforce durable state and fulfillment authorization.","note":"Illustrative system · animated browser lesson"}
+updated: "2026-12-18"
+video: "/blog/episodes/021/redesign/lesson.mp4"
+videoPoster: "/blog/episodes/021/redesign/poster.png"
+videoCaptions: "/blog/episodes/021/redesign/captions.vtt"
+videoCaption: "Character animation with synthetic Indian male English narration."
+videoSummary: "Follow a cancellation request through typed event handling, the dispatch hold and verified refund confirmation."
+videoChapters: [{"time": 0.0, "label": "I cancelled. Why is it shipping?"}, {"time": 13.967, "label": "Read the instruction first"}, {"time": 28.767, "label": "Give events distinct types"}, {"time": 42.8, "label": "Check before dispatch"}, {"time": 57.467, "label": "Show the confirmed refund"}]
 ---
 
 ## Start with the customer
 
 A shopper cancels an order, but a generic event handler starts fulfillment anyway. Explicit event types help express intent; durable state checks must still prevent an invalid dispatch.
+
+Imagine a warehouse clerk receiving two notes for the same parcel. One says **Ship it**. The other says **Hold it, the customer asked to cancel**. If the clerk treats every note as permission to ship, the parcel can leave even after the customer asked to stop it. Java's event types make those instructions explicit, and the database records which action is still allowed.
 
 **Normal behavior:** The order service records an accepted cancellation, coordinates fulfillment hold and refund as needed, and exposes truthful pending outcomes.
 
@@ -37,7 +46,7 @@ Then choose **Unknown event variant** to test a different cause or a healthy/con
 
 ## Watch the animated walkthrough
 
-Use Auto-play in the interactive lab to follow the failure and recovery, or advance one event at a time. A narrated video is not available for this episode.
+[Watch the walkthrough](#lesson-video), then [open the lab](#interactive-lab) and choose **Cancellation mistaken for paid event** to replay the same incident. You can also [open the full animated infographic](/blog/episodes/021/redesign/highlights.gif).
 
 **Architecture in Motion | Java 21 records, sealed interfaces, exhaustive pattern matching**
 
@@ -51,6 +60,11 @@ Many services represent order state as `String status`, `Map<String,Object> payl
 Make invalid *in-memory* states harder to construct. Model **events** as a sealed interface and records, use exhaustive Java 21 switch pattern matching to force explicit handling, and keep persistence transitions guarded by transactional checks. A type-safe model does **not** provide exactly-once delivery, distributed atomicity, or authorization on its own.
 
 ## Architecture path
+
+**Before:** Order message → generic handler → shipment. A cancellation can reach the branch intended for a paid order.
+
+**After:** Order message → typed event handler → authoritative state check → fulfillment hold or authorized shipment. The customer sees cancellation pending while the hold and refund are being resolved.
+
 1. Customer sends cancel request to authenticated Order API with stable idempotency key.
 2. Order service loads current state and checks order ownership and transition preconditions.
 3. PostgreSQL conditional update advances `version` only if expected status/version match; transaction writes outbox event.
@@ -97,6 +111,12 @@ Using `default -> ignore` hides newly introduced event types. A `record` contain
 2. Add `ReturnRequested` as a permitted subtype and update the exhaustive switch. Observe compilation failure before updating the switch.
 3. Simulate two concurrent transitions from `PAID` with the same expected version; show only one conditional update succeeds.
 
+**Answers**
+
+1. Check the payment reference in the paid event's compact constructor. Exercise blank and null inputs at the decoding boundary too.
+2. Add the permitted subtype and compile with Java 21. The switch stops compiling until it has a branch for that event. Decide on the business effect in that branch and give older consumers a compatible wire format.
+3. Start two transactions with the same expected version and let the first commit its guarded update. The competing update affects zero rows. Reload the winning state and decide whether the second operation should retry, stop, or enter a compensating workflow.
+
 ## Key takeaway
 **Model business possibilities explicitly, and enforce business transitions durably.** Java 21 improves correctness at compile time; PostgreSQL and idempotent consumers preserve correctness across failures.
 
@@ -105,7 +125,7 @@ Using `default -> ignore` hides newly introduced event types. A `record` contain
 - [postgresql.sql](/blog/episodes/021/examples/postgresql.sql)
 - [OrderEvents.java](/blog/episodes/021/examples/OrderEvents.java)
 
-These are supplied teaching examples, not a complete deployable checkout service. They have not been executed as JVM or database tests in this integration. Read their dependencies and limits before running them in an isolated environment.
+The Java example compiled with `javac --release 21` and ran locally. It printed distinct outcomes for payment confirmation, fulfillment hold, refund confirmation and tracking display, followed by `validation PASS`. The run covers local event dispatch and record validation. The PostgreSQL example and a real cancel-versus-ship race were not executed.
 
 ## Primary references used for this lesson
 

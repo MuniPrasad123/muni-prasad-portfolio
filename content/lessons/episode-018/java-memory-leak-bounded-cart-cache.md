@@ -1,5 +1,5 @@
 ---
-title: "Java Memory Leaks: Why a Cart Update Keeps Loading"
+title: "Java Memory Leaks: When a Cart Cache Keeps Too Much"
 description: "Asha changes quantity from 1 to 2, but her cart keeps loading. Learn how abandoned cached copies can pressure the shared Java heap, and how a bounded cache protects current requests."
 slug: "java-memory-leak-bounded-cart-cache"
 folder: "Java & JVM reliability"

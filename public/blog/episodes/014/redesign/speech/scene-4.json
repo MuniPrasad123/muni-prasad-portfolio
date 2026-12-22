@@ -1,0 +1,137 @@
+[
+  {
+    "start": 0.098541,
+    "end": 0.304832,
+    "text": "When"
+  },
+  {
+    "start": 0.304875,
+    "end": 0.414083,
+    "text": "the"
+  },
+  {
+    "start": 0.414083,
+    "end": 1.057291,
+    "text": "consumer"
+  },
+  {
+    "start": 1.057291,
+    "end": 1.688374,
+    "text": "recovers"
+  },
+  {
+    "start": 1.955333,
+    "end": 2.100958,
+    "text": "it"
+  },
+  {
+    "start": 2.113125,
+    "end": 2.501458,
+    "text": "writes"
+  },
+  {
+    "start": 2.513583,
+    "end": 2.841249,
+    "text": "Paid"
+  },
+  {
+    "start": 2.84125,
+    "end": 3.350958,
+    "text": "version"
+  },
+  {
+    "start": 3.350958,
+    "end": 3.460166,
+    "text": "two"
+  },
+  {
+    "start": 3.460208,
+    "end": 3.605833,
+    "text": "to"
+  },
+  {
+    "start": 3.605833,
+    "end": 4.079124,
+    "text": "history"
+  },
+  {
+    "start": 4.939333,
+    "end": 5.145624,
+    "text": "An"
+  },
+  {
+    "start": 5.242708,
+    "end": 5.558249,
+    "text": "old"
+  },
+  {
+    "start": 5.570375,
+    "end": 6.019416,
+    "text": "Pending"
+  },
+  {
+    "start": 6.019416,
+    "end": 6.529124,
+    "text": "version"
+  },
+  {
+    "start": 6.529125,
+    "end": 6.856791,
+    "text": "one"
+  },
+  {
+    "start": 6.856791,
+    "end": 7.317957,
+    "text": "message"
+  },
+  {
+    "start": 7.390791,
+    "end": 7.827666,
+    "text": "arrives"
+  },
+  {
+    "start": 7.864083,
+    "end": 8.264583,
+    "text": "again"
+  },
+  {
+    "start": 9.101958,
+    "end": 9.186916,
+    "text": "The"
+  },
+  {
+    "start": 9.211166,
+    "end": 9.805832,
+    "text": "database"
+  },
+  {
+    "start": 9.805833,
+    "end": 10.400499,
+    "text": "compares"
+  },
+  {
+    "start": 10.42475,
+    "end": 11.031541,
+    "text": "versions"
+  },
+  {
+    "start": 11.152916,
+    "end": 11.395624,
+    "text": "and"
+  },
+  {
+    "start": 11.419916,
+    "end": 11.783999,
+    "text": "keeps"
+  },
+  {
+    "start": 11.796125,
+    "end": 12.305833,
+    "text": "version"
+  },
+  {
+    "start": 12.305833,
+    "end": 12.512124,
+    "text": "two"
+  }
+]

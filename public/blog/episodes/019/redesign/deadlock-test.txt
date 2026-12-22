@@ -1,0 +1,18 @@
+DEADLOCK DETECTED: 2 threads
+"checkout-inventory-first" daemon prio=5 Id=20 BLOCKED on java.lang.Object@c4437c4 owned by "checkout-payment-first" Id=21
+	at app//DeadlockDemo.run(DeadlockDemo.java:14)
+	-  blocked on java.lang.Object@c4437c4
+	-  locked java.lang.Object@4d405ef7
+	at app//DeadlockDemo.lambda$main$0(DeadlockDemo.java:18)
+	at app//DeadlockDemo$$Lambda/0x000002851f000a08.run(Unknown Source)
+	at java.base@21.0.11/java.lang.Thread.runWith(Thread.java:1596)
+	at java.base@21.0.11/java.lang.Thread.run(Thread.java:1583)
+
+"checkout-payment-first" daemon prio=5 Id=21 BLOCKED on java.lang.Object@4d405ef7 owned by "checkout-inventory-first" Id=20
+	at app//DeadlockDemo.run(DeadlockDemo.java:14)
+	-  blocked on java.lang.Object@4d405ef7
+	-  locked java.lang.Object@c4437c4
+	at app//DeadlockDemo.lambda$main$1(DeadlockDemo.java:19)
+	at app//DeadlockDemo$$Lambda/0x000002851f000c28.run(Unknown Source)
+	at java.base@21.0.11/java.lang.Thread.runWith(Thread.java:1596)
+	at java.base@21.0.11/java.lang.Thread.run(Thread.java:1583)

@@ -32,7 +32,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ArticlePage({ params }: Props) {
   const post = getArticle((await params).slug)
   if (!post) notFound()
-  const videoFirst = post.slug === 'java-memory-leak-bounded-cart-cache'
+  const videoFirst = [
+    'cqrs-eventual-consistency-order-status',
+    'java-memory-leak-bounded-cart-cache',
+    'java-deadlocks-thread-dump-checkout',
+    'completablefuture-timeouts-payment-reconciliation',
+    'java21-sealed-events-safe-order-transitions',
+  ].includes(post.slug)
   const isNavicat = post.slug === 'navicat-postgresql-performance-one-million-orders'
   const firstSection = isNavicat ? post.body.indexOf('\n## ') : -1
   const introduction = firstSection >= 0 ? renderMarkdown(post.body.slice(0, firstSection)).html : null
