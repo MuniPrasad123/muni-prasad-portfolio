@@ -1,0 +1,5 @@
+BEGIN;
+INSERT INTO refund_inbox(event_id) VALUES (:event_id) ON CONFLICT DO NOTHING RETURNING event_id;
+-- Only if a row was returned, insert a refund intent with a unique operation ID.
+COMMIT;
+-- Acknowledge Kafka only after commit.

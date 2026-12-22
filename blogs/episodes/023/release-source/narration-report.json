@@ -1,0 +1,63 @@
+{
+  "voice": "en-IN-PrabhatNeural",
+  "rate": "-8%",
+  "peak_db": -2.4,
+  "duration": 38.75,
+  "scenes": [
+    {
+      "scene": 1,
+      "audio_seconds": 5.544,
+      "scene_seconds": 7.0,
+      "start": 0,
+      "end": 7.0
+    },
+    {
+      "scene": 2,
+      "audio_seconds": 5.52,
+      "scene_seconds": 7.0,
+      "start": 7.0,
+      "end": 14.0
+    },
+    {
+      "scene": 3,
+      "audio_seconds": 9.336,
+      "scene_seconds": 9.75,
+      "start": 14.0,
+      "end": 23.75
+    },
+    {
+      "scene": 4,
+      "audio_seconds": 6.816,
+      "scene_seconds": 8.0,
+      "start": 23.75,
+      "end": 31.75
+    },
+    {
+      "scene": 5,
+      "audio_seconds": 4.128,
+      "scene_seconds": 7.0,
+      "start": 31.75,
+      "end": 38.75
+    }
+  ],
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "duration": "38.750000"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "duration": "38.750000"
+      }
+    ],
+    "format": {
+      "duration": "38.750000"
+    }
+  },
+  "audition": "human listening review required"
+}

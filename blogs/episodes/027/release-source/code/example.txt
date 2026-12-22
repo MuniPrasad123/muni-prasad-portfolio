@@ -1,0 +1,3 @@
+java -javaagent:opentelemetry-javaagent.jar -jar app.jar
+# Configure OTEL_EXPORTER_OTLP_ENDPOINT for the collector.
+# Observe span duration and status; avoid payment data in attributes.

@@ -1,0 +1,167 @@
+[
+  {
+    "start": 0.104333,
+    "end": 0.348916,
+    "text": "Check"
+  },
+  {
+    "start": 0.40325,
+    "end": 0.865208,
+    "text": "whether"
+  },
+  {
+    "start": 0.865208,
+    "end": 1.041833,
+    "text": "the"
+  },
+  {
+    "start": 1.096208,
+    "end": 1.517374,
+    "text": "order"
+  },
+  {
+    "start": 1.517375,
+    "end": 2.033666,
+    "text": "history"
+  },
+  {
+    "start": 2.033708,
+    "end": 2.617916,
+    "text": "returns"
+  },
+  {
+    "start": 2.617916,
+    "end": 2.794541,
+    "text": "the"
+  },
+  {
+    "start": 2.794583,
+    "end": 3.188624,
+    "text": "same"
+  },
+  {
+    "start": 3.202166,
+    "end": 3.596207,
+    "text": "correct"
+  },
+  {
+    "start": 3.623375,
+    "end": 4.316291,
+    "text": "results"
+  },
+  {
+    "start": 5.27175,
+    "end": 5.58425,
+    "text": "Then"
+  },
+  {
+    "start": 5.58425,
+    "end": 6.073375,
+    "text": "measure"
+  },
+  {
+    "start": 6.073375,
+    "end": 6.60325,
+    "text": "request"
+  },
+  {
+    "start": 6.671208,
+    "end": 7.445666,
+    "text": "latency"
+  },
+  {
+    "start": 7.554333,
+    "end": 7.798916,
+    "text": "and"
+  },
+  {
+    "start": 7.798916,
+    "end": 8.383166,
+    "text": "CPU"
+  },
+  {
+    "start": 8.47825,
+    "end": 8.994541,
+    "text": "again"
+  },
+  {
+    "start": 9.945666,
+    "end": 9.999999,
+    "text": "A"
+  },
+  {
+    "start": 10.0,
+    "end": 10.557083,
+    "text": "smaller"
+  },
+  {
+    "start": 10.638583,
+    "end": 11.345124,
+    "text": "allocation"
+  },
+  {
+    "start": 11.385875,
+    "end": 11.766291,
+    "text": "count"
+  },
+  {
+    "start": 11.83425,
+    "end": 12.010875,
+    "text": "is"
+  },
+  {
+    "start": 12.051625,
+    "end": 12.119541,
+    "text": "a"
+  },
+  {
+    "start": 12.119583,
+    "end": 12.676624,
+    "text": "useful"
+  },
+  {
+    "start": 12.676625,
+    "end": 13.274458,
+    "text": "signal"
+  },
+  {
+    "start": 13.722833,
+    "end": 13.899458,
+    "text": "and"
+  },
+  {
+    "start": 13.899458,
+    "end": 14.062499,
+    "text": "the"
+  },
+  {
+    "start": 14.0625,
+    "end": 14.673916,
+    "text": "customer"
+  },
+  {
+    "start": 14.673916,
+    "end": 15.095124,
+    "text": "still"
+  },
+  {
+    "start": 15.095125,
+    "end": 15.529916,
+    "text": "needs"
+  },
+  {
+    "start": 15.611416,
+    "end": 15.706541,
+    "text": "a"
+  },
+  {
+    "start": 15.706541,
+    "end": 16.222832,
+    "text": "faster"
+  },
+  {
+    "start": 16.222833,
+    "end": 16.956541,
+    "text": "response"
+  }
+]

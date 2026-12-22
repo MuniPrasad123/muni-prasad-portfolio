@@ -1,0 +1,329 @@
+{
+  "fps": 30,
+  "durationInFrames": 2594,
+  "voice": "en-IN-PrabhatNeural",
+  "scenes": [
+    {
+      "voice": "Asha opens her order history and keeps waiting. The service is using more CPU than usual. We need to find where that work is going before we tune anything.",
+      "seconds": 0,
+      "kind": "customer",
+      "right": "CPU is elevated",
+      "status": "The symptom is slow requests",
+      "title": "Order history is slow",
+      "left": "Order history loading",
+      "from": 0,
+      "frames": 463,
+      "audio": "blog/episodes/022/redesign/speech/scene-1.mp3",
+      "cues": [
+        {
+          "start": 0.104333,
+          "end": 3.854374,
+          "text": "Asha opens her order history and keeps waiting."
+        },
+        {
+          "start": 4.836958,
+          "end": 8.179332,
+          "text": "The service is using more CPU than usual."
+        },
+        {
+          "start": 9.10325,
+          "end": 11.766291,
+          "text": "We need to find where that work is"
+        },
+        {
+          "start": 11.779875,
+          "end": 13.940207,
+          "text": "going before we tune anything."
+        }
+      ]
+    },
+    {
+      "voice": "Imagine a packing station making fresh boxes for every small task. Clearing the discarded boxes takes time too. In Java, short lived objects can create similar work for the garbage collector.",
+      "seconds": 0,
+      "kind": "analogy",
+      "right": "Clear discarded boxes",
+      "status": "Allocation can add cleanup work",
+      "title": "Follow the discarded boxes",
+      "left": "Create temporary boxes",
+      "from": 463,
+      "frames": 525,
+      "audio": "blog/episodes/022/redesign/speech/scene-2.mp3",
+      "cues": [
+        {
+          "start": 0.104333,
+          "end": 3.881541,
+          "text": "Imagine a packing station making fresh boxes for"
+        },
+        {
+          "start": 3.990208,
+          "end": 5.294582,
+          "text": "every small task."
+        },
+        {
+          "start": 6.277166,
+          "end": 9.2935,
+          "text": "Clearing the discarded boxes takes time too."
+        },
+        {
+          "start": 10.28425,
+          "end": 14.020624,
+          "text": "In Java, short lived objects can create similar"
+        },
+        {
+          "start": 14.020666,
+          "end": 16.004333,
+          "text": "work for the garbage collector."
+        }
+      ]
+    },
+    {
+      "voice": "Run the same workload while taking a bounded Java Flight Recorder sample. Open it in JDK Mission Control. Compare CPU samples, allocation stacks, and garbage collection pauses.",
+      "seconds": 0,
+      "kind": "flow",
+      "right": "Flight recording",
+      "status": "Match observations to the same time window",
+      "title": "Record a short sample",
+      "left": "Java service",
+      "from": 988,
+      "frames": 505,
+      "audio": "blog/episodes/022/redesign/speech/scene-3.mp3",
+      "cues": [
+        {
+          "start": 0.104333,
+          "end": 3.161416,
+          "text": "Run the same workload while taking a bounded"
+        },
+        {
+          "start": 3.161416,
+          "end": 5.199457,
+          "text": "Java Flight Recorder sample."
+        },
+        {
+          "start": 6.127708,
+          "end": 8.831499,
+          "text": "Open it in JDK Mission Control."
+        },
+        {
+          "start": 9.755416,
+          "end": 14.184791,
+          "text": "Compare CPU samples, allocation stacks, and garbage"
+        },
+        {
+          "start": 14.198375,
+          "end": 15.366874,
+          "text": "collection pauses."
+        }
+      ]
+    },
+    {
+      "voice": "In this example one history path builds temporary objects it does not need. Remove that verified hotspot, then rerun the same workload. The lab illustrates allocation units, which are a teaching scale.",
+      "seconds": 0,
+      "kind": "repair",
+      "right": "After \u00b7 fewer allocations",
+      "status": "Compare equivalent workloads",
+      "title": "Fix the verified hotspot",
+      "left": "Before \u00b7 more allocations",
+      "from": 1493,
+      "frames": 548,
+      "audio": "blog/episodes/022/redesign/speech/scene-4.mp3",
+      "cues": [
+        {
+          "start": 0.104333,
+          "end": 3.772833,
+          "text": "In this example one history path builds temporary"
+        },
+        {
+          "start": 3.8,
+          "end": 5.702208,
+          "text": "objects it does not need."
+        },
+        {
+          "start": 6.671208,
+          "end": 10.421207,
+          "text": "Remove that verified hotspot, then rerun the same"
+        },
+        {
+          "start": 10.421208,
+          "end": 11.073374,
+          "text": "workload."
+        },
+        {
+          "start": 12.038041,
+          "end": 15.760832,
+          "text": "The lab illustrates allocation units, which are a"
+        },
+        {
+          "start": 15.788041,
+          "end": 16.834208,
+          "text": "teaching scale."
+        }
+      ]
+    },
+    {
+      "voice": "Check whether the order history returns the same correct results. Then measure request latency and CPU again. A smaller allocation count is a useful signal, and the customer still needs a faster response.",
+      "seconds": 0,
+      "kind": "result",
+      "right": "Recheck response time",
+      "status": "Evidence first, tuning second",
+      "title": "Measure the customer outcome",
+      "left": "Correct order history",
+      "from": 2041,
+      "frames": 553,
+      "audio": "blog/episodes/022/redesign/speech/scene-5.mp3",
+      "cues": [
+        {
+          "start": 0.104333,
+          "end": 3.188624,
+          "text": "Check whether the order history returns the same"
+        },
+        {
+          "start": 3.202166,
+          "end": 4.316291,
+          "text": "correct results."
+        },
+        {
+          "start": 5.27175,
+          "end": 8.994541,
+          "text": "Then measure request latency and CPU again."
+        },
+        {
+          "start": 9.945666,
+          "end": 13.274458,
+          "text": "A smaller allocation count is a useful signal,"
+        },
+        {
+          "start": 13.722833,
+          "end": 16.956541,
+          "text": "and the customer still needs a faster response."
+        }
+      ]
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.104333,
+      "end": 3.854374,
+      "text": "Asha opens her order history and keeps waiting."
+    },
+    {
+      "start": 4.836958,
+      "end": 8.179332,
+      "text": "The service is using more CPU than usual."
+    },
+    {
+      "start": 9.10325,
+      "end": 11.766291,
+      "text": "We need to find where that work is"
+    },
+    {
+      "start": 11.779875,
+      "end": 13.940207,
+      "text": "going before we tune anything."
+    },
+    {
+      "start": 15.537666333333334,
+      "end": 19.314874333333332,
+      "text": "Imagine a packing station making fresh boxes for"
+    },
+    {
+      "start": 19.423541333333333,
+      "end": 20.727915333333335,
+      "text": "every small task."
+    },
+    {
+      "start": 21.710499333333335,
+      "end": 24.72683333333333,
+      "text": "Clearing the discarded boxes takes time too."
+    },
+    {
+      "start": 25.717583333333334,
+      "end": 29.453957333333335,
+      "text": "In Java, short lived objects can create similar"
+    },
+    {
+      "start": 29.453999333333336,
+      "end": 31.437666333333333,
+      "text": "work for the garbage collector."
+    },
+    {
+      "start": 33.03766633333333,
+      "end": 36.09474933333333,
+      "text": "Run the same workload while taking a bounded"
+    },
+    {
+      "start": 36.09474933333333,
+      "end": 38.13279033333333,
+      "text": "Java Flight Recorder sample."
+    },
+    {
+      "start": 39.06104133333333,
+      "end": 41.76483233333333,
+      "text": "Open it in JDK Mission Control."
+    },
+    {
+      "start": 42.688749333333334,
+      "end": 47.11812433333333,
+      "text": "Compare CPU samples, allocation stacks, and garbage"
+    },
+    {
+      "start": 47.13170833333333,
+      "end": 48.30020733333333,
+      "text": "collection pauses."
+    },
+    {
+      "start": 49.87099966666666,
+      "end": 53.539499666666664,
+      "text": "In this example one history path builds temporary"
+    },
+    {
+      "start": 53.56666666666666,
+      "end": 55.468874666666665,
+      "text": "objects it does not need."
+    },
+    {
+      "start": 56.437874666666666,
+      "end": 60.18787366666667,
+      "text": "Remove that verified hotspot, then rerun the same"
+    },
+    {
+      "start": 60.187874666666666,
+      "end": 60.84004066666667,
+      "text": "workload."
+    },
+    {
+      "start": 61.804707666666665,
+      "end": 65.52749866666667,
+      "text": "The lab illustrates allocation units, which are a"
+    },
+    {
+      "start": 65.55470766666667,
+      "end": 66.60087466666667,
+      "text": "teaching scale."
+    },
+    {
+      "start": 68.13766633333333,
+      "end": 71.22195733333334,
+      "text": "Check whether the order history returns the same"
+    },
+    {
+      "start": 71.23549933333334,
+      "end": 72.34962433333334,
+      "text": "correct results."
+    },
+    {
+      "start": 73.30508333333333,
+      "end": 77.02787433333333,
+      "text": "Then measure request latency and CPU again."
+    },
+    {
+      "start": 77.97899933333333,
+      "end": 81.30779133333333,
+      "text": "A smaller allocation count is a useful signal,"
+    },
+    {
+      "start": 81.75616633333333,
+      "end": 84.98987433333333,
+      "text": "and the customer still needs a faster response."
+    }
+  ]
+}

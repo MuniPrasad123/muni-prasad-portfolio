@@ -1,0 +1,3 @@
+// Example: Semaphore(40) limits concurrent work.
+if (!permits.tryAcquire()) return busyResponse();
+try { return process(); } finally { permits.release(); }

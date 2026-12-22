@@ -1,0 +1,4 @@
+// Durable states (illustrative)
+PENDING -> DEBIT_CONFIRMED -> CREDIT_CONFIRMED
+DEBIT_CONFIRMED + CREDIT_REJECTED -> COMPENSATION_PENDING
+// Deduplicate every command; mark compensated only after a confirmed result.

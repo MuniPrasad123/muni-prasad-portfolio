@@ -1,0 +1,3 @@
+jcmd <pid> JFR.start name=checkout settings=profile duration=60s filename=checkout.jfr
+jcmd <pid> JFR.check
+# Compare same workload before and after using JMC; use JMH for isolated microbenchmarks.

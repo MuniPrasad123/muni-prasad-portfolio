@@ -1,0 +1,5 @@
+BEGIN;
+UPDATE orders SET state='PAID' WHERE id=:id AND state='PENDING';
+-- After exactly one updated row, insert unique event into outbox.
+COMMIT;
+-- Relay retries unpublished events; consumer deduplicates.

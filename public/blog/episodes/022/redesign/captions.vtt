@@ -1,0 +1,76 @@
+WEBVTT
+
+00:00:00.104 --> 00:00:03.854
+Asha opens her order history and keeps waiting.
+
+00:00:04.837 --> 00:00:08.179
+The service is using more CPU than usual.
+
+00:00:09.103 --> 00:00:11.766
+We need to find where that work is
+
+00:00:11.780 --> 00:00:13.940
+going before we tune anything.
+
+00:00:15.538 --> 00:00:19.315
+Imagine a packing station making fresh boxes for
+
+00:00:19.424 --> 00:00:20.728
+every small task.
+
+00:00:21.710 --> 00:00:24.727
+Clearing the discarded boxes takes time too.
+
+00:00:25.718 --> 00:00:29.454
+In Java, short lived objects can create similar
+
+00:00:29.454 --> 00:00:31.438
+work for the garbage collector.
+
+00:00:33.038 --> 00:00:36.095
+Run the same workload while taking a bounded
+
+00:00:36.095 --> 00:00:38.133
+Java Flight Recorder sample.
+
+00:00:39.061 --> 00:00:41.765
+Open it in JDK Mission Control.
+
+00:00:42.689 --> 00:00:47.118
+Compare CPU samples, allocation stacks, and garbage
+
+00:00:47.132 --> 00:00:48.300
+collection pauses.
+
+00:00:49.871 --> 00:00:53.539
+In this example one history path builds temporary
+
+00:00:53.567 --> 00:00:55.469
+objects it does not need.
+
+00:00:56.438 --> 00:01:00.188
+Remove that verified hotspot, then rerun the same
+
+00:01:00.188 --> 00:01:00.840
+workload.
+
+00:01:01.805 --> 00:01:05.527
+The lab illustrates allocation units, which are a
+
+00:01:05.555 --> 00:01:06.601
+teaching scale.
+
+00:01:08.138 --> 00:01:11.222
+Check whether the order history returns the same
+
+00:01:11.235 --> 00:01:12.350
+correct results.
+
+00:01:13.305 --> 00:01:17.028
+Then measure request latency and CPU again.
+
+00:01:17.979 --> 00:01:21.308
+A smaller allocation count is a useful signal,
+
+00:01:21.756 --> 00:01:24.990
+and the customer still needs a faster response.

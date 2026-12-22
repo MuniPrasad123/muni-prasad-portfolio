@@ -1,0 +1,137 @@
+[
+  {
+    "start": 0.104333,
+    "end": 0.376083,
+    "text": "Run"
+  },
+  {
+    "start": 0.389666,
+    "end": 0.498374,
+    "text": "the"
+  },
+  {
+    "start": 0.498375,
+    "end": 0.933166,
+    "text": "same"
+  },
+  {
+    "start": 0.933166,
+    "end": 1.639707,
+    "text": "workload"
+  },
+  {
+    "start": 1.761958,
+    "end": 2.155958,
+    "text": "while"
+  },
+  {
+    "start": 2.155958,
+    "end": 2.590749,
+    "text": "taking"
+  },
+  {
+    "start": 2.59075,
+    "end": 2.658666,
+    "text": "a"
+  },
+  {
+    "start": 2.658708,
+    "end": 3.161416,
+    "text": "bounded"
+  },
+  {
+    "start": 3.161416,
+    "end": 3.609791,
+    "text": "Java"
+  },
+  {
+    "start": 3.636958,
+    "end": 4.058166,
+    "text": "Flight"
+  },
+  {
+    "start": 4.058166,
+    "end": 4.628791,
+    "text": "Recorder"
+  },
+  {
+    "start": 4.628791,
+    "end": 5.199457,
+    "text": "sample"
+  },
+  {
+    "start": 6.127708,
+    "end": 6.508124,
+    "text": "Open"
+  },
+  {
+    "start": 6.60325,
+    "end": 6.807041,
+    "text": "it"
+  },
+  {
+    "start": 6.875,
+    "end": 7.078791,
+    "text": "in"
+  },
+  {
+    "start": 7.078791,
+    "end": 7.717374,
+    "text": "JDK"
+  },
+  {
+    "start": 7.730958,
+    "end": 8.152166,
+    "text": "Mission"
+  },
+  {
+    "start": 8.192916,
+    "end": 8.831499,
+    "text": "Control"
+  },
+  {
+    "start": 9.755416,
+    "end": 10.258124,
+    "text": "Compare"
+  },
+  {
+    "start": 10.258166,
+    "end": 10.855957,
+    "text": "CPU"
+  },
+  {
+    "start": 10.855958,
+    "end": 11.535291,
+    "text": "samples"
+  },
+  {
+    "start": 11.807083,
+    "end": 12.540749,
+    "text": "allocation"
+  },
+  {
+    "start": 12.54075,
+    "end": 13.070625,
+    "text": "stacks"
+  },
+  {
+    "start": 13.369583,
+    "end": 13.586958,
+    "text": "and"
+  },
+  {
+    "start": 13.586958,
+    "end": 14.184791,
+    "text": "garbage"
+  },
+  {
+    "start": 14.198375,
+    "end": 14.741833,
+    "text": "collection"
+  },
+  {
+    "start": 14.769041,
+    "end": 15.366874,
+    "text": "pauses"
+  }
+]

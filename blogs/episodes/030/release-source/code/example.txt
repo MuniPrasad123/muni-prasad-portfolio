@@ -1,0 +1,3 @@
+UPDATE inventory SET available=available-1
+WHERE sku=:sku AND available>0 RETURNING available;
+-- One returned row = reservation; zero = sold out. Use durable reservation expiry.
