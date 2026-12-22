@@ -5,8 +5,8 @@ slug: "episode-022-java-flight-recorder-find-the-real-cause-of-slow-requests"
 date: "2026-12-18"
 tags: ["Commerce", "Backend engineering"]
 folder: "Systems engineering"
-cover: "/blog/episodes/022/cover.svg"
-coverAlt: "Architecture in Motion, episode 022"
+cover: "/blog/thumbnails/episode-022.svg"
+coverAlt: "A JFR recording links a slow Java request to an observed allocation or CPU hotspot."
 draft: false
 sample: false
 level: "Architecture in Motion · Episode 022"

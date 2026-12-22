@@ -5,8 +5,8 @@ slug: "episode-029-event-driven-orders-reliable-state-changes"
 date: "2026-12-18"
 tags: ["Commerce", "Backend engineering"]
 folder: "Systems engineering"
-cover: "/blog/episodes/029/cover.svg"
-coverAlt: "Architecture in Motion, episode 029"
+cover: "/blog/thumbnails/episode-029.svg"
+coverAlt: "An order event is checked against allowed transitions before updating order state."
 draft: true
 sample: false
 level: "Architecture in Motion · Episode 029"

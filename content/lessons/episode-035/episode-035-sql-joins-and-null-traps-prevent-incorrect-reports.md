@@ -5,8 +5,8 @@ slug: "episode-035-sql-joins-and-null-traps-prevent-incorrect-reports"
 date: "2026-12-18"
 tags: ["Logistics", "SQL"]
 folder: "SQL & data engineering"
-cover: "/blog/episodes/035/cover.svg"
-coverAlt: "Architecture in Motion, episode 035"
+cover: "/blog/thumbnails/episode-035.svg"
+coverAlt: "Join and filter placement determine whether unmatched rows survive in a report."
 draft: true
 sample: false
 level: "Architecture in Motion · Episode 035"

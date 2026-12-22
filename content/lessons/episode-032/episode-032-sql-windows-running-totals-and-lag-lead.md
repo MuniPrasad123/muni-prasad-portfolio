@@ -5,8 +5,8 @@ slug: "episode-032-sql-windows-running-totals-and-lag-lead"
 date: "2026-12-18"
 tags: ["Banking", "SQL"]
 folder: "SQL & data engineering"
-cover: "/blog/episodes/032/cover.svg"
-coverAlt: "Architecture in Motion, episode 032"
+cover: "/blog/thumbnails/episode-032.svg"
+coverAlt: "A SQL window computes running totals and compares adjacent rows while keeping individual records."
 draft: true
 sample: false
 level: "Architecture in Motion · Episode 032"

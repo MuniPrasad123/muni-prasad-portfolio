@@ -5,8 +5,8 @@ slug: "episode-028-backpressure-and-load-shedding-protect-checkout"
 date: "2026-12-18"
 tags: ["Commerce", "Backend engineering"]
 folder: "Systems engineering"
-cover: "/blog/episodes/028/cover.svg"
-coverAlt: "Architecture in Motion, episode 028"
+cover: "/blog/thumbnails/episode-028.svg"
+coverAlt: "A bounded queue and load shedding protect checkout as demand rises."
 draft: true
 sample: false
 level: "Architecture in Motion · Episode 028"

@@ -48,6 +48,7 @@ These preferences were requested by the owner. Apply them to future work in this
 ## Space, accessibility, and content structure
 
 - Keep every blog listing cover emerald and gold, including the soft emerald circular background motif. Do not use navy or blue cover backgrounds on `/blog`; navy remains appropriate inside interactive labs.
+- Give every episode a topic-specific blog card cover before publication. Use the shared thumbnail generator for the episode badge, a relevant icon, a short topic title, and a readable three-step flow. Add descriptive alt text and check the cover at desktop and mobile card widths. Use the lesson's video poster for the video player.
 
 - Use screen space wisely. Avoid oversized sparse covers, repeated headings, and unnecessary full-screen sections. Prefer short problem/solution panels with useful content.
 - Embed HTML labs with the shared `PracticeFrame` component and `/blog/episodes/practice-frame.js` height reporter. Size to actual content and remeasure after interactions or viewport changes; do not reserve a fixed 1,200px frame that leaves a large blank gap or clips taller labs.

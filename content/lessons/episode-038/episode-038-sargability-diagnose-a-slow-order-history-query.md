@@ -5,8 +5,8 @@ slug: "episode-038-sargability-diagnose-a-slow-order-history-query"
 date: "2026-12-18"
 tags: ["Commerce", "SQL"]
 folder: "SQL & data engineering"
-cover: "/blog/episodes/038/cover.svg"
-coverAlt: "Architecture in Motion, episode 038"
+cover: "/blog/thumbnails/episode-038.svg"
+coverAlt: "An index-friendly date range helps the database locate matching order history rows."
 draft: true
 sample: false
 level: "Architecture in Motion · Episode 038"

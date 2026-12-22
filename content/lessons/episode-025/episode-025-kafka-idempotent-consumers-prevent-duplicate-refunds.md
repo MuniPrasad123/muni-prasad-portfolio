@@ -5,8 +5,8 @@ slug: "episode-025-kafka-idempotent-consumers-prevent-duplicate-refunds"
 date: "2026-12-18"
 tags: ["Commerce", "Backend engineering"]
 folder: "Systems engineering"
-cover: "/blog/episodes/025/cover.svg"
-coverAlt: "Architecture in Motion, episode 025"
+cover: "/blog/thumbnails/episode-025.svg"
+coverAlt: "A durable inbox prevents a replayed Kafka event from creating another refund intent."
 draft: false
 sample: false
 level: "Architecture in Motion · Episode 025"

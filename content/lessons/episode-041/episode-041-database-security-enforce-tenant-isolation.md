@@ -5,8 +5,8 @@ slug: "episode-041-database-security-enforce-tenant-isolation"
 date: "2026-12-18"
 tags: ["Healthcare", "SQL"]
 folder: "SQL & data engineering"
-cover: "/blog/episodes/041/cover.svg"
-coverAlt: "Architecture in Motion, episode 041"
+cover: "/blog/thumbnails/episode-041.svg"
+coverAlt: "A data access policy restricts results to the authorized tenant."
 draft: true
 sample: false
 level: "Architecture in Motion · Episode 041"

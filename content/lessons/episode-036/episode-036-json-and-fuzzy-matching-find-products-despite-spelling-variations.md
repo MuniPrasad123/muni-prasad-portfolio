@@ -5,8 +5,8 @@ slug: "episode-036-json-and-fuzzy-matching-find-products-despite-spelling-variat
 date: "2026-12-18"
 tags: ["Commerce", "SQL"]
 folder: "SQL & data engineering"
-cover: "/blog/episodes/036/cover.svg"
-coverAlt: "Architecture in Motion, episode 036"
+cover: "/blog/thumbnails/episode-036.svg"
+coverAlt: "Product search extracts structured fields and ranks text matches despite spelling variations."
 draft: true
 sample: false
 level: "Architecture in Motion · Episode 036"

@@ -5,8 +5,8 @@ slug: "episode-027-opentelemetry-trace-a-slow-checkout"
 date: "2026-12-18"
 tags: ["Commerce", "Backend engineering"]
 folder: "Systems engineering"
-cover: "/blog/episodes/027/cover.svg"
-coverAlt: "Architecture in Motion, episode 027"
+cover: "/blog/thumbnails/episode-027.svg"
+coverAlt: "A distributed trace follows checkout across services to locate the slow dependency."
 draft: true
 sample: false
 level: "Architecture in Motion · Episode 027"

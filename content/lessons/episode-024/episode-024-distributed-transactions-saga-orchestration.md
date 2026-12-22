@@ -5,8 +5,8 @@ slug: "episode-024-distributed-transactions-saga-orchestration"
 date: "2026-12-18"
 tags: ["Banking", "Backend engineering"]
 folder: "Systems engineering"
-cover: "/blog/episodes/024/cover.svg"
-coverAlt: "Architecture in Motion, episode 024"
+cover: "/blog/thumbnails/episode-024.svg"
+coverAlt: "A saga coordinates a verified reversal after a confirmed debit and a rejected credit."
 draft: false
 sample: false
 level: "Architecture in Motion · Episode 024"

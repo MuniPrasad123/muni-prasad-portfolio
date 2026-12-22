@@ -5,8 +5,8 @@ slug: "episode-033-recursive-ctes-find-a-complete-category-tree"
 date: "2026-12-18"
 tags: ["Commerce", "SQL"]
 folder: "SQL & data engineering"
-cover: "/blog/episodes/033/cover.svg"
-coverAlt: "Architecture in Motion, episode 033"
+cover: "/blog/thumbnails/episode-033.svg"
+coverAlt: "A recursive query starts at a root category and finds its descendants."
 draft: true
 sample: false
 level: "Architecture in Motion · Episode 033"

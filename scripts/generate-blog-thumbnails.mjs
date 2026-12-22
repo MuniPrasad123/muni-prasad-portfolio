@@ -26,11 +26,36 @@ const topics = [
   ['19', 'Network', 'Java deadlocks', 'Find the waiting cycle', ['Thread A → B', 'Lock cycle', 'Thread B → A'], 'Two Java threads wait for locks held by each other, forming a deadlock cycle.'],
   ['20', 'TimerOff', 'Future timeouts', 'A timeout is not cancellation', ['Future times out', 'Payment runs', 'Reconcile'], 'A local future times out while remote payment processing can continue and needs reconciliation.'],
   ['21', 'GitBranch', 'Sealed events + records', 'Make transitions explicit', ['Typed event', 'State decision', 'Legal transition'], 'Explicit Java event types guide legal cancellation and fulfillment state transitions.'],
+  ['22', 'Activity', 'Java Flight Recorder', 'Find why a request is slow', ['Slow request', 'JFR recording', 'Find hotspot'], 'A JFR recording links a slow Java request to an observed allocation or CPU hotspot.'],
+  ['23', 'Network', 'Graceful routing', 'Keep checkout available during a release', ['Mark unready', 'Route new traffic', 'Drain old work'], 'A draining service instance stops receiving new traffic and finishes work already in progress.'],
+  ['24', 'Undo2', 'Transfer sagas', 'Recover from a rejected credit', ['Debit saved', 'Credit rejected', 'Verify reversal'], 'A saga coordinates a verified reversal after a confirmed debit and a rejected credit.'],
+  ['25', 'Repeat2', 'Kafka refund deduplication', 'One refund intent per operation', ['Event replay', 'Inbox check', 'One intent'], 'A durable inbox prevents a replayed Kafka event from creating another refund intent.'],
+  ['26', 'ShieldCheck', 'Patient record access', 'Check ownership after sign-in', ['Verify identity', 'Check ownership', 'Return record'], 'A record service checks the tenant and patient before returning an appointment.'],
+  ['27', 'Workflow', 'OpenTelemetry traces', 'Find the slow checkout dependency', ['Checkout', 'Trace spans', 'Find the wait'], 'A distributed trace follows checkout across services to locate the slow dependency.'],
+  ['28', 'Gauge', 'Backpressure', 'Keep checkout responsive under load', ['Request spike', 'Bound queues', 'Shed excess'], 'A bounded queue and load shedding protect checkout as demand rises.'],
+  ['29', 'GitBranch', 'Event-driven orders', 'Keep order changes consistent', ['Order event', 'Check transition', 'Save state'], 'An order event is checked against allowed transitions before updating order state.'],
+  ['30', 'TimerOff', 'Flash sale capacity', 'Protect limited stock in a burst', ['Demand spike', 'Admit safely', 'Reserve stock'], 'Traffic admission and guarded reservations protect a fixed amount of sale inventory.'],
+  ['31', 'ListOrdered', 'SQL ranking', 'Find top products in each category', ['Group rows', 'Rank products', 'Keep top N'], 'Products are ranked within each category with stable tie breaking.'],
+  ['32', 'Activity', 'SQL window functions', 'Compare a row with its neighbors', ['Order rows', 'Apply window', 'Compare values'], 'A SQL window computes running totals and compares adjacent rows while keeping individual records.'],
+  ['33', 'GitBranch', 'Recursive SQL queries', 'Explore a complete category tree', ['Root category', 'Find children', 'Walk the tree'], 'A recursive query starts at a root category and finds its descendants.'],
+  ['34', 'ListFilter', 'SQL EXISTS and APPLY', 'Find customers with qualifying orders', ['Customer rows', 'Check orders', 'Keep matches'], 'A correlated SQL query checks which customers have qualifying orders.'],
+  ['35', 'GitCompareArrows', 'SQL joins and NULL', 'Keep unmatched report rows visible', ['Source rows', 'Join carefully', 'Check totals'], 'Join and filter placement determine whether unmatched rows survive in a report.'],
+  ['36', 'ListFilter', 'Product search in SQL', 'Handle JSON and spelling variations', ['Search input', 'Match candidates', 'Rank results'], 'Product search extracts structured fields and ranks text matches despite spelling variations.'],
+  ['37', 'LockKeyhole', 'Database transactions', 'Protect changes made at the same time', ['Concurrent writes', 'Guard updates', 'Commit safely'], 'Transaction controls protect shared data from lost updates and handle conflicting writes.'],
+  ['38', 'ListFilter', 'Index-friendly SQL', 'Speed up order history filtering', ['Date filter', 'Index range', 'Read matches'], 'An index-friendly date range helps the database locate matching order history rows.'],
+  ['39', 'Layers', 'Partitioning + columnstore', 'Scan less historical data', ['History query', 'Prune partitions', 'Scan columns'], 'Partition pruning and columnstore scans reduce work for suitable historical queries.'],
+  ['40', 'Workflow', 'Safe SQL releases', 'Test database changes before rollout', ['Version change', 'Test migration', 'Deploy safely'], 'Versioned SQL changes run through migration and compatibility checks before deployment.'],
+  ['41', 'ShieldCheck', 'Tenant isolation', 'Scope each query to the right tenant', ['Trusted tenant', 'Enforce policy', 'Return own rows'], 'A data access policy restricts results to the authorized tenant.'],
 ];
 const escape = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const output = path.join(process.cwd(), 'public/blog/thumbnails');
 fs.mkdirSync(output, { recursive: true });
-for (const [episode, icon, title, subtitle, nodes, alt] of topics) {
+const selected = new Set(process.argv.slice(2).map(episode => episode.padStart(2, '0').replace(/^0(?=\d{2}$)/, '')));
+for (const episode of selected) {
+  if (!topics.some(topic => topic[0] === episode)) throw new Error(`Unknown episode: ${episode}`);
+}
+const requestedTopics = selected.size ? topics.filter(topic => selected.has(topic[0])) : topics;
+for (const [episode, icon, title, subtitle, nodes, alt] of requestedTopics) {
   if (!icons[icon]) throw new Error(`Unknown icon: ${icon}`);
   const art = renderToStaticMarkup(React.createElement(icons[icon], { width: 174, height: 174, strokeWidth: 1.25, color: '#e5c77c' }));
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
@@ -50,4 +75,4 @@ ${nodes.map((node, i) => `<rect x="${55+i*382}" y="432" width="326" height="106"
   const source = fs.readFileSync(article, 'utf8');
   fs.writeFileSync(article, source.replace(/^cover:.*$/m, `cover: "/blog/thumbnails/${filename}"`).replace(/^coverAlt:.*$/m, `coverAlt: "${alt}"`));
 }
-console.log(`Generated ${topics.length} topic-specific SVG thumbnails and updated article cover metadata.`);
+console.log(`Generated ${requestedTopics.length} topic-specific SVG thumbnails and updated article cover metadata.`);

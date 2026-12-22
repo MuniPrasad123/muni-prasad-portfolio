@@ -5,8 +5,8 @@ slug: "episode-040-safe-sql-releases-procedures-triggers-and-ci-cd"
 date: "2026-12-18"
 tags: ["SaaS", "SQL"]
 folder: "SQL & data engineering"
-cover: "/blog/episodes/040/cover.svg"
-coverAlt: "Architecture in Motion, episode 040"
+cover: "/blog/thumbnails/episode-040.svg"
+coverAlt: "Versioned SQL changes run through migration and compatibility checks before deployment."
 draft: true
 sample: false
 level: "Architecture in Motion · Episode 040"

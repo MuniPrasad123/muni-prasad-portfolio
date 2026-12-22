@@ -5,8 +5,8 @@ slug: "episode-030-flash-sale-capacity-planning-and-inventory-protection"
 date: "2026-12-18"
 tags: ["Commerce", "Backend engineering"]
 folder: "Systems engineering"
-cover: "/blog/episodes/030/cover.svg"
-coverAlt: "Architecture in Motion, episode 030"
+cover: "/blog/thumbnails/episode-030.svg"
+coverAlt: "Traffic admission and guarded reservations protect a fixed amount of sale inventory."
 draft: true
 sample: false
 level: "Architecture in Motion · Episode 030"

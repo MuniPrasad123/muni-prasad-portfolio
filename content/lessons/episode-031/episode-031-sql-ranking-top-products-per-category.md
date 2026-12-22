@@ -5,8 +5,8 @@ slug: "episode-031-sql-ranking-top-products-per-category"
 date: "2026-12-18"
 tags: ["Commerce", "SQL"]
 folder: "SQL & data engineering"
-cover: "/blog/episodes/031/cover.svg"
-coverAlt: "Architecture in Motion, episode 031"
+cover: "/blog/thumbnails/episode-031.svg"
+coverAlt: "Products are ranked within each category with stable tie breaking."
 draft: true
 sample: false
 level: "Architecture in Motion · Episode 031"

@@ -5,8 +5,8 @@ slug: "episode-023-service-discovery-and-graceful-routing"
 date: "2026-12-18"
 tags: ["Commerce", "Backend engineering"]
 folder: "Systems engineering"
-cover: "/blog/episodes/023/cover.svg"
-coverAlt: "Architecture in Motion, episode 023"
+cover: "/blog/thumbnails/episode-023.svg"
+coverAlt: "A draining service instance stops receiving new traffic and finishes work already in progress."
 draft: false
 sample: false
 level: "Architecture in Motion · Episode 023"

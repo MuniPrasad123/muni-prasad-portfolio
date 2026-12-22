@@ -5,8 +5,8 @@ slug: "episode-026-api-gateway-security-stop-broken-object-level-authorization"
 date: "2026-12-18"
 tags: ["Healthcare", "Backend engineering"]
 folder: "Systems engineering"
-cover: "/blog/episodes/026/cover.svg"
-coverAlt: "Architecture in Motion, episode 026"
+cover: "/blog/thumbnails/episode-026.svg"
+coverAlt: "A record service checks the tenant and patient before returning an appointment."
 draft: false
 sample: false
 level: "Architecture in Motion · Episode 026"

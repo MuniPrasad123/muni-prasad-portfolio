@@ -5,8 +5,8 @@ slug: "episode-039-partitioning-and-columnstore-scale-historical-analytics"
 date: "2026-12-18"
 tags: ["Logistics", "SQL"]
 folder: "SQL & data engineering"
-cover: "/blog/episodes/039/cover.svg"
-coverAlt: "Architecture in Motion, episode 039"
+cover: "/blog/thumbnails/episode-039.svg"
+coverAlt: "Partition pruning and columnstore scans reduce work for suitable historical queries."
 draft: true
 sample: false
 level: "Architecture in Motion · Episode 039"

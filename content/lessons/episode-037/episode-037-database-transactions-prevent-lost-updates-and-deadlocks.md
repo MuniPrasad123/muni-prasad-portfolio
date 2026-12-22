@@ -5,8 +5,8 @@ slug: "episode-037-database-transactions-prevent-lost-updates-and-deadlocks"
 date: "2026-12-18"
 tags: ["Banking", "SQL"]
 folder: "SQL & data engineering"
-cover: "/blog/episodes/037/cover.svg"
-coverAlt: "Architecture in Motion, episode 037"
+cover: "/blog/thumbnails/episode-037.svg"
+coverAlt: "Transaction controls protect shared data from lost updates and handle conflicting writes."
 draft: true
 sample: false
 level: "Architecture in Motion · Episode 037"

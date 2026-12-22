@@ -5,8 +5,8 @@ slug: "episode-034-exists-and-apply-find-customers-with-qualifying-orders"
 date: "2026-12-18"
 tags: ["Commerce", "SQL"]
 folder: "SQL & data engineering"
-cover: "/blog/episodes/034/cover.svg"
-coverAlt: "Architecture in Motion, episode 034"
+cover: "/blog/thumbnails/episode-034.svg"
+coverAlt: "A correlated SQL query checks which customers have qualifying orders."
 draft: true
 sample: false
 level: "Architecture in Motion · Episode 034"
