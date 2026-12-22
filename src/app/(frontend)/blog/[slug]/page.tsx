@@ -38,7 +38,7 @@ export default async function ArticlePage({ params }: Props) {
     'java-deadlocks-thread-dump-checkout',
     'completablefuture-timeouts-payment-reconciliation',
     'java21-sealed-events-safe-order-transitions',
-  ].includes(post.slug)
+  ].includes(post.slug) || Boolean(post.video && /^episode-\d{3}-/.test(post.slug))
   const isNavicat = post.slug === 'navicat-postgresql-performance-one-million-orders'
   const firstSection = isNavicat ? post.body.indexOf('\n## ') : -1
   const introduction = firstSection >= 0 ? renderMarkdown(post.body.slice(0, firstSection)).html : null

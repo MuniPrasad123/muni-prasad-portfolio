@@ -12,6 +12,13 @@ sample: false
 level: "Architecture in Motion · Episode 024"
 lab: "/blog/episodes/024/lab.html"
 overview: {"problem": "Ravi sees a debit but the transfer workflow cannot finish.", "solution": "Persist saga state, use idempotent steps and compensate only confirmed effects when business rules permit.", "note": "Local review draft · illustrative simulator"}
+updated: "2026-12-18"
+video: "/blog/episodes/024/redesign/lesson.mp4"
+videoPoster: "/blog/episodes/024/redesign/poster.png"
+videoCaptions: "/blog/episodes/024/redesign/captions.vtt"
+videoCaption: "Character animation with synthetic Indian male English narration."
+videoSummary: "Follow a confirmed debit, a rejected credit and a tracked compensation."
+videoChapters: [{"time": 0.0, "label": "The transfer stalls"}, {"time": 14.367, "label": "Keep a record of each step"}, {"time": 30.733, "label": "A local commit stays committed"}, {"time": 46.7, "label": "Reverse only confirmed effects"}, {"time": 64.9, "label": "Show the real outcome"}]
 ---
 
 ## The customer problem
@@ -46,6 +53,9 @@ DEBIT_CONFIRMED + CREDIT_REJECTED -> COMPENSATION_PENDING
 Open [the interactive simulation](#interactive-lab), change **Failed downstream steps**, and compare the two designs using **Unresolved workflows**. The values are computed from a simple teaching model; they are not production measurements.
 
 ## Verification and trade-offs
+
+A synthetic transfer fixture covered duplicate events, out-of-order events, rejected credit, a timed-out reversal, and a confirmed reversal. It did not connect to a bank ledger.
+
 A zero unresolved count assumes every compensation succeeds; real compensations can fail and require reconciliation. Never assume a timed-out debit failed.
 
 Test the failure path, fix path, boundary case and repeated execution. Record actual metrics separately, confirm data correctness, and monitor regressions before rollout.

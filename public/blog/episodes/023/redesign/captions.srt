@@ -1,0 +1,99 @@
+1
+00:00:00,104 --> 00:00:02,944
+Asha clicks Place Order during a release.
+
+2
+00:00:03,927 --> 00:00:07,636
+One request succeeds and the next one fails.
+
+3
+00:00:08,573 --> 00:00:11,467
+The checkout address stayed the same, but the
+
+4
+00:00:11,467 --> 00:00:13,682
+servers behind it were changing.
+
+5
+00:00:15,271 --> 00:00:17,703
+Imagine a store with two counters.
+
+6
+00:00:18,645 --> 00:00:22,843
+One stops accepting new shoppers and finishes serving
+
+7
+00:00:22,843 --> 00:00:24,596
+the person already there.
+
+8
+00:00:25,561 --> 00:00:28,604
+The floor manager sends arriving shoppers to the
+
+9
+00:00:28,672 --> 00:00:29,514
+other counter.
+
+10
+00:00:31,138 --> 00:00:34,222
+Service discovery gives the router a list of
+
+11
+00:00:34,276 --> 00:00:35,078
+instances.
+
+12
+00:00:36,020 --> 00:00:39,036
+A replacement can still be starting, and an
+
+13
+00:00:39,131 --> 00:00:41,115
+old instance can be draining.
+
+14
+00:00:42,093 --> 00:00:45,476
+An outdated list can send traffic to either
+
+15
+00:00:45,476 --> 00:00:45,857
+one.
+
+16
+00:00:47,438 --> 00:00:50,291
+Use readiness to admit healthy instances.
+
+17
+00:00:51,233 --> 00:00:55,146
+Withdraw the draining endpoint, allow time for routing
+
+18
+00:00:55,146 --> 00:00:59,235
+updates, and finish active requests within a shutdown
+
+19
+00:00:59,235 --> 00:00:59,874
+deadline.
+
+20
+00:01:00,812 --> 00:01:04,317
+Allow enough time in the platform termination budget.
+
+21
+00:01:05,904 --> 00:01:09,152
+Now a fresh request reaches a ready instance,
+
+22
+00:01:09,614 --> 00:01:12,046
+while the old one gets a chance to
+
+23
+00:01:12,046 --> 00:01:12,603
+finish.
+
+24
+00:01:13,572 --> 00:01:16,805
+Try the same replacement load in the simulator.
+
+25
+00:01:17,784 --> 00:01:21,670
+Its counts illustrate routing, not a production guarantee.

@@ -12,6 +12,13 @@ sample: false
 level: "Architecture in Motion · Episode 023"
 lab: "/blog/episodes/023/lab.html"
 overview: {"problem": "Asha sees errors while a checkout instance is being replaced.", "solution": "Use readiness checks, remove draining endpoints, and allow in-flight requests to finish within a shutdown deadline.", "note": "Local review draft · illustrative simulator"}
+updated: "2026-12-18"
+video: "/blog/episodes/023/redesign/lesson.mp4"
+videoPoster: "/blog/episodes/023/redesign/poster.png"
+videoCaptions: "/blog/episodes/023/redesign/captions.vtt"
+videoCaption: "Character animation with synthetic Indian male English narration."
+videoSummary: "Follow a checkout request during a service replacement and see how routing and draining protect it."
+videoChapters: [{"time": 0.0, "label": "One checkout fails on refresh"}, {"time": 15.167, "label": "Take the closing counter off the sign"}, {"time": 31.033, "label": "The endpoint list is behind"}, {"time": 47.333, "label": "Remove, drain, and terminate"}, {"time": 65.8, "label": "Keep checkout available"}]
 ---
 
 ## The customer problem
@@ -45,6 +52,9 @@ spring.lifecycle.timeout-per-shutdown-phase=30s
 Open [the interactive simulation](#interactive-lab), change **Requests during replacement**, and compare the two designs using **Failed requests**. The values are computed from a simple teaching model; they are not production measurements.
 
 ## Verification and trade-offs
+
+A local fixture verified that new requests skip starting and draining instances. It also checked the outcome when no eligible instance remains. Endpoint propagation and active connection draining still require a cluster test.
+
 Failed requests are a simplified routing model; readiness propagation is not instantaneous. Coordinate load balancer draining and termination grace periods.
 
 Test the failure path, fix path, boundary case and repeated execution. Record actual metrics separately, confirm data correctness, and monitor regressions before rollout.

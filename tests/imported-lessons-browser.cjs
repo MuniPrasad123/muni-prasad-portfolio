@@ -47,16 +47,33 @@ async function checkWidth(browser, width) {
       const video = await page.evaluate(async () => {
         const player = document.querySelector('#lesson-video video');
         const captions = player.textTracks[0];
-        player.muted = true;
+        const audio = new AudioContext();
+        const source = audio.createMediaElementSource(player);
+        const meter = audio.createAnalyser();
+        source.connect(meter);
+        meter.connect(audio.destination);
+        player.volume = 0.5;
         captions.mode = 'hidden';
+        await audio.resume();
         await player.play();
-        for (let attempt=0; attempt<40 && (!captions.cues?.length || !player.currentTime); attempt++) {
+        const samples = new Float32Array(meter.fftSize);
+        let peak = 0;
+        for (let attempt=0; attempt<45 && (!captions.cues?.length || peak<0.01); attempt++) {
           await new Promise(resolve=>setTimeout(resolve,100));
+          meter.getFloatTimeDomainData(samples);
+          for (const sample of samples) peak = Math.max(peak,Math.abs(sample));
         }
         player.pause();
-        return {played:player.currentTime, cues:captions.cues?.length, duration:player.duration, size:[player.videoWidth,player.videoHeight]};
+        const played = player.currentTime;
+        const sought = new Promise(resolve=>player.addEventListener('seeked',resolve,{once:true}));
+        player.currentTime = 10;
+        await Promise.race([sought,new Promise(resolve=>setTimeout(resolve,4000))]);
+        await audio.close();
+        return {played, peak, seek:player.currentTime, volume:player.volume, cues:captions.cues?.length,
+          duration:player.duration, size:[player.videoWidth,player.videoHeight]};
       });
       assert.ok(video.played>0 && video.cues>0 && video.duration>=45 && video.duration<=90);
+      assert.ok(video.peak>=0.01 && video.seek>=9.9 && video.volume===0.5);
       assert.deepEqual(video.size,[1080,1920]);
     }
     const {compare} = await import('../blogs/episodes/'+lesson.episode+'/release-source/code/model.mjs');

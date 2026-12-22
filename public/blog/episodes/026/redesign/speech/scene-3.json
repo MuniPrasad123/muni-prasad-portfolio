@@ -1,0 +1,147 @@
+[
+  {
+    "start": 0.104333,
+    "end": 0.185874,
+    "text": "The"
+  },
+  {
+    "start": 0.199458,
+    "end": 0.715749,
+    "text": "gateway"
+  },
+  {
+    "start": 0.742916,
+    "end": 1.449457,
+    "text": "validates"
+  },
+  {
+    "start": 1.449458,
+    "end": 1.598916,
+    "text": "the"
+  },
+  {
+    "start": 1.598916,
+    "end": 2.142374,
+    "text": "token"
+  },
+  {
+    "start": 2.291833,
+    "end": 2.549999,
+    "text": "and"
+  },
+  {
+    "start": 2.55,
+    "end": 3.079875,
+    "text": "passes"
+  },
+  {
+    "start": 3.13425,
+    "end": 3.623375,
+    "text": "trusted"
+  },
+  {
+    "start": 3.664125,
+    "end": 4.357041,
+    "text": "identity"
+  },
+  {
+    "start": 4.357083,
+    "end": 4.492916,
+    "text": "to"
+  },
+  {
+    "start": 4.492916,
+    "end": 4.628791,
+    "text": "the"
+  },
+  {
+    "start": 4.628791,
+    "end": 5.090749,
+    "text": "record"
+  },
+  {
+    "start": 5.09075,
+    "end": 5.742916,
+    "text": "service"
+  },
+  {
+    "start": 6.684791,
+    "end": 6.752707,
+    "text": "A"
+  },
+  {
+    "start": 6.752708,
+    "end": 7.309791,
+    "text": "service"
+  },
+  {
+    "start": 7.309791,
+    "end": 7.635874,
+    "text": "that"
+  },
+  {
+    "start": 7.690208,
+    "end": 8.057041,
+    "text": "checks"
+  },
+  {
+    "start": 8.057083,
+    "end": 8.233708,
+    "text": "the"
+  },
+  {
+    "start": 8.233708,
+    "end": 8.913041,
+    "text": "appointment"
+  },
+  {
+    "start": 8.994583,
+    "end": 9.483708,
+    "text": "alone"
+  },
+  {
+    "start": 9.497291,
+    "end": 9.755416,
+    "text": "can"
+  },
+  {
+    "start": 9.755416,
+    "end": 10.298874,
+    "text": "return"
+  },
+  {
+    "start": 10.380416,
+    "end": 10.461957,
+    "text": "a"
+  },
+  {
+    "start": 10.461958,
+    "end": 11.005416,
+    "text": "record"
+  },
+  {
+    "start": 11.005416,
+    "end": 11.168457,
+    "text": "the"
+  },
+  {
+    "start": 11.168458,
+    "end": 11.643999,
+    "text": "caller"
+  },
+  {
+    "start": 11.644041,
+    "end": 11.929332,
+    "text": "should"
+  },
+  {
+    "start": 11.929333,
+    "end": 12.350541,
+    "text": "never"
+  },
+  {
+    "start": 12.350541,
+    "end": 12.690207,
+    "text": "see"
+  }
+]

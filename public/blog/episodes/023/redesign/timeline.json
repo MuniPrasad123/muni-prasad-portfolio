@@ -1,0 +1,329 @@
+{
+  "fps": 30,
+  "durationInFrames": 2494,
+  "voice": "en-IN-PrabhatNeural",
+  "scenes": [
+    {
+      "left": "Place Order failed",
+      "seconds": 0,
+      "kind": "customer",
+      "voice": "Asha clicks Place Order during a release. One request succeeds and the next one fails. The checkout address stayed the same, but the servers behind it were changing.",
+      "title": "One checkout fails on refresh",
+      "status": "Some requests reach a changing instance",
+      "right": "A release is in progress",
+      "from": 0,
+      "frames": 455,
+      "audio": "blog/episodes/023/redesign/speech/scene-1.mp3",
+      "cues": [
+        {
+          "start": 0.104333,
+          "end": 2.943999,
+          "text": "Asha clicks Place Order during a release."
+        },
+        {
+          "start": 3.926625,
+          "end": 7.635875,
+          "text": "One request succeeds and the next one fails."
+        },
+        {
+          "start": 8.573375,
+          "end": 11.467374,
+          "text": "The checkout address stayed the same, but the"
+        },
+        {
+          "start": 11.467375,
+          "end": 13.682041,
+          "text": "servers behind it were changing."
+        }
+      ]
+    },
+    {
+      "left": "Finish current customer",
+      "seconds": 0,
+      "kind": "analogy",
+      "voice": "Imagine a store with two counters. One stops accepting new shoppers and finishes serving the person already there. The floor manager sends arriving shoppers to the other counter.",
+      "title": "Take the closing counter off the sign",
+      "status": "Close to new work, then finish existing work",
+      "right": "Send arrivals elsewhere",
+      "from": 455,
+      "frames": 476,
+      "audio": "blog/episodes/023/redesign/speech/scene-2.mp3",
+      "cues": [
+        {
+          "start": 0.104333,
+          "end": 2.536416,
+          "text": "Imagine a store with two counters."
+        },
+        {
+          "start": 3.47825,
+          "end": 7.676624,
+          "text": "One stops accepting new shoppers and finishes serving"
+        },
+        {
+          "start": 7.676625,
+          "end": 9.429374,
+          "text": "the person already there."
+        },
+        {
+          "start": 10.394041,
+          "end": 13.437499,
+          "text": "The floor manager sends arriving shoppers to the"
+        },
+        {
+          "start": 13.505416,
+          "end": 14.347791,
+          "text": "other counter."
+        }
+      ]
+    },
+    {
+      "left": "Router \u00b7 old endpoint list",
+      "seconds": 0,
+      "kind": "flow",
+      "voice": "Service discovery gives the router a list of instances. A replacement can still be starting, and an old instance can be draining. An outdated list can send traffic to either one.",
+      "title": "The endpoint list is behind",
+      "status": "Requests can reach an unsuitable target",
+      "right": "Instance \u00b7 draining",
+      "from": 931,
+      "frames": 489,
+      "audio": "blog/episodes/023/redesign/speech/scene-3.mp3",
+      "cues": [
+        {
+          "start": 0.104333,
+          "end": 3.188624,
+          "text": "Service discovery gives the router a list of"
+        },
+        {
+          "start": 3.242916,
+          "end": 4.044541,
+          "text": "instances."
+        },
+        {
+          "start": 4.986416,
+          "end": 8.002708,
+          "text": "A replacement can still be starting, and an"
+        },
+        {
+          "start": 8.097833,
+          "end": 10.081541,
+          "text": "old instance can be draining."
+        },
+        {
+          "start": 11.059791,
+          "end": 14.442916,
+          "text": "An outdated list can send traffic to either"
+        },
+        {
+          "start": 14.442916,
+          "end": 14.823332,
+          "text": "one."
+        }
+      ]
+    },
+    {
+      "left": "Route fresh requests",
+      "seconds": 0,
+      "kind": "repair",
+      "voice": "Use readiness to admit healthy instances. Withdraw the draining endpoint, allow time for routing updates, and finish active requests within a shutdown deadline. Allow enough time in the platform termination budget.",
+      "title": "Remove, drain, and terminate",
+      "status": "Readiness alone has a propagation delay",
+      "right": "Drain existing requests",
+      "from": 1420,
+      "frames": 554,
+      "audio": "blog/episodes/023/redesign/speech/scene-4.mp3",
+      "cues": [
+        {
+          "start": 0.104333,
+          "end": 2.957583,
+          "text": "Use readiness to admit healthy instances."
+        },
+        {
+          "start": 3.899458,
+          "end": 7.812499,
+          "text": "Withdraw the draining endpoint, allow time for routing"
+        },
+        {
+          "start": 7.8125,
+          "end": 11.902166,
+          "text": "updates, and finish active requests within a shutdown"
+        },
+        {
+          "start": 11.902166,
+          "end": 12.540749,
+          "text": "deadline."
+        },
+        {
+          "start": 13.47825,
+          "end": 16.983666,
+          "text": "Allow enough time in the platform termination budget."
+        }
+      ]
+    },
+    {
+      "left": "Checkout remains reachable",
+      "seconds": 0,
+      "kind": "result",
+      "voice": "Now a fresh request reaches a ready instance, while the old one gets a chance to finish. Try the same replacement load in the simulator. Its counts illustrate routing, not a production guarantee.",
+      "title": "Keep checkout available",
+      "status": "Verify rollout behavior under controlled load",
+      "right": "Existing work can finish",
+      "from": 1974,
+      "frames": 520,
+      "audio": "blog/episodes/023/redesign/speech/scene-5.mp3",
+      "cues": [
+        {
+          "start": 0.104333,
+          "end": 3.351624,
+          "text": "Now a fresh request reaches a ready instance,"
+        },
+        {
+          "start": 3.813583,
+          "end": 6.245624,
+          "text": "while the old one gets a chance to"
+        },
+        {
+          "start": 6.245666,
+          "end": 6.802749,
+          "text": "finish."
+        },
+        {
+          "start": 7.77175,
+          "end": 11.005416,
+          "text": "Try the same replacement load in the simulator."
+        },
+        {
+          "start": 11.983708,
+          "end": 15.869541,
+          "text": "Its counts illustrate routing, not a production guarantee."
+        }
+      ]
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.104333,
+      "end": 2.943999,
+      "text": "Asha clicks Place Order during a release."
+    },
+    {
+      "start": 3.926625,
+      "end": 7.635875,
+      "text": "One request succeeds and the next one fails."
+    },
+    {
+      "start": 8.573375,
+      "end": 11.467374,
+      "text": "The checkout address stayed the same, but the"
+    },
+    {
+      "start": 11.467375,
+      "end": 13.682041,
+      "text": "servers behind it were changing."
+    },
+    {
+      "start": 15.270999666666667,
+      "end": 17.703082666666667,
+      "text": "Imagine a store with two counters."
+    },
+    {
+      "start": 18.644916666666667,
+      "end": 22.843290666666668,
+      "text": "One stops accepting new shoppers and finishes serving"
+    },
+    {
+      "start": 22.843291666666666,
+      "end": 24.596040666666667,
+      "text": "the person already there."
+    },
+    {
+      "start": 25.560707666666666,
+      "end": 28.604165666666667,
+      "text": "The floor manager sends arriving shoppers to the"
+    },
+    {
+      "start": 28.672082666666668,
+      "end": 29.514457666666665,
+      "text": "other counter."
+    },
+    {
+      "start": 31.137666333333335,
+      "end": 34.221957333333336,
+      "text": "Service discovery gives the router a list of"
+    },
+    {
+      "start": 34.27624933333333,
+      "end": 35.077874333333334,
+      "text": "instances."
+    },
+    {
+      "start": 36.01974933333334,
+      "end": 39.03604133333334,
+      "text": "A replacement can still be starting, and an"
+    },
+    {
+      "start": 39.13116633333333,
+      "end": 41.11487433333333,
+      "text": "old instance can be draining."
+    },
+    {
+      "start": 42.093124333333336,
+      "end": 45.476249333333335,
+      "text": "An outdated list can send traffic to either"
+    },
+    {
+      "start": 45.476249333333335,
+      "end": 45.85666533333334,
+      "text": "one."
+    },
+    {
+      "start": 47.43766633333333,
+      "end": 50.290916333333335,
+      "text": "Use readiness to admit healthy instances."
+    },
+    {
+      "start": 51.23279133333334,
+      "end": 55.14583233333334,
+      "text": "Withdraw the draining endpoint, allow time for routing"
+    },
+    {
+      "start": 55.145833333333336,
+      "end": 59.23549933333334,
+      "text": "updates, and finish active requests within a shutdown"
+    },
+    {
+      "start": 59.23549933333334,
+      "end": 59.874082333333334,
+      "text": "deadline."
+    },
+    {
+      "start": 60.81158333333333,
+      "end": 64.31699933333334,
+      "text": "Allow enough time in the platform termination budget."
+    },
+    {
+      "start": 65.904333,
+      "end": 69.151624,
+      "text": "Now a fresh request reaches a ready instance,"
+    },
+    {
+      "start": 69.61358299999999,
+      "end": 72.045624,
+      "text": "while the old one gets a chance to"
+    },
+    {
+      "start": 72.045666,
+      "end": 72.602749,
+      "text": "finish."
+    },
+    {
+      "start": 73.57175,
+      "end": 76.805416,
+      "text": "Try the same replacement load in the simulator."
+    },
+    {
+      "start": 77.78370799999999,
+      "end": 81.669541,
+      "text": "Its counts illustrate routing, not a production guarantee."
+    }
+  ]
+}

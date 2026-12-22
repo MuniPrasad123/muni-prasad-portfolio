@@ -1,0 +1,137 @@
+[
+  {
+    "start": 0.104333,
+    "end": 0.362499,
+    "text": "Check"
+  },
+  {
+    "start": 0.389666,
+    "end": 0.525541,
+    "text": "the"
+  },
+  {
+    "start": 0.525541,
+    "end": 1.136957,
+    "text": "requested"
+  },
+  {
+    "start": 1.218458,
+    "end": 1.748333,
+    "text": "action"
+  },
+  {
+    "start": 2.006541,
+    "end": 2.251082,
+    "text": "and"
+  },
+  {
+    "start": 2.251083,
+    "end": 2.549999,
+    "text": "use"
+  },
+  {
+    "start": 2.55,
+    "end": 2.685875,
+    "text": "the"
+  },
+  {
+    "start": 2.685875,
+    "end": 3.175,
+    "text": "trusted"
+  },
+  {
+    "start": 3.256541,
+    "end": 3.732082,
+    "text": "tenant"
+  },
+  {
+    "start": 3.922291,
+    "end": 4.221207,
+    "text": "and"
+  },
+  {
+    "start": 4.221208,
+    "end": 4.751083,
+    "text": "patient"
+  },
+  {
+    "start": 4.819041,
+    "end": 5.525541,
+    "text": "identity"
+  },
+  {
+    "start": 5.525541,
+    "end": 5.838041,
+    "text": "when"
+  },
+  {
+    "start": 5.838041,
+    "end": 6.259249,
+    "text": "reading"
+  },
+  {
+    "start": 6.25925,
+    "end": 6.381541,
+    "text": "the"
+  },
+  {
+    "start": 6.381541,
+    "end": 6.952207,
+    "text": "record"
+  },
+  {
+    "start": 7.934791,
+    "end": 8.124999,
+    "text": "If"
+  },
+  {
+    "start": 8.152166,
+    "end": 8.410332,
+    "text": "no"
+  },
+  {
+    "start": 8.491833,
+    "end": 9.198374,
+    "text": "authorized"
+  },
+  {
+    "start": 9.266291,
+    "end": 9.796166,
+    "text": "record"
+  },
+  {
+    "start": 9.796208,
+    "end": 10.407624,
+    "text": "matches"
+  },
+  {
+    "start": 10.760875,
+    "end": 11.29075,
+    "text": "return"
+  },
+  {
+    "start": 11.29075,
+    "end": 11.440208,
+    "text": "the"
+  },
+  {
+    "start": 11.440208,
+    "end": 12.268999,
+    "text": "service\u2019s"
+  },
+  {
+    "start": 12.336958,
+    "end": 12.771749,
+    "text": "safe"
+  },
+  {
+    "start": 12.826083,
+    "end": 13.328791,
+    "text": "denial"
+  },
+  {
+    "start": 13.328791,
+    "end": 14.089666,
+    "text": "response"
+  }
+]

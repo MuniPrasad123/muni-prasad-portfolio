@@ -8,11 +8,11 @@ Episode 022 has a Java Flight Recorder smoke fixture that wrote and read one syn
 
 | Batch | Draft | Lab model | Media release status |
 | --- | --- | --- | --- |
-| 022–030 | [022 · Java Flight Recorder: Find the Real Cause of Slow Requests](http://localhost:3004/blog/episode-022-java-flight-recorder-find-the-real-cause-of-slow-requests) | Pass | 86.5s vertical Prabhat Neural draft; decoded audio, 25 cues and desktop/mobile playback checked; listening review pending |
-| 022–030 | [023 · Service Discovery and Graceful Routing](http://localhost:3004/blog/episode-023-service-discovery-and-graceful-routing) | Pass | Narrated reference cut; vertical replacement and listening review pending |
-| 022–030 | [024 · Distributed Transactions: Saga Orchestration](http://localhost:3004/blog/episode-024-distributed-transactions-saga-orchestration) | Pass | Final narration and animation pending |
-| 022–030 | [025 · Kafka Idempotent Consumers: Prevent Duplicate Refunds](http://localhost:3004/blog/episode-025-kafka-idempotent-consumers-prevent-duplicate-refunds) | Pass | Final narration and animation pending |
-| 022–030 | [026 · API Gateway Security: Stop Broken Object-Level Authorization](http://localhost:3004/blog/episode-026-api-gateway-security-stop-broken-object-level-authorization) | Pass | Final narration and animation pending |
+| 022–030 | [022 · Java Flight Recorder: Find the Real Cause of Slow Requests](http://localhost:3004/blog/episode-022-java-flight-recorder-find-the-real-cause-of-slow-requests) | Pass | Narrated local preview; listening review pending |
+| 022–030 | [023 · Service Discovery and Graceful Routing](http://localhost:3004/blog/episode-023-service-discovery-and-graceful-routing) | Pass | Narrated local preview; listening review pending |
+| 022–030 | [024 · Distributed Transactions: Saga Orchestration](http://localhost:3004/blog/episode-024-distributed-transactions-saga-orchestration) | Pass | Narrated local preview; listening review pending |
+| 022–030 | [025 · Kafka Idempotent Consumers: Prevent Duplicate Refunds](http://localhost:3004/blog/episode-025-kafka-idempotent-consumers-prevent-duplicate-refunds) | Pass | Narrated local preview; listening review pending |
+| 022–030 | [026 · API Gateway Security: Stop Broken Object-Level Authorization](http://localhost:3004/blog/episode-026-api-gateway-security-stop-broken-object-level-authorization) | Pass | Narrated local preview; listening review pending |
 | 022–030 | [027 · OpenTelemetry: Trace a Slow Checkout](http://localhost:3004/blog/episode-027-opentelemetry-trace-a-slow-checkout) | Pass | Final narration and animation pending |
 | 022–030 | [028 · Backpressure and Load Shedding: Protect Checkout](http://localhost:3004/blog/episode-028-backpressure-and-load-shedding-protect-checkout) | Pass | Final narration and animation pending |
 | 022–030 | [029 · Event-Driven Orders: Reliable State Changes](http://localhost:3004/blog/episode-029-event-driven-orders-reliable-state-changes) | Pass | Final narration and animation pending |
@@ -36,3 +36,17 @@ Episode 022 has a Java Flight Recorder smoke fixture that wrote and read one syn
 - Lint reported two existing warnings. Standalone typecheck passed. The production build passed after excluding stale Next.js development types from project-wide discovery.
 - The supplied Episode 023 sample matches the archive, is 38.75 seconds at 960 × 540, and contains decoded non-silent audio. It is a narration reference.
 - Episodes 014, 019, 020 and 021 also have narrated previews in this review branch. A production deployment and listening review are still pending.
+
+## Episode 022–026 narrated review batch
+
+Each draft includes a 1080 × 1920 H.264/AAC video, synthetic Prabhat Neural Indian male English narration, visible subtitles and a separate WebVTT track. Desktop and mobile checks covered playback, decoded audio, caption loading, seek, slider behavior and reset. The examples below ran against local synthetic data. They provide no real infrastructure, bank, healthcare or payment-provider test result.
+
+| Episode | Duration | Caption cues | Executed fixture |
+| --- | --- | --- | --- |
+| 022 | 86.5 s | 25 | JFR fixture recorded and read a synthetic event. |
+| 023 | 83.1 s | 25 | Routing fixture checked ready, starting, draining and empty candidate sets. |
+| 024 | 82.0 s | 24 | Transfer fixture checked duplicate and out-of-order events, credit failure and confirmed reversal. |
+| 025 | 80.0 s | 26 | SQLite fixture checked rollback and intent deduplication on redelivery. |
+| 026 | 76.1 s | 22 | SQLite fixture checked ownership, tenant-scoped IDs and missing records. |
+
+Owner listening review and production approval are pending. Episodes 027–041 remain drafts.

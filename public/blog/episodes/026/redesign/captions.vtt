@@ -1,0 +1,67 @@
+WEBVTT
+
+00:00:00.104 --> 00:00:02.890
+Meera signs into a clinic portal to read
+
+00:00:02.890 --> 00:00:03.963
+her appointment.
+
+00:00:04.959 --> 00:00:08.139
+She expects the clinic to keep her information
+
+00:00:08.139 --> 00:00:11.726
+private when another patient signs into the same
+
+00:00:11.726 --> 00:00:12.269
+portal.
+
+00:00:13.804 --> 00:00:17.473
+Imagine a receptionist who checks your identity card.
+
+00:00:18.442 --> 00:00:20.249
+That tells her who you are.
+
+00:00:21.241 --> 00:00:24.393
+She must still check whose appointment file you
+
+00:00:24.447 --> 00:00:27.409
+asked to see before handing anything over.
+
+00:00:28.971 --> 00:00:32.490
+The gateway validates the token and passes trusted
+
+00:00:32.531 --> 00:00:34.610
+identity to the record service.
+
+00:00:35.551 --> 00:00:38.622
+A service that checks the appointment alone can
+
+00:00:38.622 --> 00:00:41.557
+return a record the caller should never see.
+
+00:00:43.138 --> 00:00:46.208
+Check the requested action and use the trusted
+
+00:00:46.290 --> 00:00:49.986
+tenant and patient identity when reading the record.
+
+00:00:50.968 --> 00:00:55.302
+If no authorized record matches, return the service’s
+
+00:00:55.370 --> 00:00:57.123
+safe denial response.
+
+00:00:58.704 --> 00:01:02.427
+Meera sees her own appointment and other patients’
+
+00:01:02.482 --> 00:01:04.112
+records stay private.
+
+00:01:05.095 --> 00:01:07.717
+In the lab the protected count is zero
+
+00:01:07.730 --> 00:01:09.361
+for the modeled requests.
+
+00:01:10.298 --> 00:01:14.592
+Delegated clinical access needs its own explicit policy.

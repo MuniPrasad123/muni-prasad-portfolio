@@ -1,0 +1,152 @@
+[
+  {
+    "start": 0.104333,
+    "end": 0.213041,
+    "text": "The"
+  },
+  {
+    "start": 0.226625,
+    "end": 0.675,
+    "text": "debit"
+  },
+  {
+    "start": 0.756541,
+    "end": 1.028249,
+    "text": "and"
+  },
+  {
+    "start": 1.02825,
+    "end": 1.435875,
+    "text": "credit"
+  },
+  {
+    "start": 1.435875,
+    "end": 2.142416,
+    "text": "services"
+  },
+  {
+    "start": 2.251083,
+    "end": 2.577166,
+    "text": "each"
+  },
+  {
+    "start": 2.577166,
+    "end": 2.930416,
+    "text": "write"
+  },
+  {
+    "start": 2.998375,
+    "end": 3.161416,
+    "text": "to"
+  },
+  {
+    "start": 3.161416,
+    "end": 3.528249,
+    "text": "their"
+  },
+  {
+    "start": 3.636958,
+    "end": 3.922291,
+    "text": "own"
+  },
+  {
+    "start": 3.922291,
+    "end": 4.397832,
+    "text": "ledger"
+  },
+  {
+    "start": 5.366833,
+    "end": 5.421166,
+    "text": "A"
+  },
+  {
+    "start": 5.434791,
+    "end": 6.046207,
+    "text": "rejected"
+  },
+  {
+    "start": 6.046208,
+    "end": 6.453833,
+    "text": "credit"
+  },
+  {
+    "start": 6.467375,
+    "end": 6.9565,
+    "text": "cannot"
+  },
+  {
+    "start": 7.024458,
+    "end": 7.336958,
+    "text": "undo"
+  },
+  {
+    "start": 7.418458,
+    "end": 7.486374,
+    "text": "a"
+  },
+  {
+    "start": 7.486416,
+    "end": 8.084249,
+    "text": "committed"
+  },
+  {
+    "start": 8.125,
+    "end": 8.600541,
+    "text": "debit"
+  },
+  {
+    "start": 9.592375,
+    "end": 10.108666,
+    "text": "Record"
+  },
+  {
+    "start": 10.108708,
+    "end": 10.258166,
+    "text": "the"
+  },
+  {
+    "start": 10.258166,
+    "end": 10.937499,
+    "text": "confirmed"
+  },
+  {
+    "start": 11.019041,
+    "end": 11.494582,
+    "text": "debit"
+  },
+  {
+    "start": 11.711958,
+    "end": 11.942916,
+    "text": "and"
+  },
+  {
+    "start": 11.942916,
+    "end": 12.078791,
+    "text": "the"
+  },
+  {
+    "start": 12.078791,
+    "end": 12.798916,
+    "text": "rejection"
+  },
+  {
+    "start": 12.907625,
+    "end": 13.097833,
+    "text": "in"
+  },
+  {
+    "start": 13.097833,
+    "end": 13.614124,
+    "text": "durable"
+  },
+  {
+    "start": 13.614125,
+    "end": 14.035333,
+    "text": "saga"
+  },
+  {
+    "start": 14.035333,
+    "end": 14.483708,
+    "text": "state"
+  }
+]

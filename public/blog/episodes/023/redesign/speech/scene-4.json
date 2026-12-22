@@ -1,0 +1,157 @@
+[
+  {
+    "start": 0.104333,
+    "end": 0.443999,
+    "text": "Use"
+  },
+  {
+    "start": 0.457625,
+    "end": 1.001083,
+    "text": "readiness"
+  },
+  {
+    "start": 1.001083,
+    "end": 1.123374,
+    "text": "to"
+  },
+  {
+    "start": 1.164125,
+    "end": 1.598916,
+    "text": "admit"
+  },
+  {
+    "start": 1.598916,
+    "end": 2.088041,
+    "text": "healthy"
+  },
+  {
+    "start": 2.155958,
+    "end": 2.957583,
+    "text": "instances"
+  },
+  {
+    "start": 3.899458,
+    "end": 4.456541,
+    "text": "Withdraw"
+  },
+  {
+    "start": 4.470125,
+    "end": 4.592416,
+    "text": "the"
+  },
+  {
+    "start": 4.605958,
+    "end": 5.149416,
+    "text": "draining"
+  },
+  {
+    "start": 5.203791,
+    "end": 5.883124,
+    "text": "endpoint"
+  },
+  {
+    "start": 6.236416,
+    "end": 6.616832,
+    "text": "allow"
+  },
+  {
+    "start": 6.630416,
+    "end": 7.024457,
+    "text": "time"
+  },
+  {
+    "start": 7.024458,
+    "end": 7.309791,
+    "text": "for"
+  },
+  {
+    "start": 7.309791,
+    "end": 7.812499,
+    "text": "routing"
+  },
+  {
+    "start": 7.8125,
+    "end": 8.464666,
+    "text": "updates"
+  },
+  {
+    "start": 8.831541,
+    "end": 9.062499,
+    "text": "and"
+  },
+  {
+    "start": 9.0625,
+    "end": 9.483708,
+    "text": "finish"
+  },
+  {
+    "start": 9.551625,
+    "end": 10.0,
+    "text": "active"
+  },
+  {
+    "start": 10.0,
+    "end": 10.611416,
+    "text": "requests"
+  },
+  {
+    "start": 10.66575,
+    "end": 11.086958,
+    "text": "within"
+  },
+  {
+    "start": 11.127708,
+    "end": 11.249999,
+    "text": "a"
+  },
+  {
+    "start": 11.25,
+    "end": 11.902166,
+    "text": "shutdown"
+  },
+  {
+    "start": 11.902166,
+    "end": 12.540749,
+    "text": "deadline"
+  },
+  {
+    "start": 13.47825,
+    "end": 13.8315,
+    "text": "Allow"
+  },
+  {
+    "start": 13.913041,
+    "end": 14.334249,
+    "text": "enough"
+  },
+  {
+    "start": 14.33425,
+    "end": 14.741875,
+    "text": "time"
+  },
+  {
+    "start": 14.796208,
+    "end": 14.904874,
+    "text": "in"
+  },
+  {
+    "start": 14.904875,
+    "end": 15.04075,
+    "text": "the"
+  },
+  {
+    "start": 15.04075,
+    "end": 15.747291,
+    "text": "platform"
+  },
+  {
+    "start": 15.747291,
+    "end": 16.440207,
+    "text": "termination"
+  },
+  {
+    "start": 16.440208,
+    "end": 16.983666,
+    "text": "budget"
+  }
+]

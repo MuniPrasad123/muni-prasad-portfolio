@@ -253,5 +253,158 @@
         "right": "Existing work can finish"
       }
     ]
+  },
+  "024": {
+    "scenario": "Failed downstream steps",
+    "summary": "Follow a confirmed debit, a rejected credit and a tracked compensation.",
+    "scenes": [
+      {
+        "kind": "customer",
+        "title": "The transfer stalls",
+        "voice": "Ravi sends money and sees the debit. The transfer screen is still pending. Should he send it again, or is the original transfer still being worked on?",
+        "left": "Debit recorded",
+        "right": "Transfer pending",
+        "status": "Track the original transfer",
+        "seconds": 0
+      },
+      {
+        "kind": "analogy",
+        "title": "Keep a record of each step",
+        "voice": "Imagine a transfer clerk checking off a list. One desk has debited the account. The other desk rejects the credit. A shared checklist tells the clerk exactly what happened.",
+        "left": "Debit desk",
+        "right": "Credit desk",
+        "status": "Each desk commits its own work",
+        "seconds": 0
+      },
+      {
+        "kind": "flow",
+        "title": "A local commit stays committed",
+        "voice": "The debit and credit services each write to their own ledger. A rejected credit cannot undo a committed debit. Record the confirmed debit and the rejection in durable saga state.",
+        "left": "Debit confirmed",
+        "right": "Credit rejected",
+        "status": "Save the transfer state",
+        "seconds": 0
+      },
+      {
+        "kind": "repair",
+        "title": "Reverse only confirmed effects",
+        "voice": "When business rules allow, request a reversal with a stable command identity. Wait for a confirmed result. If the reversal is uncertain, keep it pending and reconcile rather than sending a new debit.",
+        "left": "Compensation pending",
+        "right": "Reversal verified",
+        "status": "One stable reversal identity",
+        "seconds": 0
+      },
+      {
+        "kind": "result",
+        "title": "Show the real outcome",
+        "voice": "Ravi sees that his transfer was reversed once the ledger confirms it. The lab assumes successful compensation. In a real system, unresolved reversals stay visible for investigation.",
+        "left": "Transfer reversed",
+        "right": "Ledger confirmed",
+        "status": "Report only confirmed outcomes",
+        "seconds": 0
+      }
+    ]
+  },
+  "025": {
+    "scenario": "Duplicate deliveries",
+    "summary": "Follow a refund event through the commit and acknowledgment gap, then see how an inbox prevents duplicate intents.",
+    "scenes": [
+      {
+        "kind": "customer",
+        "title": "Two messages for one return",
+        "voice": "Asha sends back one parcel and receives two refund notifications. She needs one clear result. The refund system received the same event more than once.",
+        "left": "One return",
+        "right": "Two notifications",
+        "status": "Trace the original refund event",
+        "seconds": 0
+      },
+      {
+        "kind": "analogy",
+        "title": "The stamped receipt",
+        "voice": "Imagine a clerk recording a refund before stamping its receipt. If the receipt is sent again, a record of the original work lets the next clerk recognize it.",
+        "left": "Record the work",
+        "right": "Stamp the receipt",
+        "status": "The receipt may be redelivered",
+        "seconds": 0
+      },
+      {
+        "kind": "flow",
+        "title": "The crash comes after commit",
+        "voice": "A Kafka consumer saves a refund intent and crashes before acknowledging the offset. Kafka delivers the event again. Without a durable check, the next consumer can add another intent.",
+        "left": "Refund intent saved",
+        "right": "Event sent again",
+        "status": "One event can be delivered twice",
+        "seconds": 0
+      },
+      {
+        "kind": "repair",
+        "title": "Save the event and intent together",
+        "voice": "Insert the event identity in a unique inbox and save the refund intent in the same transaction. A duplicate finds the existing identity. Acknowledge the offset after the commit.",
+        "left": "Inbox identity found",
+        "right": "Duplicate skipped",
+        "status": "Ledger intents stay at one per operation",
+        "seconds": 0
+      },
+      {
+        "kind": "result",
+        "title": "Verify the refund separately",
+        "voice": "The ledger now has one intent for the operation. Send the provider the same payment identity on retries. If its reply is uncertain, reconcile before showing Asha a confirmed refund.",
+        "left": "Original refund tracked",
+        "right": "Duplicate ignored",
+        "status": "Verify the provider result",
+        "seconds": 0
+      }
+    ]
+  },
+  "026": {
+    "scenario": "Cross-owner requests",
+    "summary": "Follow a patient record request and see how the service checks ownership before returning data.",
+    "scenes": [
+      {
+        "kind": "customer",
+        "title": "Protect Meera’s appointment",
+        "voice": "Meera signs into a clinic portal to read her appointment. She expects the clinic to keep her information private when another patient signs into the same portal.",
+        "left": "Patient signed in",
+        "right": "Appointment requested",
+        "status": "Keep each patient’s record private",
+        "seconds": 0
+      },
+      {
+        "kind": "analogy",
+        "title": "Check both identity and access",
+        "voice": "Imagine a receptionist who checks your identity card. That tells her who you are. She must still check whose appointment file you asked to see before handing anything over.",
+        "left": "Identity verified",
+        "right": "File access checked",
+        "status": "A valid identity is only the first check",
+        "seconds": 0
+      },
+      {
+        "kind": "flow",
+        "title": "The gateway knows the caller",
+        "voice": "The gateway validates the token and passes trusted identity to the record service. A service that checks the appointment alone can return a record the caller should never see.",
+        "left": "Token accepted",
+        "right": "Ownership missing",
+        "status": "The record service owns the access decision",
+        "seconds": 0
+      },
+      {
+        "kind": "repair",
+        "title": "Enforce the record boundary",
+        "voice": "Check the requested action and use the trusted tenant and patient identity when reading the record. If no authorized record matches, return the service’s safe denial response.",
+        "left": "Tenant and patient check",
+        "right": "Unauthorized read blocked",
+        "status": "Use identity from the verified principal",
+        "seconds": 0
+      },
+      {
+        "kind": "result",
+        "title": "Show only authorized records",
+        "voice": "Meera sees her own appointment and other patients’ records stay private. In the lab the protected count is zero for the modeled requests. Delegated clinical access needs its own explicit policy.",
+        "left": "Own appointment visible",
+        "right": "Other records private",
+        "status": "Unauthorized disclosures in the model: zero",
+        "seconds": 0
+      }
+    ]
   }
 }

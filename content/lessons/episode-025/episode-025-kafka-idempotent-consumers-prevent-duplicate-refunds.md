@@ -12,6 +12,13 @@ sample: false
 level: "Architecture in Motion · Episode 025"
 lab: "/blog/episodes/025/lab.html"
 overview: {"problem": "Asha receives two refund notifications for one return.", "solution": "Use a unique event ID in an inbox and update the local ledger transactionally; acknowledge after commit.", "note": "Local review draft · illustrative simulator"}
+updated: "2026-12-18"
+video: "/blog/episodes/025/redesign/lesson.mp4"
+videoPoster: "/blog/episodes/025/redesign/poster.png"
+videoCaptions: "/blog/episodes/025/redesign/captions.vtt"
+videoCaption: "Character animation with synthetic Indian male English narration."
+videoSummary: "Follow a refund event through the commit and acknowledgment gap, then see how an inbox prevents duplicate intents."
+videoChapters: [{"time": 0.0, "label": "Two messages for one return"}, {"time": 15.1, "label": "The stamped receipt"}, {"time": 29.2, "label": "The crash comes after commit"}, {"time": 46.3, "label": "Save the event and intent together"}, {"time": 62.433, "label": "Verify the refund separately"}]
 ---
 
 ## The customer problem
@@ -47,6 +54,9 @@ COMMIT;
 Open [the interactive simulation](#interactive-lab), change **Duplicate deliveries**, and compare the two designs using **Ledger refund intents**. The values are computed from a simple teaching model; they are not production measurements.
 
 ## Verification and trade-offs
+
+A synthetic SQLite transaction verified rollback, safe redelivery after commit, and one intent when distinct event IDs refer to the same operation. The fixture ran without Kafka and a payment provider.
+
 Illustrates local intent deduplication, not exactly-once external refunds. Pass a durable idempotency key to provider and reconcile uncertain outcomes.
 
 Test the failure path, fix path, boundary case and repeated execution. Record actual metrics separately, confirm data correctness, and monitor regressions before rollout.

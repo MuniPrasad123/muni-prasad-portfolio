@@ -36,13 +36,17 @@ def title_frame(episode, title, progress):
     return image, draw
 
 
-def customer(draw, scene, time, resolved):
+def customer(draw, episode, scene, time, resolved):
     shade = TEAL if resolved else RED
     x = 112 - round(30 * math.exp(-time * 3))
+    name, heading = {
+        '024': ('Ravi', 'YOUR TRANSFER'),
+        '026': ('Meera', 'YOUR APPOINTMENT'),
+    }.get(episode, ('Asha', 'YOUR ORDER'))
     person(draw, x, 335, time, '#337c82', not resolved)
-    label(draw, x-25, 454, 'Asha', 24, WHITE, True)
+    label(draw, x-29, 454, name, 24, WHITE, True)
     card(draw, (223, 236, 510, 506), '#183849', shade)
-    label(draw, 247, 260, 'YOUR ORDER', 19, GOLD, True)
+    label(draw, 247, 260, heading, 19, GOLD, True)
     card(draw, (244, 311, 488, 382), '#0b1729', shade)
     wrapped(draw, 256, 328, scene['left'], 23, 221, shade, True)
     wrapped(draw, 247, 410, scene['right'], 25, 214)
@@ -80,7 +84,7 @@ def frame(episode, timeline, number):
     time = (number - scene['from']) / timeline['fps']
     image, draw = title_frame(episode, scene['title'], number / timeline['durationInFrames'])
     if scene['kind'] in ('customer', 'result'):
-        customer(draw, scene, time, scene['kind'] == 'result')
+        customer(draw, episode, scene, time, scene['kind'] == 'result')
     else:
         architecture(draw, episode, scene, time)
     card(draw, (20, 750, 520, 899), '#081019', '#4a687f')

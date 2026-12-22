@@ -1,0 +1,319 @@
+{
+  "fps": 30,
+  "durationInFrames": 2459,
+  "voice": "en-IN-PrabhatNeural",
+  "scenes": [
+    {
+      "kind": "customer",
+      "title": "The transfer stalls",
+      "voice": "Ravi sends money and sees the debit. The transfer screen is still pending. Should he send it again, or is the original transfer still being worked on?",
+      "left": "Debit recorded",
+      "right": "Transfer pending",
+      "status": "Track the original transfer",
+      "seconds": 0,
+      "from": 0,
+      "frames": 431,
+      "audio": "blog/episodes/024/redesign/speech/scene-1.mp3",
+      "cues": [
+        {
+          "start": 0.104333,
+          "end": 2.930416,
+          "text": "Ravi sends money and sees the debit."
+        },
+        {
+          "start": 3.926625,
+          "end": 6.643999,
+          "text": "The transfer screen is still pending."
+        },
+        {
+          "start": 7.635875,
+          "end": 9.972832,
+          "text": "Should he send it again, or is the"
+        },
+        {
+          "start": 10.067916,
+          "end": 12.866832,
+          "text": "original transfer still being worked on?"
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "title": "Keep a record of each step",
+      "voice": "Imagine a transfer clerk checking off a list. One desk has debited the account. The other desk rejects the credit. A shared checklist tells the clerk exactly what happened.",
+      "left": "Debit desk",
+      "right": "Credit desk",
+      "status": "Each desk commits its own work",
+      "seconds": 0,
+      "from": 431,
+      "frames": 491,
+      "audio": "blog/episodes/024/redesign/speech/scene-2.mp3",
+      "cues": [
+        {
+          "start": 0.104333,
+          "end": 3.433166,
+          "text": "Imagine a transfer clerk checking off a list."
+        },
+        {
+          "start": 4.388583,
+          "end": 6.711958,
+          "text": "One desk has debited the account."
+        },
+        {
+          "start": 7.676625,
+          "end": 9.999999,
+          "text": "The other desk rejects the credit."
+        },
+        {
+          "start": 10.97825,
+          "end": 14.307041,
+          "text": "A shared checklist tells the clerk exactly what"
+        },
+        {
+          "start": 14.307083,
+          "end": 14.850541,
+          "text": "happened."
+        }
+      ]
+    },
+    {
+      "kind": "flow",
+      "title": "A local commit stays committed",
+      "voice": "The debit and credit services each write to their own ledger. A rejected credit cannot undo a committed debit. Record the confirmed debit and the rejection in durable saga state.",
+      "left": "Debit confirmed",
+      "right": "Credit rejected",
+      "status": "Save the transfer state",
+      "seconds": 0,
+      "from": 922,
+      "frames": 479,
+      "audio": "blog/episodes/024/redesign/speech/scene-3.mp3",
+      "cues": [
+        {
+          "start": 0.104333,
+          "end": 3.161416,
+          "text": "The debit and credit services each write to"
+        },
+        {
+          "start": 3.161416,
+          "end": 4.397832,
+          "text": "their own ledger."
+        },
+        {
+          "start": 5.366833,
+          "end": 8.600541,
+          "text": "A rejected credit cannot undo a committed debit."
+        },
+        {
+          "start": 9.592375,
+          "end": 13.097833,
+          "text": "Record the confirmed debit and the rejection in"
+        },
+        {
+          "start": 13.097833,
+          "end": 14.483708,
+          "text": "durable saga state."
+        }
+      ]
+    },
+    {
+      "kind": "repair",
+      "title": "Reverse only confirmed effects",
+      "voice": "When business rules allow, request a reversal with a stable command identity. Wait for a confirmed result. If the reversal is uncertain, keep it pending and reconcile rather than sending a new debit.",
+      "left": "Compensation pending",
+      "right": "Reversal verified",
+      "status": "One stable reversal identity",
+      "seconds": 0,
+      "from": 1401,
+      "frames": 546,
+      "audio": "blog/episodes/024/redesign/speech/scene-4.mp3",
+      "cues": [
+        {
+          "start": 0.104333,
+          "end": 4.030958,
+          "text": "When business rules allow, request a reversal with"
+        },
+        {
+          "start": 4.030958,
+          "end": 5.851624,
+          "text": "a stable command identity."
+        },
+        {
+          "start": 6.807083,
+          "end": 8.967416,
+          "text": "Wait for a confirmed result."
+        },
+        {
+          "start": 9.932083,
+          "end": 13.369541,
+          "text": "If the reversal is uncertain, keep it pending"
+        },
+        {
+          "start": 13.451083,
+          "end": 16.698374,
+          "text": "and reconcile rather than sending a new debit."
+        }
+      ]
+    },
+    {
+      "kind": "result",
+      "title": "Show the real outcome",
+      "voice": "Ravi sees that his transfer was reversed once the ledger confirms it. The lab assumes successful compensation. In a real system, unresolved reversals stay visible for investigation.",
+      "left": "Transfer reversed",
+      "right": "Ledger confirmed",
+      "status": "Report only confirmed outcomes",
+      "seconds": 0,
+      "from": 1947,
+      "frames": 512,
+      "audio": "blog/episodes/024/redesign/speech/scene-5.mp3",
+      "cues": [
+        {
+          "start": 0.104333,
+          "end": 3.691291,
+          "text": "Ravi sees that his transfer was reversed once"
+        },
+        {
+          "start": 3.691291,
+          "end": 5.199416,
+          "text": "the ledger confirms it."
+        },
+        {
+          "start": 6.195666,
+          "end": 9.171208,
+          "text": "The lab assumes successful compensation."
+        },
+        {
+          "start": 10.149458,
+          "end": 14.198374,
+          "text": "In a real system, unresolved reversals stay visible"
+        },
+        {
+          "start": 14.198375,
+          "end": 15.570624,
+          "text": "for investigation."
+        }
+      ]
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.104333,
+      "end": 2.930416,
+      "text": "Ravi sends money and sees the debit."
+    },
+    {
+      "start": 3.926625,
+      "end": 6.643999,
+      "text": "The transfer screen is still pending."
+    },
+    {
+      "start": 7.635875,
+      "end": 9.972832,
+      "text": "Should he send it again, or is the"
+    },
+    {
+      "start": 10.067916,
+      "end": 12.866832,
+      "text": "original transfer still being worked on?"
+    },
+    {
+      "start": 14.470999666666668,
+      "end": 17.799832666666667,
+      "text": "Imagine a transfer clerk checking off a list."
+    },
+    {
+      "start": 18.755249666666668,
+      "end": 21.078624666666666,
+      "text": "One desk has debited the account."
+    },
+    {
+      "start": 22.04329166666667,
+      "end": 24.36666566666667,
+      "text": "The other desk rejects the credit."
+    },
+    {
+      "start": 25.344916666666666,
+      "end": 28.673707666666665,
+      "text": "A shared checklist tells the clerk exactly what"
+    },
+    {
+      "start": 28.673749666666666,
+      "end": 29.217207666666667,
+      "text": "happened."
+    },
+    {
+      "start": 30.837666333333335,
+      "end": 33.89474933333334,
+      "text": "The debit and credit services each write to"
+    },
+    {
+      "start": 33.89474933333334,
+      "end": 35.131165333333335,
+      "text": "their own ledger."
+    },
+    {
+      "start": 36.100166333333334,
+      "end": 39.333874333333334,
+      "text": "A rejected credit cannot undo a committed debit."
+    },
+    {
+      "start": 40.32570833333334,
+      "end": 43.831166333333336,
+      "text": "Record the confirmed debit and the rejection in"
+    },
+    {
+      "start": 43.831166333333336,
+      "end": 45.217041333333334,
+      "text": "durable saga state."
+    },
+    {
+      "start": 46.804333,
+      "end": 50.730958,
+      "text": "When business rules allow, request a reversal with"
+    },
+    {
+      "start": 50.730958,
+      "end": 52.551624000000004,
+      "text": "a stable command identity."
+    },
+    {
+      "start": 53.507083,
+      "end": 55.667416,
+      "text": "Wait for a confirmed result."
+    },
+    {
+      "start": 56.632083,
+      "end": 60.069541,
+      "text": "If the reversal is uncertain, keep it pending"
+    },
+    {
+      "start": 60.151083,
+      "end": 63.398374000000004,
+      "text": "and reconcile rather than sending a new debit."
+    },
+    {
+      "start": 65.004333,
+      "end": 68.59129100000001,
+      "text": "Ravi sees that his transfer was reversed once"
+    },
+    {
+      "start": 68.59129100000001,
+      "end": 70.099416,
+      "text": "the ledger confirms it."
+    },
+    {
+      "start": 71.09566600000001,
+      "end": 74.07120800000001,
+      "text": "The lab assumes successful compensation."
+    },
+    {
+      "start": 75.049458,
+      "end": 79.098374,
+      "text": "In a real system, unresolved reversals stay visible"
+    },
+    {
+      "start": 79.098375,
+      "end": 80.470624,
+      "text": "for investigation."
+    }
+  ]
+}

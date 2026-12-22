@@ -1,0 +1,147 @@
+[
+  {
+    "start": 0.104333,
+    "end": 0.185874,
+    "text": "A"
+  },
+  {
+    "start": 0.226625,
+    "end": 0.797291,
+    "text": "Kafka"
+  },
+  {
+    "start": 0.797291,
+    "end": 1.530957,
+    "text": "consumer"
+  },
+  {
+    "start": 1.530958,
+    "end": 2.020083,
+    "text": "saves"
+  },
+  {
+    "start": 2.101625,
+    "end": 2.210333,
+    "text": "a"
+  },
+  {
+    "start": 2.210333,
+    "end": 2.740208,
+    "text": "refund"
+  },
+  {
+    "start": 2.835333,
+    "end": 3.338041,
+    "text": "intent"
+  },
+  {
+    "start": 3.514666,
+    "end": 3.813582,
+    "text": "and"
+  },
+  {
+    "start": 3.813583,
+    "end": 4.397833,
+    "text": "crashes"
+  },
+  {
+    "start": 4.438583,
+    "end": 4.941291,
+    "text": "before"
+  },
+  {
+    "start": 5.022833,
+    "end": 5.756541,
+    "text": "acknowledging"
+  },
+  {
+    "start": 5.756541,
+    "end": 5.919582,
+    "text": "the"
+  },
+  {
+    "start": 5.919583,
+    "end": 6.476666,
+    "text": "offset"
+  },
+  {
+    "start": 7.472833,
+    "end": 7.975541,
+    "text": "Kafka"
+  },
+  {
+    "start": 7.975541,
+    "end": 8.654874,
+    "text": "delivers"
+  },
+  {
+    "start": 8.654875,
+    "end": 8.87225,
+    "text": "the"
+  },
+  {
+    "start": 8.899458,
+    "end": 9.307083,
+    "text": "event"
+  },
+  {
+    "start": 9.320666,
+    "end": 9.809791,
+    "text": "again"
+  },
+  {
+    "start": 10.747291,
+    "end": 11.249999,
+    "text": "Without"
+  },
+  {
+    "start": 11.331541,
+    "end": 11.399457,
+    "text": "a"
+  },
+  {
+    "start": 11.426625,
+    "end": 11.970083,
+    "text": "durable"
+  },
+  {
+    "start": 11.970125,
+    "end": 12.336958,
+    "text": "check"
+  },
+  {
+    "start": 12.703791,
+    "end": 12.812499,
+    "text": "the"
+  },
+  {
+    "start": 12.8125,
+    "end": 13.179333,
+    "text": "next"
+  },
+  {
+    "start": 13.233708,
+    "end": 13.858708,
+    "text": "consumer"
+  },
+  {
+    "start": 13.872291,
+    "end": 14.157624,
+    "text": "can"
+  },
+  {
+    "start": 14.184791,
+    "end": 14.402166,
+    "text": "add"
+  },
+  {
+    "start": 14.483708,
+    "end": 14.999999,
+    "text": "another"
+  },
+  {
+    "start": 15.095125,
+    "end": 15.625,
+    "text": "intent"
+  }
+]

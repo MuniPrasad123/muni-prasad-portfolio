@@ -1,0 +1,157 @@
+[
+  {
+    "start": 0.104333,
+    "end": 0.661416,
+    "text": "Service"
+  },
+  {
+    "start": 0.675,
+    "end": 1.381541,
+    "text": "discovery"
+  },
+  {
+    "start": 1.381541,
+    "end": 1.734791,
+    "text": "gives"
+  },
+  {
+    "start": 1.734791,
+    "end": 1.870666,
+    "text": "the"
+  },
+  {
+    "start": 1.870666,
+    "end": 2.386957,
+    "text": "router"
+  },
+  {
+    "start": 2.482083,
+    "end": 2.563583,
+    "text": "a"
+  },
+  {
+    "start": 2.563583,
+    "end": 2.930416,
+    "text": "list"
+  },
+  {
+    "start": 2.944041,
+    "end": 3.188624,
+    "text": "of"
+  },
+  {
+    "start": 3.242916,
+    "end": 4.044541,
+    "text": "instances"
+  },
+  {
+    "start": 4.986416,
+    "end": 5.027166,
+    "text": "A"
+  },
+  {
+    "start": 5.054333,
+    "end": 5.801624,
+    "text": "replacement"
+  },
+  {
+    "start": 5.815208,
+    "end": 6.127708,
+    "text": "can"
+  },
+  {
+    "start": 6.127708,
+    "end": 6.494541,
+    "text": "still"
+  },
+  {
+    "start": 6.494583,
+    "end": 6.698374,
+    "text": "be"
+  },
+  {
+    "start": 6.698375,
+    "end": 7.323375,
+    "text": "starting"
+  },
+  {
+    "start": 7.635875,
+    "end": 7.85325,
+    "text": "and"
+  },
+  {
+    "start": 7.85325,
+    "end": 8.002708,
+    "text": "an"
+  },
+  {
+    "start": 8.097833,
+    "end": 8.437499,
+    "text": "old"
+  },
+  {
+    "start": 8.532625,
+    "end": 9.076083,
+    "text": "instance"
+  },
+  {
+    "start": 9.10325,
+    "end": 9.334208,
+    "text": "can"
+  },
+  {
+    "start": 9.347833,
+    "end": 9.510874,
+    "text": "be"
+  },
+  {
+    "start": 9.510875,
+    "end": 10.081541,
+    "text": "draining"
+  },
+  {
+    "start": 11.059791,
+    "end": 11.290749,
+    "text": "An"
+  },
+  {
+    "start": 11.304333,
+    "end": 12.010874,
+    "text": "outdated"
+  },
+  {
+    "start": 12.051625,
+    "end": 12.472833,
+    "text": "list"
+  },
+  {
+    "start": 12.513583,
+    "end": 12.826083,
+    "text": "can"
+  },
+  {
+    "start": 12.826083,
+    "end": 13.192916,
+    "text": "send"
+  },
+  {
+    "start": 13.260875,
+    "end": 13.777166,
+    "text": "traffic"
+  },
+  {
+    "start": 13.804333,
+    "end": 13.994541,
+    "text": "to"
+  },
+  {
+    "start": 14.0625,
+    "end": 14.442916,
+    "text": "either"
+  },
+  {
+    "start": 14.442916,
+    "end": 14.823332,
+    "text": "one"
+  }
+]

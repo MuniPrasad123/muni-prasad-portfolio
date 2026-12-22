@@ -1,0 +1,339 @@
+{
+  "fps": 30,
+  "durationInFrames": 2399,
+  "voice": "en-IN-PrabhatNeural",
+  "scenes": [
+    {
+      "kind": "customer",
+      "title": "Two messages for one return",
+      "voice": "Asha sends back one parcel and receives two refund notifications. She needs one clear result. The refund system received the same event more than once.",
+      "left": "One return",
+      "right": "Two notifications",
+      "status": "Trace the original refund event",
+      "seconds": 0,
+      "from": 0,
+      "frames": 453,
+      "audio": "blog/episodes/025/redesign/speech/scene-1.mp3",
+      "cues": [
+        {
+          "start": 0.104333,
+          "end": 3.704916,
+          "text": "Asha sends back one parcel and receives two"
+        },
+        {
+          "start": 3.718458,
+          "end": 5.403249,
+          "text": "refund notifications."
+        },
+        {
+          "start": 6.331541,
+          "end": 8.586958,
+          "text": "She needs one clear result."
+        },
+        {
+          "start": 9.551625,
+          "end": 12.798916,
+          "text": "The refund system received the same event more"
+        },
+        {
+          "start": 12.798916,
+          "end": 13.627707,
+          "text": "than once."
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "title": "The stamped receipt",
+      "voice": "Imagine a clerk recording a refund before stamping its receipt. If the receipt is sent again, a record of the original work lets the next clerk recognize it.",
+      "left": "Record the work",
+      "right": "Stamp the receipt",
+      "status": "The receipt may be redelivered",
+      "seconds": 0,
+      "from": 453,
+      "frames": 423,
+      "audio": "blog/episodes/025/redesign/speech/scene-2.mp3",
+      "cues": [
+        {
+          "start": 0.104333,
+          "end": 3.8,
+          "text": "Imagine a clerk recording a refund before stamping"
+        },
+        {
+          "start": 3.867916,
+          "end": 4.751083,
+          "text": "its receipt."
+        },
+        {
+          "start": 5.747291,
+          "end": 8.763583,
+          "text": "If the receipt is sent again, a record"
+        },
+        {
+          "start": 8.845125,
+          "end": 11.603249,
+          "text": "of the original work lets the next clerk"
+        },
+        {
+          "start": 11.657625,
+          "end": 12.595083,
+          "text": "recognize it."
+        }
+      ]
+    },
+    {
+      "kind": "flow",
+      "title": "The crash comes after commit",
+      "voice": "A Kafka consumer saves a refund intent and crashes before acknowledging the offset. Kafka delivers the event again. Without a durable check, the next consumer can add another intent.",
+      "left": "Refund intent saved",
+      "right": "Event sent again",
+      "status": "One event can be delivered twice",
+      "seconds": 0,
+      "from": 876,
+      "frames": 513,
+      "audio": "blog/episodes/025/redesign/speech/scene-3.mp3",
+      "cues": [
+        {
+          "start": 0.104333,
+          "end": 3.813582,
+          "text": "A Kafka consumer saves a refund intent and"
+        },
+        {
+          "start": 3.813583,
+          "end": 6.476666,
+          "text": "crashes before acknowledging the offset."
+        },
+        {
+          "start": 7.472833,
+          "end": 9.809791,
+          "text": "Kafka delivers the event again."
+        },
+        {
+          "start": 10.747291,
+          "end": 14.157624,
+          "text": "Without a durable check, the next consumer can"
+        },
+        {
+          "start": 14.184791,
+          "end": 15.625,
+          "text": "add another intent."
+        }
+      ]
+    },
+    {
+      "kind": "repair",
+      "title": "Save the event and intent together",
+      "voice": "Insert the event identity in a unique inbox and save the refund intent in the same transaction. A duplicate finds the existing identity. Acknowledge the offset after the commit.",
+      "left": "Inbox identity found",
+      "right": "Duplicate skipped",
+      "status": "Ledger intents stay at one per operation",
+      "seconds": 0,
+      "from": 1389,
+      "frames": 484,
+      "audio": "blog/episodes/025/redesign/speech/scene-4.mp3",
+      "cues": [
+        {
+          "start": 0.104333,
+          "end": 3.732041,
+          "text": "Insert the event identity in a unique inbox"
+        },
+        {
+          "start": 3.976625,
+          "end": 6.598916,
+          "text": "and save the refund intent in the same"
+        },
+        {
+          "start": 6.598916,
+          "end": 7.359791,
+          "text": "transaction."
+        },
+        {
+          "start": 8.328791,
+          "end": 11.1685,
+          "text": "A duplicate finds the existing identity."
+        },
+        {
+          "start": 12.105958,
+          "end": 14.619541,
+          "text": "Acknowledge the offset after the commit."
+        }
+      ]
+    },
+    {
+      "kind": "result",
+      "title": "Verify the refund separately",
+      "voice": "The ledger now has one intent for the operation. Send the provider the same payment identity on retries. If its reply is uncertain, reconcile before showing Asha a confirmed refund.",
+      "left": "Original refund tracked",
+      "right": "Duplicate ignored",
+      "status": "Verify the provider result",
+      "seconds": 0,
+      "from": 1873,
+      "frames": 526,
+      "audio": "blog/episodes/025/redesign/speech/scene-5.mp3",
+      "cues": [
+        {
+          "start": 0.104333,
+          "end": 2.780999,
+          "text": "The ledger now has one intent for the"
+        },
+        {
+          "start": 2.794583,
+          "end": 3.501124,
+          "text": "operation."
+        },
+        {
+          "start": 4.470125,
+          "end": 7.961958,
+          "text": "Send the provider the same payment identity on"
+        },
+        {
+          "start": 7.961958,
+          "end": 8.627708,
+          "text": "retries."
+        },
+        {
+          "start": 9.592375,
+          "end": 14.048916,
+          "text": "If its reply is uncertain, reconcile before showing"
+        },
+        {
+          "start": 14.130416,
+          "end": 16.019041,
+          "text": "Asha a confirmed refund."
+        }
+      ]
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.104333,
+      "end": 3.704916,
+      "text": "Asha sends back one parcel and receives two"
+    },
+    {
+      "start": 3.718458,
+      "end": 5.403249,
+      "text": "refund notifications."
+    },
+    {
+      "start": 6.331541,
+      "end": 8.586958,
+      "text": "She needs one clear result."
+    },
+    {
+      "start": 9.551625,
+      "end": 12.798916,
+      "text": "The refund system received the same event more"
+    },
+    {
+      "start": 12.798916,
+      "end": 13.627707,
+      "text": "than once."
+    },
+    {
+      "start": 15.204333,
+      "end": 18.9,
+      "text": "Imagine a clerk recording a refund before stamping"
+    },
+    {
+      "start": 18.967916,
+      "end": 19.851083,
+      "text": "its receipt."
+    },
+    {
+      "start": 20.847291,
+      "end": 23.863583,
+      "text": "If the receipt is sent again, a record"
+    },
+    {
+      "start": 23.945124999999997,
+      "end": 26.703249,
+      "text": "of the original work lets the next clerk"
+    },
+    {
+      "start": 26.757624999999997,
+      "end": 27.695083,
+      "text": "recognize it."
+    },
+    {
+      "start": 29.304333,
+      "end": 33.013582,
+      "text": "A Kafka consumer saves a refund intent and"
+    },
+    {
+      "start": 33.013583,
+      "end": 35.676666,
+      "text": "crashes before acknowledging the offset."
+    },
+    {
+      "start": 36.672833,
+      "end": 39.009791,
+      "text": "Kafka delivers the event again."
+    },
+    {
+      "start": 39.947291,
+      "end": 43.357624,
+      "text": "Without a durable check, the next consumer can"
+    },
+    {
+      "start": 43.384791,
+      "end": 44.825,
+      "text": "add another intent."
+    },
+    {
+      "start": 46.404332999999994,
+      "end": 50.032041,
+      "text": "Insert the event identity in a unique inbox"
+    },
+    {
+      "start": 50.276624999999996,
+      "end": 52.898916,
+      "text": "and save the refund intent in the same"
+    },
+    {
+      "start": 52.898916,
+      "end": 53.659791,
+      "text": "transaction."
+    },
+    {
+      "start": 54.628791,
+      "end": 57.4685,
+      "text": "A duplicate finds the existing identity."
+    },
+    {
+      "start": 58.405958,
+      "end": 60.919540999999995,
+      "text": "Acknowledge the offset after the commit."
+    },
+    {
+      "start": 62.53766633333333,
+      "end": 65.21433233333333,
+      "text": "The ledger now has one intent for the"
+    },
+    {
+      "start": 65.22791633333333,
+      "end": 65.93445733333333,
+      "text": "operation."
+    },
+    {
+      "start": 66.90345833333333,
+      "end": 70.39529133333333,
+      "text": "Send the provider the same payment identity on"
+    },
+    {
+      "start": 70.39529133333333,
+      "end": 71.06104133333334,
+      "text": "retries."
+    },
+    {
+      "start": 72.02570833333333,
+      "end": 76.48224933333333,
+      "text": "If its reply is uncertain, reconcile before showing"
+    },
+    {
+      "start": 76.56374933333333,
+      "end": 78.45237433333332,
+      "text": "Asha a confirmed refund."
+    }
+  ]
+}

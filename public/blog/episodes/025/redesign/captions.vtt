@@ -1,0 +1,79 @@
+WEBVTT
+
+00:00:00.104 --> 00:00:03.705
+Asha sends back one parcel and receives two
+
+00:00:03.718 --> 00:00:05.403
+refund notifications.
+
+00:00:06.332 --> 00:00:08.587
+She needs one clear result.
+
+00:00:09.552 --> 00:00:12.799
+The refund system received the same event more
+
+00:00:12.799 --> 00:00:13.628
+than once.
+
+00:00:15.204 --> 00:00:18.900
+Imagine a clerk recording a refund before stamping
+
+00:00:18.968 --> 00:00:19.851
+its receipt.
+
+00:00:20.847 --> 00:00:23.864
+If the receipt is sent again, a record
+
+00:00:23.945 --> 00:00:26.703
+of the original work lets the next clerk
+
+00:00:26.758 --> 00:00:27.695
+recognize it.
+
+00:00:29.304 --> 00:00:33.014
+A Kafka consumer saves a refund intent and
+
+00:00:33.014 --> 00:00:35.677
+crashes before acknowledging the offset.
+
+00:00:36.673 --> 00:00:39.010
+Kafka delivers the event again.
+
+00:00:39.947 --> 00:00:43.358
+Without a durable check, the next consumer can
+
+00:00:43.385 --> 00:00:44.825
+add another intent.
+
+00:00:46.404 --> 00:00:50.032
+Insert the event identity in a unique inbox
+
+00:00:50.277 --> 00:00:52.899
+and save the refund intent in the same
+
+00:00:52.899 --> 00:00:53.660
+transaction.
+
+00:00:54.629 --> 00:00:57.468
+A duplicate finds the existing identity.
+
+00:00:58.406 --> 00:01:00.920
+Acknowledge the offset after the commit.
+
+00:01:02.538 --> 00:01:05.214
+The ledger now has one intent for the
+
+00:01:05.228 --> 00:01:05.934
+operation.
+
+00:01:06.903 --> 00:01:10.395
+Send the provider the same payment identity on
+
+00:01:10.395 --> 00:01:11.061
+retries.
+
+00:01:12.026 --> 00:01:16.482
+If its reply is uncertain, reconcile before showing
+
+00:01:16.564 --> 00:01:18.452
+Asha a confirmed refund.

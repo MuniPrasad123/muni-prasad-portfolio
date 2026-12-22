@@ -1,0 +1,147 @@
+[
+  {
+    "start": 0.104333,
+    "end": 0.593458,
+    "text": "Insert"
+  },
+  {
+    "start": 0.661416,
+    "end": 0.865207,
+    "text": "the"
+  },
+  {
+    "start": 0.933166,
+    "end": 1.354374,
+    "text": "event"
+  },
+  {
+    "start": 1.408708,
+    "end": 2.183166,
+    "text": "identity"
+  },
+  {
+    "start": 2.305416,
+    "end": 2.427707,
+    "text": "in"
+  },
+  {
+    "start": 2.441291,
+    "end": 2.509207,
+    "text": "a"
+  },
+  {
+    "start": 2.50925,
+    "end": 3.011958,
+    "text": "unique"
+  },
+  {
+    "start": 3.093458,
+    "end": 3.732041,
+    "text": "inbox"
+  },
+  {
+    "start": 3.976625,
+    "end": 4.207583,
+    "text": "and"
+  },
+  {
+    "start": 4.207625,
+    "end": 4.615208,
+    "text": "save"
+  },
+  {
+    "start": 4.615208,
+    "end": 4.751083,
+    "text": "the"
+  },
+  {
+    "start": 4.751083,
+    "end": 5.267374,
+    "text": "refund"
+  },
+  {
+    "start": 5.3625,
+    "end": 5.865208,
+    "text": "intent"
+  },
+  {
+    "start": 5.94675,
+    "end": 6.069041,
+    "text": "in"
+  },
+  {
+    "start": 6.082625,
+    "end": 6.204875,
+    "text": "the"
+  },
+  {
+    "start": 6.204875,
+    "end": 6.598916,
+    "text": "same"
+  },
+  {
+    "start": 6.598916,
+    "end": 7.359791,
+    "text": "transaction"
+  },
+  {
+    "start": 8.328791,
+    "end": 8.369541,
+    "text": "A"
+  },
+  {
+    "start": 8.383166,
+    "end": 9.062499,
+    "text": "duplicate"
+  },
+  {
+    "start": 9.0625,
+    "end": 9.551625,
+    "text": "finds"
+  },
+  {
+    "start": 9.551625,
+    "end": 9.741833,
+    "text": "the"
+  },
+  {
+    "start": 9.741833,
+    "end": 10.380416,
+    "text": "existing"
+  },
+  {
+    "start": 10.407625,
+    "end": 11.1685,
+    "text": "identity"
+  },
+  {
+    "start": 12.105958,
+    "end": 12.744541,
+    "text": "Acknowledge"
+  },
+  {
+    "start": 12.785333,
+    "end": 12.961958,
+    "text": "the"
+  },
+  {
+    "start": 12.961958,
+    "end": 13.451083,
+    "text": "offset"
+  },
+  {
+    "start": 13.519041,
+    "end": 13.967374,
+    "text": "after"
+  },
+  {
+    "start": 13.967375,
+    "end": 14.10325,
+    "text": "the"
+  },
+  {
+    "start": 14.10325,
+    "end": 14.619541,
+    "text": "commit"
+  }
+]

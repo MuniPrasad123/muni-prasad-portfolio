@@ -1,0 +1,299 @@
+{
+  "fps": 30,
+  "durationInFrames": 2282,
+  "voice": "en-IN-PrabhatNeural",
+  "scenes": [
+    {
+      "kind": "customer",
+      "title": "Protect Meera\u2019s appointment",
+      "voice": "Meera signs into a clinic portal to read her appointment. She expects the clinic to keep her information private when another patient signs into the same portal.",
+      "left": "Patient signed in",
+      "right": "Appointment requested",
+      "status": "Keep each patient\u2019s record private",
+      "seconds": 0,
+      "from": 0,
+      "frames": 411,
+      "audio": "blog/episodes/026/redesign/speech/scene-1.mp3",
+      "cues": [
+        {
+          "start": 0.104333,
+          "end": 2.889666,
+          "text": "Meera signs into a clinic portal to read"
+        },
+        {
+          "start": 2.889666,
+          "end": 3.963082,
+          "text": "her appointment."
+        },
+        {
+          "start": 4.95925,
+          "end": 8.138583,
+          "text": "She expects the clinic to keep her information"
+        },
+        {
+          "start": 8.138583,
+          "end": 11.725541,
+          "text": "private when another patient signs into the same"
+        },
+        {
+          "start": 11.725541,
+          "end": 12.268999,
+          "text": "portal."
+        }
+      ]
+    },
+    {
+      "kind": "analogy",
+      "title": "Check both identity and access",
+      "voice": "Imagine a receptionist who checks your identity card. That tells her who you are. She must still check whose appointment file you asked to see before handing anything over.",
+      "left": "Identity verified",
+      "right": "File access checked",
+      "status": "A valid identity is only the first check",
+      "seconds": 0,
+      "from": 411,
+      "frames": 455,
+      "audio": "blog/episodes/026/redesign/speech/scene-2.mp3",
+      "cues": [
+        {
+          "start": 0.104333,
+          "end": 3.772833,
+          "text": "Imagine a receptionist who checks your identity card."
+        },
+        {
+          "start": 4.741833,
+          "end": 6.548916,
+          "text": "That tells her who you are."
+        },
+        {
+          "start": 7.54075,
+          "end": 10.692916,
+          "text": "She must still check whose appointment file you"
+        },
+        {
+          "start": 10.747291,
+          "end": 13.709207,
+          "text": "asked to see before handing anything over."
+        }
+      ]
+    },
+    {
+      "kind": "flow",
+      "title": "The gateway knows the caller",
+      "voice": "The gateway validates the token and passes trusted identity to the record service. A service that checks the appointment alone can return a record the caller should never see.",
+      "left": "Token accepted",
+      "right": "Ownership missing",
+      "status": "The record service owns the access decision",
+      "seconds": 0,
+      "from": 866,
+      "frames": 425,
+      "audio": "blog/episodes/026/redesign/speech/scene-3.mp3",
+      "cues": [
+        {
+          "start": 0.104333,
+          "end": 3.623375,
+          "text": "The gateway validates the token and passes trusted"
+        },
+        {
+          "start": 3.664125,
+          "end": 5.742916,
+          "text": "identity to the record service."
+        },
+        {
+          "start": 6.684791,
+          "end": 9.755416,
+          "text": "A service that checks the appointment alone can"
+        },
+        {
+          "start": 9.755416,
+          "end": 12.690207,
+          "text": "return a record the caller should never see."
+        }
+      ]
+    },
+    {
+      "kind": "repair",
+      "title": "Enforce the record boundary",
+      "voice": "Check the requested action and use the trusted tenant and patient identity when reading the record. If no authorized record matches, return the service\u2019s safe denial response.",
+      "left": "Tenant and patient check",
+      "right": "Unauthorized read blocked",
+      "status": "Use identity from the verified principal",
+      "seconds": 0,
+      "from": 1291,
+      "frames": 467,
+      "audio": "blog/episodes/026/redesign/speech/scene-4.mp3",
+      "cues": [
+        {
+          "start": 0.104333,
+          "end": 3.175,
+          "text": "Check the requested action and use the trusted"
+        },
+        {
+          "start": 3.256541,
+          "end": 6.952207,
+          "text": "tenant and patient identity when reading the record."
+        },
+        {
+          "start": 7.934791,
+          "end": 12.268999,
+          "text": "If no authorized record matches, return the service\u2019s"
+        },
+        {
+          "start": 12.336958,
+          "end": 14.089666,
+          "text": "safe denial response."
+        }
+      ]
+    },
+    {
+      "kind": "result",
+      "title": "Show only authorized records",
+      "voice": "Meera sees her own appointment and other patients\u2019 records stay private. In the lab the protected count is zero for the modeled requests. Delegated clinical access needs its own explicit policy.",
+      "left": "Own appointment visible",
+      "right": "Other records private",
+      "status": "Unauthorized disclosures in the model: zero",
+      "seconds": 0,
+      "from": 1758,
+      "frames": 524,
+      "audio": "blog/episodes/026/redesign/speech/scene-5.mp3",
+      "cues": [
+        {
+          "start": 0.104333,
+          "end": 3.827166,
+          "text": "Meera sees her own appointment and other patients\u2019"
+        },
+        {
+          "start": 3.881541,
+          "end": 5.511916,
+          "text": "records stay private."
+        },
+        {
+          "start": 6.494583,
+          "end": 9.116833,
+          "text": "In the lab the protected count is zero"
+        },
+        {
+          "start": 9.130416,
+          "end": 10.760875,
+          "text": "for the modeled requests."
+        },
+        {
+          "start": 11.698375,
+          "end": 15.991874,
+          "text": "Delegated clinical access needs its own explicit policy."
+        }
+      ]
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.104333,
+      "end": 2.889666,
+      "text": "Meera signs into a clinic portal to read"
+    },
+    {
+      "start": 2.889666,
+      "end": 3.963082,
+      "text": "her appointment."
+    },
+    {
+      "start": 4.95925,
+      "end": 8.138583,
+      "text": "She expects the clinic to keep her information"
+    },
+    {
+      "start": 8.138583,
+      "end": 11.725541,
+      "text": "private when another patient signs into the same"
+    },
+    {
+      "start": 11.725541,
+      "end": 12.268999,
+      "text": "portal."
+    },
+    {
+      "start": 13.804333,
+      "end": 17.472832999999998,
+      "text": "Imagine a receptionist who checks your identity card."
+    },
+    {
+      "start": 18.441833,
+      "end": 20.248916,
+      "text": "That tells her who you are."
+    },
+    {
+      "start": 21.24075,
+      "end": 24.392916,
+      "text": "She must still check whose appointment file you"
+    },
+    {
+      "start": 24.447291,
+      "end": 27.409207,
+      "text": "asked to see before handing anything over."
+    },
+    {
+      "start": 28.970999666666668,
+      "end": 32.49004166666667,
+      "text": "The gateway validates the token and passes trusted"
+    },
+    {
+      "start": 32.530791666666666,
+      "end": 34.60958266666667,
+      "text": "identity to the record service."
+    },
+    {
+      "start": 35.551457666666664,
+      "end": 38.62208266666667,
+      "text": "A service that checks the appointment alone can"
+    },
+    {
+      "start": 38.62208266666667,
+      "end": 41.55687366666667,
+      "text": "return a record the caller should never see."
+    },
+    {
+      "start": 43.13766633333333,
+      "end": 46.20833333333333,
+      "text": "Check the requested action and use the trusted"
+    },
+    {
+      "start": 46.28987433333333,
+      "end": 49.98554033333333,
+      "text": "tenant and patient identity when reading the record."
+    },
+    {
+      "start": 50.96812433333333,
+      "end": 55.30233233333333,
+      "text": "If no authorized record matches, return the service\u2019s"
+    },
+    {
+      "start": 55.37029133333333,
+      "end": 57.12299933333333,
+      "text": "safe denial response."
+    },
+    {
+      "start": 58.704333,
+      "end": 62.427166,
+      "text": "Meera sees her own appointment and other patients\u2019"
+    },
+    {
+      "start": 62.481541,
+      "end": 64.11191600000001,
+      "text": "records stay private."
+    },
+    {
+      "start": 65.094583,
+      "end": 67.71683300000001,
+      "text": "In the lab the protected count is zero"
+    },
+    {
+      "start": 67.730416,
+      "end": 69.36087500000001,
+      "text": "for the modeled requests."
+    },
+    {
+      "start": 70.29837500000001,
+      "end": 74.591874,
+      "text": "Delegated clinical access needs its own explicit policy."
+    }
+  ]
+}

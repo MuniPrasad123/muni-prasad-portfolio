@@ -1,0 +1,95 @@
+1
+00:00:00,104 --> 00:00:02,930
+Ravi sends money and sees the debit.
+
+2
+00:00:03,927 --> 00:00:06,644
+The transfer screen is still pending.
+
+3
+00:00:07,636 --> 00:00:09,973
+Should he send it again, or is the
+
+4
+00:00:10,068 --> 00:00:12,867
+original transfer still being worked on?
+
+5
+00:00:14,471 --> 00:00:17,800
+Imagine a transfer clerk checking off a list.
+
+6
+00:00:18,755 --> 00:00:21,079
+One desk has debited the account.
+
+7
+00:00:22,043 --> 00:00:24,367
+The other desk rejects the credit.
+
+8
+00:00:25,345 --> 00:00:28,674
+A shared checklist tells the clerk exactly what
+
+9
+00:00:28,674 --> 00:00:29,217
+happened.
+
+10
+00:00:30,838 --> 00:00:33,895
+The debit and credit services each write to
+
+11
+00:00:33,895 --> 00:00:35,131
+their own ledger.
+
+12
+00:00:36,100 --> 00:00:39,334
+A rejected credit cannot undo a committed debit.
+
+13
+00:00:40,326 --> 00:00:43,831
+Record the confirmed debit and the rejection in
+
+14
+00:00:43,831 --> 00:00:45,217
+durable saga state.
+
+15
+00:00:46,804 --> 00:00:50,731
+When business rules allow, request a reversal with
+
+16
+00:00:50,731 --> 00:00:52,552
+a stable command identity.
+
+17
+00:00:53,507 --> 00:00:55,667
+Wait for a confirmed result.
+
+18
+00:00:56,632 --> 00:01:00,070
+If the reversal is uncertain, keep it pending
+
+19
+00:01:00,151 --> 00:01:03,398
+and reconcile rather than sending a new debit.
+
+20
+00:01:05,004 --> 00:01:08,591
+Ravi sees that his transfer was reversed once
+
+21
+00:01:08,591 --> 00:01:10,099
+the ledger confirms it.
+
+22
+00:01:11,096 --> 00:01:14,071
+The lab assumes successful compensation.
+
+23
+00:01:15,049 --> 00:01:19,098
+In a real system, unresolved reversals stay visible
+
+24
+00:01:19,098 --> 00:01:20,471
+for investigation.
