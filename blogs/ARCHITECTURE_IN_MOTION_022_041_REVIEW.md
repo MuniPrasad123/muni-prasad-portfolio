@@ -33,6 +33,6 @@ Episode 022 has a Java Flight Recorder smoke fixture that wrote and read one syn
 ## Validation
 
 - 20 model tests and 41 portfolio tests passed. Desktop and mobile browser checks passed for all 20 draft articles and labs, including the slider and Reset.
-- Lint reported two existing warnings. Standalone typecheck passed. The production build attempt hit a generated Next.js development types error.
+- Lint reported two existing warnings. Standalone typecheck passed. The production build passed after excluding stale Next.js development types from project-wide discovery.
 - The supplied Episode 023 sample matches the archive, is 38.75 seconds at 960 × 540, and contains decoded non-silent audio. It is a narration reference.
 - Episodes 014, 019, 020 and 021 also have narrated previews in this review branch. A production deployment and listening review are still pending.
