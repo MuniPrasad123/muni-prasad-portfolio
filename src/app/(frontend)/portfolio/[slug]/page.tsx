@@ -10,12 +10,20 @@ import { ProjectDetails } from '@/components/site/ProjectDetails'
 import { DharmaShowcase } from '@/components/site/DharmaShowcase'
 import { MuniAiShowcase } from '@/components/site/MuniAiShowcase'
 import { HimajaShowcase } from '@/components/site/HimajaShowcase'
+import { VisaScoutShowcase } from '@/components/site/VisaScoutShowcase'
 
 type Props={params:Promise<{slug:string}>}
 export function generateStaticParams(){return portfolioProjects.map(project=>({slug:project.slug}))}
 export async function generateMetadata({params}:Props):Promise<Metadata>{
   const{slug}=await params
   const project=portfolioProjects.find(p=>p.slug===slug)
+  if (slug === 'visascout-ai' && project) {
+    const title = 'VisaScout AI Engineering Case Study | Muni Prasad K'
+    const description = 'An Early Public Beta for international job discovery, built with Java 21, Spring Boot, Python, React and SQLite on Oracle Cloud Free Tier.'
+    const url = '/portfolio/visascout-ai'
+    const image = '/project-thumbnails/visascout/banner.png'
+    return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, type: 'article', images: [{ url: image, width: 1200, height: 630, alt: 'VisaScout AI public engineering showcase' }] }, twitter: { card: 'summary_large_image', title, description, images: [image] } }
+  }
   if(slug==='helpcorner') return {title:{absolute:'HelpCorner | Community Donation Platform | Muni Prasad K'},description:helpCorner.description,alternates:{canonical:'/portfolio/helpcorner'},openGraph:{title:'HelpCorner | Community Donation Platform | Muni Prasad K',description:helpCorner.description,url:'/portfolio/helpcorner',images:[{url:helpCorner.image,width:800,height:400,alt:helpCorner.imageAlt}]}}
   return project?{title:`${project.title} | Muni Prasad`,description:project.problemStatement,alternates:{canonical:`/portfolio/${slug}`}}:{title:'Case study not found | Muni Prasad'}
 }
@@ -23,6 +31,7 @@ export default async function ProjectDetailPage({params}:Props){
   const{slug}=await params
   const project=portfolioProjects.find(p=>p.slug===slug)
   if(!project)notFound()
+  if (slug === 'visascout-ai') return <VisaScoutShowcase title={project.title}/>
   const notes=caseNotes[slug]
   return <article className="page">
     <header className="page-hero"><Link className="text-link" href="/portfolio"><ArrowLeft size={14}/> Back to selected work</Link><div className="eyebrow" style={{marginTop:25}}><span className="eyebrow-line"/>{project.context}</div><h1>{project.title}</h1><p>{project.problemStatement}</p><div className="detail-meta">{project.stack.map(tag=><span className="tag" key={tag}>{tag}</span>)}</div></header>

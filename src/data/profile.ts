@@ -40,6 +40,15 @@ export const experiences = [
 
 export const projects = [
   {
+    title: 'VisaScout AI — International Job Discovery & Career Intelligence Platform',
+    category: 'Independent application',
+    problemStatement: 'International job seekers need to distinguish a current job listing from verified visa sponsorship or permission to work remotely from India.',
+    role: 'I built the discovery pipeline, public catalogue, private owner workspace and manual OCI delivery process.',
+    outcome: 'Early Public Beta. The December 2026 deployment published 48 attributed Jobicy listings from a separate private inventory of 657 vacancies.',
+    techStack: ['Java 21', 'Spring Boot', 'Python', 'React', 'TypeScript', 'SQLite', 'Oracle Cloud', 'Nginx'],
+    image: '/project-thumbnails/visascout/banner.png',
+  },
+  {
     title: 'Navicat Premium 18 Engineering Evaluation',
     category: 'Independent research',
     problemStatement: 'A shopper opens order history to see 20 recent purchases. This evaluation traces how PostgreSQL finds those orders when the table contains one million synthetic records.',
