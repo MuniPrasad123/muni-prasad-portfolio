@@ -1,6 +1,6 @@
 ---
 title: "Database Security: Enforce Tenant Isolation"
-description: "Meera opens a report and accidentally receives another tenant's patient rows."
+description: "Omar opens a report and accidentally receives another tenant's patient rows."
 slug: "episode-041-database-security-enforce-tenant-isolation"
 date: "2026-12-18"
 tags: ["Healthcare", "SQL"]
@@ -11,11 +11,11 @@ draft: true
 sample: false
 level: "Architecture in Motion · Episode 041"
 lab: "/blog/episodes/041/lab.html"
-overview: {"problem": "Meera opens a report and accidentally receives another tenant's patient rows.", "solution": "Enforce row-level security using trusted identity; minimize grants and audit access.", "note": "Local review draft · illustrative simulator"}
+overview: {"problem": "Omar opens a report and accidentally receives another tenant's patient rows.", "solution": "Enforce row-level security using trusted identity; minimize grants and audit access.", "note": "Local review draft · illustrative simulator"}
 ---
 
 ## The customer problem
-Meera opens a report and accidentally receives another tenant's patient rows.
+Omar opens a report and accidentally receives another tenant's patient rows.
 
 This is a synthetic teaching scenario, not a disclosed customer incident. The customer needs a correct, understandable outcome, not just a technical success log.
 

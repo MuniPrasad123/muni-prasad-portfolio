@@ -1,4 +1,3 @@
-import java.time.Duration;
 import java.util.concurrent.*;
 
 public class CheckoutReadFanout {
@@ -14,7 +13,10 @@ public class CheckoutReadFanout {
     }
   }
   public static void main(String[] args) throws Exception {
-    ExecutorService pool = Executors.newFixedThreadPool(4);
+    ExecutorService pool = new ThreadPoolExecutor(
+        4, 4, 30, TimeUnit.SECONDS, new ArrayBlockingQueue<>(8),
+        Thread.ofPlatform().name("quote-worker-", 0).factory(),
+        new ThreadPoolExecutor.AbortPolicy());
     try { System.out.println(quote(pool)); } finally { pool.shutdownNow(); }
   }
 }

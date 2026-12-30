@@ -1,6 +1,6 @@
 ---
 title: "OpenTelemetry: Trace a Slow Checkout"
-description: "Asha waits seconds after pressing Place Order."
+description: "Kiran waits seconds after pressing Place Order."
 slug: "episode-027-opentelemetry-trace-a-slow-checkout"
 date: "2026-12-18"
 tags: ["Commerce", "Backend engineering"]
@@ -11,11 +11,11 @@ draft: true
 sample: false
 level: "Architecture in Motion · Episode 027"
 lab: "/blog/episodes/027/lab.html"
-overview: {"problem": "Asha waits seconds after pressing Place Order.", "solution": "Propagate trace context and create spans for checkout, database and payment; inspect critical path and errors.", "note": "Local review draft · illustrative simulator"}
+overview: {"problem": "Kiran waits seconds after pressing Place Order.", "solution": "Propagate trace context and create spans for checkout, database and payment; inspect critical path and errors.", "note": "Local review draft · illustrative simulator"}
 ---
 
 ## The customer problem
-Asha waits seconds after pressing Place Order.
+Kiran waits seconds after pressing Place Order.
 
 This is a synthetic teaching scenario, not a disclosed customer incident. The customer needs a correct, understandable outcome, not just a technical success log.
 

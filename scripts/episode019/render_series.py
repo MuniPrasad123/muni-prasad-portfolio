@@ -7,6 +7,8 @@ import sys
 from render import BG, GOLD, RED, ROOT, TEAL, WHITE, Image, ImageDraw
 from render import card, encode, label, packet, person, wrapped
 
+CUSTOMER_NAMES = json.loads((ROOT / 'video/customer-names.json').read_text(encoding='utf-8-sig'))
+
 
 def database(draw, x, y, color, time):
     glow = 3 + round(2 * math.sin(time * 3))
@@ -43,6 +45,7 @@ def customer(draw, episode, scene, time, resolved):
         '024': ('Ravi', 'YOUR TRANSFER'),
         '026': ('Meera', 'YOUR APPOINTMENT'),
     }.get(episode, ('Asha', 'YOUR ORDER'))
+    name = CUSTOMER_NAMES.get(episode, name)
     person(draw, x, 335, time, '#337c82', not resolved)
     label(draw, x-29, 454, name, 24, WHITE, True)
     card(draw, (223, 236, 510, 506), '#183849', shade)

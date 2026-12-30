@@ -1,0 +1,172 @@
+[
+  {
+    "start": 0.098541,
+    "end": 0.304832,
+    "text": "At"
+  },
+  {
+    "start": 0.353416,
+    "end": 0.499041,
+    "text": "two"
+  },
+  {
+    "start": 0.499041,
+    "end": 1.032999,
+    "text": "seconds"
+  },
+  {
+    "start": 1.033,
+    "end": 1.154375,
+    "text": "the"
+  },
+  {
+    "start": 1.154375,
+    "end": 1.615541,
+    "text": "future"
+  },
+  {
+    "start": 1.615541,
+    "end": 2.222332,
+    "text": "completes"
+  },
+  {
+    "start": 2.319416,
+    "end": 2.549999,
+    "text": "with"
+  },
+  {
+    "start": 2.55,
+    "end": 2.5864159,
+    "text": "a"
+  },
+  {
+    "start": 2.598541,
+    "end": 3.059707,
+    "text": "timeout"
+  },
+  {
+    "start": 3.120375,
+    "end": 3.702916,
+    "text": "exception"
+  },
+  {
+    "start": 4.563125,
+    "end": 4.648041,
+    "text": "The"
+  },
+  {
+    "start": 4.648041,
+    "end": 5.097082,
+    "text": "worker"
+  },
+  {
+    "start": 5.097083,
+    "end": 5.364083,
+    "text": "can"
+  },
+  {
+    "start": 5.364083,
+    "end": 5.691749,
+    "text": "still"
+  },
+  {
+    "start": 5.69175,
+    "end": 6.019416,
+    "text": "wait"
+  },
+  {
+    "start": 6.019416,
+    "end": 6.286416,
+    "text": "for"
+  },
+  {
+    "start": 6.286416,
+    "end": 6.456332,
+    "text": "the"
+  },
+  {
+    "start": 6.54125,
+    "end": 7.269416,
+    "text": "HTTP"
+  },
+  {
+    "start": 7.269416,
+    "end": 7.888332,
+    "text": "response"
+  },
+  {
+    "start": 8.179625,
+    "end": 8.337375,
+    "text": "and"
+  },
+  {
+    "start": 8.337375,
+    "end": 8.483,
+    "text": "the"
+  },
+  {
+    "start": 8.483,
+    "end": 8.932041,
+    "text": "gateway"
+  },
+  {
+    "start": 8.992708,
+    "end": 9.308249,
+    "text": "keeps"
+  },
+  {
+    "start": 9.30825,
+    "end": 9.963583,
+    "text": "processing"
+  },
+  {
+    "start": 10.813125,
+    "end": 11.40775,
+    "text": "Cancelling"
+  },
+  {
+    "start": 11.40775,
+    "end": 11.686875,
+    "text": "this"
+  },
+  {
+    "start": 11.686875,
+    "end": 12.160166,
+    "text": "future"
+  },
+  {
+    "start": 12.172333,
+    "end": 12.390791,
+    "text": "does"
+  },
+  {
+    "start": 12.390791,
+    "end": 12.682041,
+    "text": "not"
+  },
+  {
+    "start": 12.694166,
+    "end": 13.143207,
+    "text": "guarantee"
+  },
+  {
+    "start": 13.143208,
+    "end": 13.944166,
+    "text": "cancellation"
+  },
+  {
+    "start": 14.04125,
+    "end": 14.199,
+    "text": "of"
+  },
+  {
+    "start": 14.199041,
+    "end": 14.478166,
+    "text": "that"
+  },
+  {
+    "start": 14.478166,
+    "end": 14.975749,
+    "text": "payment"
+  }
+]

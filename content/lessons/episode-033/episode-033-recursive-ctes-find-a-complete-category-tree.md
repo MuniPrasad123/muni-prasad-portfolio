@@ -1,6 +1,6 @@
 ---
 title: "Recursive CTEs: Find a Complete Category Tree"
-description: "Asha opens a parent category but nested products are missing."
+description: "Tara opens a parent category but nested products are missing."
 slug: "episode-033-recursive-ctes-find-a-complete-category-tree"
 date: "2026-12-18"
 tags: ["Commerce", "SQL"]
@@ -11,11 +11,11 @@ draft: true
 sample: false
 level: "Architecture in Motion · Episode 033"
 lab: "/blog/episodes/033/lab.html"
-overview: {"problem": "Asha opens a parent category but nested products are missing.", "solution": "Traverse parent-child links using a recursive CTE; prevent cycles and enforce a depth limit.", "note": "Local review draft · illustrative simulator"}
+overview: {"problem": "Tara opens a parent category but nested products are missing.", "solution": "Traverse parent-child links using a recursive CTE; prevent cycles and enforce a depth limit.", "note": "Local review draft · illustrative simulator"}
 ---
 
 ## The customer problem
-Asha opens a parent category but nested products are missing.
+Tara opens a parent category but nested products are missing.
 
 This is a synthetic teaching scenario, not a disclosed customer incident. The customer needs a correct, understandable outcome, not just a technical success log.
 

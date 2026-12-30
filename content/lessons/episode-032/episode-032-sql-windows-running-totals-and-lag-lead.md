@@ -1,6 +1,6 @@
 ---
 title: "SQL Windows: Running Totals and LAG/LEAD"
-description: "Ravi cannot reconcile the daily movement in his account."
+description: "Sanjay cannot reconcile the daily movement in his account."
 slug: "episode-032-sql-windows-running-totals-and-lag-lead"
 date: "2026-12-18"
 tags: ["Banking", "SQL"]
@@ -11,11 +11,11 @@ draft: true
 sample: false
 level: "Architecture in Motion · Episode 032"
 lab: "/blog/episodes/032/lab.html"
-overview: {"problem": "Ravi cannot reconcile the daily movement in his account.", "solution": "Use SUM with an explicit ROWS frame and deterministic sequence; LAG compares previous rows.", "note": "Local review draft · illustrative simulator"}
+overview: {"problem": "Sanjay cannot reconcile the daily movement in his account.", "solution": "Use SUM with an explicit ROWS frame and deterministic sequence; LAG compares previous rows.", "note": "Local review draft · illustrative simulator"}
 ---
 
 ## The customer problem
-Ravi cannot reconcile the daily movement in his account.
+Sanjay cannot reconcile the daily movement in his account.
 
 This is a synthetic teaching scenario, not a disclosed customer incident. The customer needs a correct, understandable outcome, not just a technical success log.
 

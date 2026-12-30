@@ -1,6 +1,6 @@
 ---
 title: "Event-Driven Orders: Reliable State Changes"
-description: "Asha pays but her order history never updates."
+description: "Diya pays but her order history never updates."
 slug: "episode-029-event-driven-orders-reliable-state-changes"
 date: "2026-12-18"
 tags: ["Commerce", "Backend engineering"]
@@ -11,11 +11,11 @@ draft: true
 sample: false
 level: "Architecture in Motion · Episode 029"
 lab: "/blog/episodes/029/lab.html"
-overview: {"problem": "Asha pays but her order history never updates.", "solution": "Write order and outbox in one transaction; publish asynchronously and deduplicate consumers.", "note": "Local review draft · illustrative simulator"}
+overview: {"problem": "Diya pays but her order history never updates.", "solution": "Write order and outbox in one transaction; publish asynchronously and deduplicate consumers.", "note": "Local review draft · illustrative simulator"}
 ---
 
 ## The customer problem
-Asha pays but her order history never updates.
+Diya pays but her order history never updates.
 
 This is a synthetic teaching scenario, not a disclosed customer incident. The customer needs a correct, understandable outcome, not just a technical success log.
 

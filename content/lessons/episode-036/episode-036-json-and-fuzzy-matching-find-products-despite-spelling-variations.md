@@ -1,6 +1,6 @@
 ---
 title: "JSON and Fuzzy Matching: Find Products Despite Spelling Variations"
-description: "Asha types a slightly misspelled product name and finds nothing."
+description: "Riya types a slightly misspelled product name and finds nothing."
 slug: "episode-036-json-and-fuzzy-matching-find-products-despite-spelling-variations"
 date: "2026-12-18"
 tags: ["Commerce", "SQL"]
@@ -11,11 +11,11 @@ draft: true
 sample: false
 level: "Architecture in Motion · Episode 036"
 lab: "/blog/episodes/036/lab.html"
-overview: {"problem": "Asha types a slightly misspelled product name and finds nothing.", "solution": "Extract searchable fields, normalize input and use indexed trigram similarity with a calibrated threshold.", "note": "Local review draft · illustrative simulator"}
+overview: {"problem": "Riya types a slightly misspelled product name and finds nothing.", "solution": "Extract searchable fields, normalize input and use indexed trigram similarity with a calibrated threshold.", "note": "Local review draft · illustrative simulator"}
 ---
 
 ## The customer problem
-Asha types a slightly misspelled product name and finds nothing.
+Riya types a slightly misspelled product name and finds nothing.
 
 This is a synthetic teaching scenario, not a disclosed customer incident. The customer needs a correct, understandable outcome, not just a technical success log.
 

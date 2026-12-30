@@ -20,6 +20,7 @@ These preferences were requested by the owner. Apply them to future work in this
 - Use concept-first article titles that tell readers what they will learn.
 - Vary the real-world examples instead of repeatedly opening with “checkout stopped.” Use product search, catalogue pages, inventory, reports, background jobs or other suitable workflows. State the concrete problem, the specific Java/framework feature being evaluated, how it can help, and what evidence would demonstrate an actual improvement. Distinguish an educational redesign from a measured production speedup.
 - Proofread spelling, grammar, terminology, and consistency between the article, UI labels, and simulation.
+- Give each upcoming blog a different fictional customer name. Keep that episode's name consistent in its article, simulator, diagrams, captions and narration. Existing older lessons keep their original names.
 - Example: a delayed PAID event does not mean the payment is delayed. In the Kafka ordering lesson, checkout has already confirmed payment; a separate tracking read model can later regress because it processes an old notification after a newer one.
 
 ## Architecture in Motion narration and delivery standard

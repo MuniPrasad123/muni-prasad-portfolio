@@ -1,0 +1,344 @@
+{
+  "fps": 30,
+  "durationInFrames": 2532,
+  "voice": "en-IN-PrabhatNeural",
+  "scenes": [
+    {
+      "title": "Neha\u2019s payment is still running",
+      "voice": "Neha clicks Pay. Her payment gateway needs six seconds, but Java stops waiting after two. The screen says failed. That message could make her submit another charge.",
+      "time": 0,
+      "seconds": 0,
+      "from": 0,
+      "frames": 442,
+      "audio": "blog/episodes/020/enhanced/speech/scene-1.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 1.069416,
+          "text": "Neha clicks Pay."
+        },
+        {
+          "start": 1.966,
+          "end": 5.5825,
+          "text": "Her payment gateway needs six seconds, but Java"
+        },
+        {
+          "start": 5.582541,
+          "end": 7.269416,
+          "text": "stops waiting after two."
+        },
+        {
+          "start": 8.155333,
+          "end": 9.526708,
+          "text": "The screen says failed."
+        },
+        {
+          "start": 10.388333,
+          "end": 13.325249,
+          "text": "That message could make her submit another charge."
+        }
+      ]
+    },
+    {
+      "title": "Five independent actors",
+      "voice": "The calling thread submits a supplier to an executor worker. A CompletableFuture holds its result. The worker sends an HTTP request. The external gateway and our application database have separate states.",
+      "time": 0,
+      "seconds": 0,
+      "from": 442,
+      "frames": 528,
+      "audio": "blog/episodes/020/enhanced/speech/scene-2.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 2.610666,
+          "text": "The calling thread submits a supplier to an"
+        },
+        {
+          "start": 2.6835,
+          "end": 3.824291,
+          "text": "executor worker."
+        },
+        {
+          "start": 4.696583,
+          "end": 7.087374,
+          "text": "A CompletableFuture holds its result."
+        },
+        {
+          "start": 7.961166,
+          "end": 10.546124,
+          "text": "The worker sends an HTTP request."
+        },
+        {
+          "start": 11.40775,
+          "end": 15.182041,
+          "text": "The external gateway and our application database have"
+        },
+        {
+          "start": 15.182041,
+          "end": 16.225708,
+          "text": "separate states."
+        }
+      ]
+    },
+    {
+      "title": "Two seconds: Java times out",
+      "voice": "At two seconds the future completes with a timeout exception. The worker can still wait for the HTTP response, and the gateway keeps processing. Cancelling this future does not guarantee cancellation of that payment.",
+      "time": 2,
+      "seconds": 0,
+      "from": 970,
+      "frames": 491,
+      "audio": "blog/episodes/020/enhanced/speech/scene-3.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 2.5864159,
+          "text": "At two seconds the future completes with a"
+        },
+        {
+          "start": 2.598541,
+          "end": 3.702916,
+          "text": "timeout exception."
+        },
+        {
+          "start": 4.563125,
+          "end": 7.269416,
+          "text": "The worker can still wait for the HTTP"
+        },
+        {
+          "start": 7.269416,
+          "end": 9.963583,
+          "text": "response, and the gateway keeps processing."
+        },
+        {
+          "start": 10.813125,
+          "end": 14.199,
+          "text": "Cancelling this future does not guarantee cancellation of"
+        },
+        {
+          "start": 14.199041,
+          "end": 14.975749,
+          "text": "that payment."
+        }
+      ]
+    },
+    {
+      "title": "Retry the original operation",
+      "voice": "The unsafe path invites another payment. The improved path first saved attempt A. It returns payment pending and reuses the same provider identity on an eligible retry, so it avoids another operation.",
+      "time": 2.5,
+      "seconds": 0,
+      "from": 1461,
+      "frames": 510,
+      "audio": "blog/episodes/020/enhanced/speech/scene-4.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 2.829124,
+          "text": "The unsafe path invites another payment."
+        },
+        {
+          "start": 3.701458,
+          "end": 6.553374,
+          "text": "The improved path first saved attempt A."
+        },
+        {
+          "start": 7.427166,
+          "end": 10.461166,
+          "text": "It returns payment pending and reuses the same"
+        },
+        {
+          "start": 10.461166,
+          "end": 13.980583,
+          "text": "provider identity on an eligible retry, so it"
+        },
+        {
+          "start": 14.004875,
+          "end": 15.606791,
+          "text": "avoids another operation."
+        }
+      ]
+    },
+    {
+      "title": "Verify before confirming",
+      "voice": "At six seconds the provider succeeds. A verified reply, webhook, or supported lookup can update UNKNOWN to succeeded, with an outbox intent in the same transaction. If evidence stays uncertain, keep it pending and investigate.",
+      "time": 7,
+      "seconds": 0,
+      "from": 1971,
+      "frames": 561,
+      "audio": "blog/episodes/020/enhanced/speech/scene-5.mp3",
+      "cues": [
+        {
+          "start": 0.098541,
+          "end": 2.549999,
+          "text": "At six seconds the provider succeeds."
+        },
+        {
+          "start": 3.398041,
+          "end": 7.172291,
+          "text": "A verified reply, webhook, or supported lookup can"
+        },
+        {
+          "start": 7.172333,
+          "end": 10.776666,
+          "text": "update UNKNOWN to succeeded, with an outbox intent"
+        },
+        {
+          "start": 10.8495,
+          "end": 12.123791,
+          "text": "in the same transaction."
+        },
+        {
+          "start": 12.985416,
+          "end": 16.480583,
+          "text": "If evidence stays uncertain, keep it pending and"
+        },
+        {
+          "start": 16.54125,
+          "end": 17.293666,
+          "text": "investigate."
+        }
+      ]
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.098541,
+      "end": 1.069416,
+      "text": "Neha clicks Pay."
+    },
+    {
+      "start": 1.966,
+      "end": 5.5825,
+      "text": "Her payment gateway needs six seconds, but Java"
+    },
+    {
+      "start": 5.582541,
+      "end": 7.269416,
+      "text": "stops waiting after two."
+    },
+    {
+      "start": 8.155333,
+      "end": 9.526708,
+      "text": "The screen says failed."
+    },
+    {
+      "start": 10.388333,
+      "end": 13.325249,
+      "text": "That message could make her submit another charge."
+    },
+    {
+      "start": 14.831874333333333,
+      "end": 17.343999333333333,
+      "text": "The calling thread submits a supplier to an"
+    },
+    {
+      "start": 17.416833333333333,
+      "end": 18.557624333333333,
+      "text": "executor worker."
+    },
+    {
+      "start": 19.42991633333333,
+      "end": 21.82070733333333,
+      "text": "A CompletableFuture holds its result."
+    },
+    {
+      "start": 22.694499333333333,
+      "end": 25.279457333333333,
+      "text": "The worker sends an HTTP request."
+    },
+    {
+      "start": 26.141083333333334,
+      "end": 29.915374333333332,
+      "text": "The external gateway and our application database have"
+    },
+    {
+      "start": 29.915374333333332,
+      "end": 30.95904133333333,
+      "text": "separate states."
+    },
+    {
+      "start": 32.43187433333333,
+      "end": 34.919749233333334,
+      "text": "At two seconds the future completes with a"
+    },
+    {
+      "start": 34.93187433333333,
+      "end": 36.03624933333334,
+      "text": "timeout exception."
+    },
+    {
+      "start": 36.896458333333335,
+      "end": 39.602749333333335,
+      "text": "The worker can still wait for the HTTP"
+    },
+    {
+      "start": 39.602749333333335,
+      "end": 42.296916333333336,
+      "text": "response, and the gateway keeps processing."
+    },
+    {
+      "start": 43.146458333333335,
+      "end": 46.532333333333334,
+      "text": "Cancelling this future does not guarantee cancellation of"
+    },
+    {
+      "start": 46.53237433333334,
+      "end": 47.309082333333336,
+      "text": "that payment."
+    },
+    {
+      "start": 48.798541,
+      "end": 51.529124,
+      "text": "The unsafe path invites another payment."
+    },
+    {
+      "start": 52.401458000000005,
+      "end": 55.253374,
+      "text": "The improved path first saved attempt A."
+    },
+    {
+      "start": 56.127166,
+      "end": 59.161166,
+      "text": "It returns payment pending and reuses the same"
+    },
+    {
+      "start": 59.161166,
+      "end": 62.680583,
+      "text": "provider identity on an eligible retry, so it"
+    },
+    {
+      "start": 62.704875,
+      "end": 64.306791,
+      "text": "avoids another operation."
+    },
+    {
+      "start": 65.798541,
+      "end": 68.249999,
+      "text": "At six seconds the provider succeeds."
+    },
+    {
+      "start": 69.09804100000001,
+      "end": 72.872291,
+      "text": "A verified reply, webhook, or supported lookup can"
+    },
+    {
+      "start": 72.872333,
+      "end": 76.47666600000001,
+      "text": "update UNKNOWN to succeeded, with an outbox intent"
+    },
+    {
+      "start": 76.54950000000001,
+      "end": 77.823791,
+      "text": "in the same transaction."
+    },
+    {
+      "start": 78.685416,
+      "end": 82.180583,
+      "text": "If evidence stays uncertain, keep it pending and"
+    },
+    {
+      "start": 82.24125000000001,
+      "end": 82.993666,
+      "text": "investigate."
+    }
+  ]
+}

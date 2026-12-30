@@ -1,6 +1,6 @@
 ---
 title: "SARGability: Diagnose a Slow Order History Query"
-description: "Asha waits for recent orders to load from a large table."
+description: "Pooja waits for recent orders to load from a large table."
 slug: "episode-038-sargability-diagnose-a-slow-order-history-query"
 date: "2026-12-18"
 tags: ["Commerce", "SQL"]
@@ -11,11 +11,11 @@ draft: true
 sample: false
 level: "Architecture in Motion · Episode 038"
 lab: "/blog/episodes/038/lab.html"
-overview: {"problem": "Asha waits for recent orders to load from a large table.", "solution": "Use half-open timestamp bounds, a matching composite index and inspect actual execution plans.", "note": "Local review draft · illustrative simulator"}
+overview: {"problem": "Pooja waits for recent orders to load from a large table.", "solution": "Use half-open timestamp bounds, a matching composite index and inspect actual execution plans.", "note": "Local review draft · illustrative simulator"}
 ---
 
 ## The customer problem
-Asha waits for recent orders to load from a large table.
+Pooja waits for recent orders to load from a large table.
 
 This is a synthetic teaching scenario, not a disclosed customer incident. The customer needs a correct, understandable outcome, not just a technical success log.
 

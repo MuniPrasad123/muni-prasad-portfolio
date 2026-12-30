@@ -1,0 +1,157 @@
+[
+  {
+    "start": 0.098541,
+    "end": 0.183499,
+    "text": "The"
+  },
+  {
+    "start": 0.1835,
+    "end": 0.60825,
+    "text": "calling"
+  },
+  {
+    "start": 0.60825,
+    "end": 0.923791,
+    "text": "thread"
+  },
+  {
+    "start": 0.923791,
+    "end": 1.445624,
+    "text": "submits"
+  },
+  {
+    "start": 1.506291,
+    "end": 1.579124,
+    "text": "a"
+  },
+  {
+    "start": 1.579125,
+    "end": 2.210208,
+    "text": "supplier"
+  },
+  {
+    "start": 2.283,
+    "end": 2.428625,
+    "text": "to"
+  },
+  {
+    "start": 2.452916,
+    "end": 2.610666,
+    "text": "an"
+  },
+  {
+    "start": 2.6835,
+    "end": 3.314583,
+    "text": "executor"
+  },
+  {
+    "start": 3.314583,
+    "end": 3.824291,
+    "text": "worker"
+  },
+  {
+    "start": 4.696583,
+    "end": 4.7451239,
+    "text": "A"
+  },
+  {
+    "start": 4.745125,
+    "end": 5.87375,
+    "text": "CompletableFuture"
+  },
+  {
+    "start": 5.873791,
+    "end": 6.298541,
+    "text": "holds"
+  },
+  {
+    "start": 6.359208,
+    "end": 6.589791,
+    "text": "its"
+  },
+  {
+    "start": 6.589791,
+    "end": 7.087374,
+    "text": "result"
+  },
+  {
+    "start": 7.961166,
+    "end": 8.058249,
+    "text": "The"
+  },
+  {
+    "start": 8.05825,
+    "end": 8.507291,
+    "text": "worker"
+  },
+  {
+    "start": 8.507291,
+    "end": 8.932041,
+    "text": "sends"
+  },
+  {
+    "start": 8.992708,
+    "end": 9.211166,
+    "text": "an"
+  },
+  {
+    "start": 9.296125,
+    "end": 10.024291,
+    "text": "HTTP"
+  },
+  {
+    "start": 10.024291,
+    "end": 10.546124,
+    "text": "request"
+  },
+  {
+    "start": 11.40775,
+    "end": 11.54125,
+    "text": "The"
+  },
+  {
+    "start": 11.626208,
+    "end": 12.220874,
+    "text": "external"
+  },
+  {
+    "start": 12.220875,
+    "end": 12.730583,
+    "text": "gateway"
+  },
+  {
+    "start": 12.912625,
+    "end": 13.143208,
+    "text": "and"
+  },
+  {
+    "start": 13.143208,
+    "end": 13.313124,
+    "text": "our"
+  },
+  {
+    "start": 13.373791,
+    "end": 14.089791,
+    "text": "application"
+  },
+  {
+    "start": 14.089791,
+    "end": 14.769416,
+    "text": "database"
+  },
+  {
+    "start": 14.939333,
+    "end": 15.182041,
+    "text": "have"
+  },
+  {
+    "start": 15.182041,
+    "end": 15.703874,
+    "text": "separate"
+  },
+  {
+    "start": 15.703875,
+    "end": 16.225708,
+    "text": "states"
+  }
+]

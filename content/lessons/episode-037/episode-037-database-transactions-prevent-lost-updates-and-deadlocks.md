@@ -1,6 +1,6 @@
 ---
 title: "Database Transactions: Prevent Lost Updates and Deadlocks"
-description: "Ravi and another operation update the same account balance simultaneously."
+description: "Nikhil and another operation update the same account balance simultaneously."
 slug: "episode-037-database-transactions-prevent-lost-updates-and-deadlocks"
 date: "2026-12-18"
 tags: ["Banking", "SQL"]
@@ -11,11 +11,11 @@ draft: true
 sample: false
 level: "Architecture in Motion · Episode 037"
 lab: "/blog/episodes/037/lab.html"
-overview: {"problem": "Ravi and another operation update the same account balance simultaneously.", "solution": "Use atomic updates or version checks, consistent lock order and bounded retries for retryable conflicts.", "note": "Local review draft · illustrative simulator"}
+overview: {"problem": "Nikhil and another operation update the same account balance simultaneously.", "solution": "Use atomic updates or version checks, consistent lock order and bounded retries for retryable conflicts.", "note": "Local review draft · illustrative simulator"}
 ---
 
 ## The customer problem
-Ravi and another operation update the same account balance simultaneously.
+Nikhil and another operation update the same account balance simultaneously.
 
 This is a synthetic teaching scenario, not a disclosed customer incident. The customer needs a correct, understandable outcome, not just a technical success log.
 

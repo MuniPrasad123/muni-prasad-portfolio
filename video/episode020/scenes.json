@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Neha’s payment is still running",
+    "voice": "Neha clicks Pay. Her payment gateway needs six seconds, but Java stops waiting after two. The screen says failed. That message could make her submit another charge.",
+    "time": 0,
+    "seconds": 0
+  },
+  {
+    "title": "Five independent actors",
+    "voice": "The calling thread submits a supplier to an executor worker. A CompletableFuture holds its result. The worker sends an HTTP request. The external gateway and our application database have separate states.",
+    "time": 0,
+    "seconds": 0
+  },
+  {
+    "title": "Two seconds: Java times out",
+    "voice": "At two seconds the future completes with a timeout exception. The worker can still wait for the HTTP response, and the gateway keeps processing. Cancelling this future does not guarantee cancellation of that payment.",
+    "time": 2,
+    "seconds": 0
+  },
+  {
+    "title": "Retry the original operation",
+    "voice": "The unsafe path invites another payment. The improved path first saved attempt A. It returns payment pending and reuses the same provider identity on an eligible retry, so it avoids another operation.",
+    "time": 2.5,
+    "seconds": 0
+  },
+  {
+    "title": "Verify before confirming",
+    "voice": "At six seconds the provider succeeds. A verified reply, webhook, or supported lookup can update UNKNOWN to succeeded, with an outbox intent in the same transaction. If evidence stays uncertain, keep it pending and investigate.",
+    "time": 7,
+    "seconds": 0
+  }
+]

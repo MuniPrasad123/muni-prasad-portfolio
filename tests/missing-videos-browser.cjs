@@ -7,7 +7,7 @@ const base = process.env.SERIES_PREVIEW_URL || 'http://localhost:3004';
 const lessons = [
   {episode:'014', slug:'cqrs-eventual-consistency-order-status', scenario:'Lag, recovery, and stale replay',
     steps:['Confirmed checkout; syncing account','No new payment request','My Orders becomes Paid','Older snapshot ignored']},
-  {episode:'020', slug:'completablefuture-timeouts-payment-reconciliation', scenario:'Timeout, late success, duplicate event',
+  {episode:'020', lab:'comparison-lab.html', slug:'completablefuture-timeouts-payment-reconciliation', scenario:'Timeout, late success, duplicate event',
     steps:['Stores the logical attempt','Persists UNKNOWN; returns pending','Reuses operation A','One confirmed attempt and outbox','No duplicate fulfillment intent']},
   {episode:'021', slug:'java21-sealed-events-safe-order-transitions', scenario:'Cancellation mistaken for paid event',
     steps:['Records cancellation pending','Requests a fulfillment hold','Blocks dispatch when cancellation wins','Displays the actual confirmed outcome']},
@@ -46,7 +46,7 @@ async function main() {
         assert.match(media.source, new RegExp('/'+lesson.episode+'/redesign/lesson\\.mp4$'));
         assert.deepEqual([media.width,media.height],[1080,1920]);
         assert.ok(media.overflow<=1);
-        await page.goto({url:base+'/blog/episodes/'+lesson.episode+'/lab.html',timeout:60000});
+        await page.goto({url:base+'/blog/episodes/'+lesson.episode+'/'+(lesson.lab || 'lab.html'),timeout:60000});
         const simulation = await page.evaluate(() => {
           const get = id=>document.getElementById(id);
           const scenario = get('scenario').selectedOptions[0].text;

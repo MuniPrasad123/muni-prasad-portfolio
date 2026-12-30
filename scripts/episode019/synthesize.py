@@ -1,5 +1,5 @@
 """Generate neural narration and word-timed captions; dependencies live in .cache, not the app."""
-import asyncio, json, math, re, subprocess, sys
+import argparse, asyncio, json, math, re, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -12,12 +12,12 @@ def stamp(value, separator='.'):
     ms = round(value * 1000)
     return f'{ms//3600000:02}:{ms//60000%60:02}:{ms//1000%60:02}{separator}{ms%1000:03}'
 
-async def main(episode):
-    relative = f'blog/episodes/{episode}/redesign'
+async def main(episode, source_override=None, output='redesign'):
+    relative = f'blog/episodes/{episode}/{output}'
     public = ROOT / 'public' / relative
-    source = ROOT / 'video' / ('episode019' if episode == '019' else 'missing-episodes') / 'scenes.json'
+    source = Path(source_override) if source_override else ROOT / 'video' / ('episode019' if episode == '019' else 'missing-episodes') / 'scenes.json'
     scenes_source = json.loads(source.read_text(encoding='utf-8-sig'))
-    if episode != '019':
+    if episode != '019' and not source_override:
         scenes_source = scenes_source[episode]['scenes']
     speech = public / 'speech'
     speech.mkdir(parents=True, exist_ok=True)
@@ -94,5 +94,10 @@ async def main(episode):
     print(f'Generated {start/30:.2f}s timeline and {len(cues)} speech-boundary caption cues.',flush=True)
 
 if __name__ == '__main__':
-    for episode in sys.argv[1:] or ['019']:
-        asyncio.run(main(episode))
+    parser = argparse.ArgumentParser()
+    parser.add_argument('episodes', nargs='*', default=['019'])
+    parser.add_argument('--source')
+    parser.add_argument('--output', default='redesign')
+    args = parser.parse_args()
+    for episode in args.episodes:
+        asyncio.run(main(episode, args.source, args.output))

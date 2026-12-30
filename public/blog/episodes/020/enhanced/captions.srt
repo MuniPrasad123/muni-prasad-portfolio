@@ -1,0 +1,111 @@
+1
+00:00:00,099 --> 00:00:01,069
+Neha clicks Pay.
+
+2
+00:00:01,966 --> 00:00:05,582
+Her payment gateway needs six seconds, but Java
+
+3
+00:00:05,583 --> 00:00:07,269
+stops waiting after two.
+
+4
+00:00:08,155 --> 00:00:09,527
+The screen says failed.
+
+5
+00:00:10,388 --> 00:00:13,325
+That message could make her submit another charge.
+
+6
+00:00:14,832 --> 00:00:17,344
+The calling thread submits a supplier to an
+
+7
+00:00:17,417 --> 00:00:18,558
+executor worker.
+
+8
+00:00:19,430 --> 00:00:21,821
+A CompletableFuture holds its result.
+
+9
+00:00:22,694 --> 00:00:25,279
+The worker sends an HTTP request.
+
+10
+00:00:26,141 --> 00:00:29,915
+The external gateway and our application database have
+
+11
+00:00:29,915 --> 00:00:30,959
+separate states.
+
+12
+00:00:32,432 --> 00:00:34,920
+At two seconds the future completes with a
+
+13
+00:00:34,932 --> 00:00:36,036
+timeout exception.
+
+14
+00:00:36,896 --> 00:00:39,603
+The worker can still wait for the HTTP
+
+15
+00:00:39,603 --> 00:00:42,297
+response, and the gateway keeps processing.
+
+16
+00:00:43,146 --> 00:00:46,532
+Cancelling this future does not guarantee cancellation of
+
+17
+00:00:46,532 --> 00:00:47,309
+that payment.
+
+18
+00:00:48,799 --> 00:00:51,529
+The unsafe path invites another payment.
+
+19
+00:00:52,401 --> 00:00:55,253
+The improved path first saved attempt A.
+
+20
+00:00:56,127 --> 00:00:59,161
+It returns payment pending and reuses the same
+
+21
+00:00:59,161 --> 00:01:02,681
+provider identity on an eligible retry, so it
+
+22
+00:01:02,705 --> 00:01:04,307
+avoids another operation.
+
+23
+00:01:05,799 --> 00:01:08,250
+At six seconds the provider succeeds.
+
+24
+00:01:09,098 --> 00:01:12,872
+A verified reply, webhook, or supported lookup can
+
+25
+00:01:12,872 --> 00:01:16,477
+update UNKNOWN to succeeded, with an outbox intent
+
+26
+00:01:16,550 --> 00:01:17,824
+in the same transaction.
+
+27
+00:01:18,685 --> 00:01:22,181
+If evidence stays uncertain, keep it pending and
+
+28
+00:01:22,241 --> 00:01:22,994
+investigate.
