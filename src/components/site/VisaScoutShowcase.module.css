@@ -1,0 +1,19 @@
+.status { margin-top: 1.4rem; }
+.media { margin: 1.25rem 0; min-width: 0; }
+.media img { display: block; width: 100%; height: auto; border-radius: 0.65rem; }
+.media figcaption { margin-top: 0.55rem; font-size: 0.9rem; }
+.metrics, .stack, .screens { display: grid; gap: 1rem; }
+.metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 1.35rem 0; }
+.metrics div, .stack div { padding: 0.85rem; border: 1px solid #557765; border-radius: 0.6rem; }
+.metrics dt { font-size: 0.88rem; }
+.metrics dd { font-size: clamp(1.35rem, 3vw, 2rem); margin: 0; font-weight: 700; }
+.stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.stack dt { font-weight: 700; }
+.stack dd { margin: 0.35rem 0 0; }
+.screens { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); align-items: start; }
+.screens .media { margin: 0; }
+@media (max-width: 700px) {
+  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stack, .screens { grid-template-columns: minmax(0, 1fr); }
+  .screens figure:last-child { max-width: 24rem; }
+}
