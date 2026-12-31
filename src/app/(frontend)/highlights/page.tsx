@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
-import { ArrowUpRight, FileText } from 'lucide-react'
+import { ArrowUpRight, Award, FileText } from 'lucide-react'
 import Image from 'next/image'
 import { PageHero } from '@/components/site/PageHero'
 import { credentials } from '@/data/site'
+import { learningBadgeGroups } from '@/data/learningBadges'
 export const metadata: Metadata = { title: 'Credentials | Muni Prasad', description: 'Certifications, accreditations, courses, and training with links to the original credential pages.', alternates: { canonical: '/highlights' } }
 const groups=[{title:'Certifications',types:['Certification']},{title:'Accreditations',types:['Accreditation']},{title:'Courses & training',types:['Course badge','Training badge']}]
 export default function HighlightsPage(){return <div className="page">
@@ -12,5 +13,13 @@ export default function HighlightsPage(){return <div className="page">
     <span className="credential-kind">{item.issuer} · {item.category}</span><h3>{item.title}</h3><p>{item.description}</p>
     <div className="credential-listed"><span>{item.issuer==='Kibo'?'View certificate document':'View original credential'}</span><ArrowUpRight size={15}/></div>
   </a>)}</div></section>)}
+  {learningBadgeGroups.filter(group=>group.items.length>0).map(group=><section className="credentials-group" key={group.title}>
+    <h2>{group.title}</h2><p>{group.description}</p>
+    <div className="credentials-grid">{group.items.map(item=><a className="credential-card badge-card" key={item.title} href={item.url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${item.title} badge record (new tab)`}>
+      <div className="badge-stage"><div className="credential-document"><Award size={48} strokeWidth={1}/><span>{item.issuer}</span></div></div>
+      <span className="credential-kind">{item.issuer} · {item.category}</span><h3>{item.title}</h3><p>{item.description}</p>
+      <div className="credential-listed"><span>{group.title==='Microsoft Learn badges'?'View achievement':'View badge profile'}</span><ArrowUpRight size={15}/></div>
+    </a>)}</div>
+  </section>)}
 </div>}
 
