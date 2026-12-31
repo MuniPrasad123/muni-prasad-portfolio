@@ -1019,6 +1019,8 @@ html{scroll-behavior:smooth}body{background:var(--bg);color:var(--fg);line-heigh
 .learning-badge-card{display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:12px;row-gap:4px;padding:14px;align-content:start;border-radius:10px}
 .learning-badge-art{grid-column:1;grid-row:1/5;align-self:start;display:grid;place-items:center;width:64px;height:76px;border-radius:8px;background:#f7f4ec;padding:5px}
 .learning-badge-art img{display:block;width:100%;height:100%;object-fit:contain}
+.learning-badge-art:has(.issuer-art-label){grid-template-rows:minmax(0,1fr) auto;gap:3px}
+.issuer-art-label{color:#495547;font:8px/1.2 Arial,sans-serif;text-align:center}
 .learning-badge-card .credential-kind{grid-column:2;margin:0;font-size:8px;letter-spacing:.5px;line-height:1.5}
 .learning-badge-card h3{grid-column:2;margin:0;font:14px/1.4 Georgia,serif;overflow-wrap:anywhere}
 .learning-badge-card p{grid-column:2;margin:0;color:#afbcaf;font-size:10px;line-height:1.5}
