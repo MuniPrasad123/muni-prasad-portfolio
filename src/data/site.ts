@@ -79,7 +79,10 @@ const credentialType: Record<string, string> = {
   'Kibo Ecomm Certification': 'Certification',
   'Kibo Developers Certification': 'Certification',
 }
-export const credentials = certifications.map(item => ({ ...item, category: credentialType[item.title] || 'Credential' }))
+const credentialIssuerOrder: Record<string, number> = { Oracle: 0, Kibo: 1, GitHub: 2 }
+export const credentials = certifications
+  .map(item => ({ ...item, category: credentialType[item.title] || 'Credential' }))
+  .sort((a, b) => (credentialIssuerOrder[a.issuer] ?? 3) - (credentialIssuerOrder[b.issuer] ?? 3))
 
 export const profiles = [
   { key: 'backend', label: 'Senior Java / Backend Engineer', intro: 'Java and Spring Boot engineering for reliable enterprise services.', focus: ['Java / J2EE', 'Spring / Spring Boot', 'REST APIs', 'Microservices', 'Web Services / JAX-RS', 'JMS'], roles: ['Senior Java Engineer', 'Senior Backend Engineer', 'Lead Software Engineer'] },
