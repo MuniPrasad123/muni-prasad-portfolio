@@ -1,4 +1,7 @@
 import { certifications } from './profile'
+import artworkData from './learningBadgeArtwork.json'
+
+const badgeArtwork: Record<string, { image: string; credentialUrl?: string }> = artworkData
 
 type LearningBadge = {
   title: string
@@ -73,4 +76,7 @@ export const learningBadgeGroups = [
   titles.add(title)
   if (!wallets.has(item.url)) urls.add(url)
   return true
+}).map(item => {
+  const artwork = badgeArtwork[item.title]
+  return { ...item, image: artwork?.image || '', url: artwork?.credentialUrl || item.url }
 }) }))

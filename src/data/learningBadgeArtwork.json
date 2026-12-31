@@ -1,0 +1,171 @@
+{
+  "Create Your First Gemini Application": {
+    "image": "/assets/certificates/learning-badges/credly-947d2f18-7ea7-465d-a684-d2e42f5f6020.png",
+    "artworkUrl": "https://images.credly.com/images/2cbe3a92-3a2b-45df-aeab-be58097fdf5f/blob",
+    "source": "https://www.credly.com/users/muni-prasad.e7fc82d9/badges.json",
+    "credentialUrl": "https://www.credly.com/badges/947d2f18-7ea7-465d-a684-d2e42f5f6020/public_url"
+  },
+  "Generative AI: Prompt Engineering": {
+    "image": "/assets/certificates/learning-badges/credly-9eecfe63-5d33-453a-b82c-0c126a409b2a.png",
+    "artworkUrl": "https://images.credly.com/images/7fd5a03e-823f-4449-af43-59afe528f4ee/image.png",
+    "source": "https://www.credly.com/users/muni-prasad.e7fc82d9/badges.json",
+    "credentialUrl": "https://www.credly.com/badges/9eecfe63-5d33-453a-b82c-0c126a409b2a/public_url"
+  },
+  "Introduction to HTML, CSS, & JavaScript": {
+    "image": "/assets/certificates/learning-badges/credly-5d25a929-c9de-4619-bc2c-8d71cc43fc1d.png",
+    "artworkUrl": "https://images.credly.com/images/09490195-093b-4c9f-9f31-bdc434e66a23/Coursera_20Introduction_20to_20HTML_20CSS_20and_20JavaScript.png",
+    "source": "https://www.credly.com/users/muni-prasad.e7fc82d9/badges.json",
+    "credentialUrl": "https://www.credly.com/badges/5d25a929-c9de-4619-bc2c-8d71cc43fc1d/public_url"
+  },
+  "Software Engineering Essentials": {
+    "image": "/assets/certificates/learning-badges/credly-d0fb2fed-105f-4700-bbd6-94cdd940a377.png",
+    "artworkUrl": "https://images.credly.com/images/1b67aaf9-670d-4c92-8d51-7ac1190f0a42/image.png",
+    "source": "https://www.credly.com/users/muni-prasad.e7fc82d9/badges.json",
+    "credentialUrl": "https://www.credly.com/badges/d0fb2fed-105f-4700-bbd6-94cdd940a377/public_url"
+  },
+  "Arcade - GEAR": {
+    "image": "/assets/certificates/learning-badges/google-community-gear-arcade.png",
+    "artworkUrl": "https://developers.google.com/static/profile/badges/community/gear/arcade/badge.png",
+    "source": "https://developers.google.com/profile/badges/community/gear/arcade"
+  },
+  "Get Certified application": {
+    "image": "/assets/certificates/learning-badges/google-community-get-certified.svg",
+    "artworkUrl": "https://developers.google.com/static/profile/badges/community/get-certified/badge.svg?hl=de",
+    "source": "https://developers.google.com/profile/badges/community/get-certified"
+  },
+  "Gemini Agent Ready": {
+    "image": "/assets/certificates/learning-badges/google-community-gear.svg",
+    "artworkUrl": "https://developers.google.com/static/profile/badges/community/gear/badge.svg",
+    "source": "https://developers.google.com/profile/badges/community/gear"
+  },
+  "5-Day AI Agents: Intensive Vibe Coding Course With Google": {
+    "image": "/assets/certificates/learning-badges/google-events-cloud-five-day-ai-agents.png",
+    "artworkUrl": "https://developers.google.com/static/profile/badges/events/cloud/five-day-ai-agents/badge.png?hl=pt-br",
+    "source": "https://developers.google.com/profile/badges/events/cloud/five-day-ai-agents"
+  },
+  "Google Skills": {
+    "image": "/assets/certificates/learning-badges/google-skillsboost-earned-badge.svg",
+    "artworkUrl": "https://developers.google.com/static/profile/badges/skillsboost/earned-badge/badge.svg?hl=ar",
+    "source": "https://developers.google.com/profile/badges/skillsboost/earned-badge"
+  },
+  "Joined the Google Developer Program": {
+    "image": "/assets/certificates/learning-badges/google-profile-created-profile.svg",
+    "artworkUrl": "https://developers.google.com/static/profile/badges/profile/created-profile/created_profile.svg",
+    "source": "https://developers.google.com/profile/badges/profile/created-profile"
+  },
+  "Develop unit tests using GitHub Copilot tools": {
+    "image": "/assets/certificates/learning-badges/microsoft-1.svg",
+    "artworkUrl": "https://learn.microsoft.com/en-us/training/achievements/generic-badge.svg",
+    "source": "https://learn.microsoft.com/en-us/training/modules/develop-unit-tests-using-github-copilot-tools/"
+  },
+  "Developer use cases for AI with GitHub Copilot": {
+    "image": "/assets/certificates/learning-badges/microsoft-1.svg",
+    "artworkUrl": "https://learn.microsoft.com/en-us/training/achievements/generic-badge.svg",
+    "source": "https://learn.microsoft.com/en-us/training/modules/developer-use-cases-for-ai-with-github-copilot/"
+  },
+  "Management and customization considerations with GitHub Copilot": {
+    "image": "/assets/certificates/learning-badges/microsoft-1.svg",
+    "artworkUrl": "https://learn.microsoft.com/en-us/training/achievements/generic-badge.svg",
+    "source": "https://learn.microsoft.com/en-us/training/modules/github-copilot-management-and-customizations/"
+  },
+  "GitHub Copilot Across Environments: IDE, Chat, GitHub.com, Command Line Techniques, and the GitHub Copilot App": {
+    "image": "/assets/certificates/learning-badges/microsoft-1.svg",
+    "artworkUrl": "https://learn.microsoft.com/en-us/training/achievements/generic-badge.svg",
+    "source": "https://learn.microsoft.com/en-us/training/modules/github-copilot-across-environments/"
+  },
+  "Using advanced GitHub Copilot features": {
+    "image": "/assets/certificates/learning-badges/microsoft-2.svg",
+    "artworkUrl": "https://learn.microsoft.com/en-us/learn/achievements/generic-badge.svg",
+    "source": "https://learn.microsoft.com/en-us/training/modules/advanced-github-copilot/"
+  },
+  "Introduction to Copilot Spaces": {
+    "image": "/assets/certificates/learning-badges/microsoft-1.svg",
+    "artworkUrl": "https://learn.microsoft.com/en-us/training/achievements/generic-badge.svg",
+    "source": "https://learn.microsoft.com/en-us/training/modules/introduction-copilot-spaces/"
+  },
+  "Using GitHub Copilot with Python": {
+    "image": "/assets/certificates/learning-badges/microsoft-2.svg",
+    "artworkUrl": "https://learn.microsoft.com/en-us/learn/achievements/generic-badge.svg",
+    "source": "https://learn.microsoft.com/en-us/training/modules/introduction-copilot-python/"
+  },
+  "Using GitHub Copilot with JavaScript": {
+    "image": "/assets/certificates/learning-badges/microsoft-2.svg",
+    "artworkUrl": "https://learn.microsoft.com/en-us/learn/achievements/generic-badge.svg",
+    "source": "https://learn.microsoft.com/en-us/training/modules/introduction-copilot-javascript/"
+  },
+  "Leveling up code reviews and pull requests with GitHub Copilot": {
+    "image": "/assets/certificates/learning-badges/microsoft-1.svg",
+    "artworkUrl": "https://learn.microsoft.com/en-us/training/achievements/generic-badge.svg",
+    "source": "https://learn.microsoft.com/en-us/training/modules/code-reviews-pull-requests-github-copilot/"
+  },
+  "Introduction to MCP Server": {
+    "image": "/assets/certificates/learning-badges/microsoft-1.svg",
+    "artworkUrl": "https://learn.microsoft.com/en-us/training/achievements/generic-badge.svg",
+    "source": "https://learn.microsoft.com/en-us/training/modules/mcp-server/"
+  },
+  "Accelerate development with GitHub Copilot Cloud Agent": {
+    "image": "/assets/certificates/learning-badges/microsoft-1.svg",
+    "artworkUrl": "https://learn.microsoft.com/en-us/training/achievements/generic-badge.svg",
+    "source": "https://learn.microsoft.com/en-us/training/modules/github-copilot-code-agent/"
+  },
+  "Building applications with GitHub Copilot agent mode": {
+    "image": "/assets/certificates/learning-badges/microsoft-2.svg",
+    "artworkUrl": "https://learn.microsoft.com/en-us/learn/achievements/generic-badge.svg",
+    "source": "https://learn.microsoft.com/en-us/training/modules/github-copilot-agent-mode/"
+  },
+  "Introduction to prompt engineering with GitHub Copilot": {
+    "image": "/assets/certificates/learning-badges/microsoft-1.svg",
+    "artworkUrl": "https://learn.microsoft.com/en-us/training/achievements/generic-badge.svg",
+    "source": "https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/"
+  },
+  "Introduction to GitHub Copilot": {
+    "image": "/assets/certificates/learning-badges/microsoft-2.svg",
+    "artworkUrl": "https://learn.microsoft.com/en-us/learn/achievements/generic-badge.svg",
+    "source": "https://learn.microsoft.com/en-us/training/modules/introduction-to-github-copilot/"
+  },
+  "Responsible AI with GitHub Copilot": {
+    "image": "/assets/certificates/learning-badges/microsoft-1.svg",
+    "artworkUrl": "https://learn.microsoft.com/en-us/training/achievements/generic-badge.svg",
+    "source": "https://learn.microsoft.com/en-us/training/modules/responsible-ai-with-github-copilot/"
+  },
+  "Introduction to generative AI and agents": {
+    "image": "/assets/certificates/learning-badges/microsoft-3.svg",
+    "artworkUrl": "https://learn.microsoft.com/en-us/training/achievements/fundamentals-generative-ai.svg",
+    "source": "https://learn.microsoft.com/en-us/training/modules/fundamentals-generative-ai/"
+  },
+  "Design and implement RAG with SQL": {
+    "image": "/assets/certificates/learning-badges/microsoft-2.svg",
+    "artworkUrl": "https://learn.microsoft.com/en-us/learn/achievements/generic-badge.svg",
+    "source": "https://learn.microsoft.com/en-us/training/modules/design-implement-rag-with-sql/"
+  },
+  "Design and implement intelligent search with SQL": {
+    "image": "/assets/certificates/learning-badges/microsoft-4.svg",
+    "artworkUrl": "https://learn.microsoft.com/en-us/training/achievements/generic-database.svg",
+    "source": "https://learn.microsoft.com/en-us/training/modules/design-implement-intelligent-search-with-sql/"
+  },
+  "Design and implement models and embeddings with SQL": {
+    "image": "/assets/certificates/learning-badges/microsoft-4.svg",
+    "artworkUrl": "https://learn.microsoft.com/en-us/training/achievements/generic-database.svg",
+    "source": "https://learn.microsoft.com/en-us/training/modules/design-implement-models-embeddings-with-sql/"
+  },
+  "Implement SQL solutions by using AI-assisted tools": {
+    "image": "/assets/certificates/learning-badges/microsoft-2.svg",
+    "artworkUrl": "https://learn.microsoft.com/en-us/learn/achievements/generic-badge.svg",
+    "source": "https://learn.microsoft.com/en-us/training/modules/design-implement-sql-solutions-ai-assisted-tools/"
+  },
+  "Implement programmability objects with SQL": {
+    "image": "/assets/certificates/learning-badges/microsoft-2.svg",
+    "artworkUrl": "https://learn.microsoft.com/en-us/learn/achievements/generic-badge.svg",
+    "source": "https://learn.microsoft.com/en-us/training/modules/implement-programmability-objects/"
+  },
+  "Write advanced T-SQL code": {
+    "image": "/assets/certificates/learning-badges/microsoft-2.svg",
+    "artworkUrl": "https://learn.microsoft.com/en-us/learn/achievements/generic-badge.svg",
+    "source": "https://learn.microsoft.com/en-us/training/modules/write-advanced-sql-code/"
+  },
+  "Design and implement database objects with SQL": {
+    "image": "/assets/certificates/learning-badges/microsoft-2.svg",
+    "artworkUrl": "https://learn.microsoft.com/en-us/learn/achievements/generic-badge.svg",
+    "source": "https://learn.microsoft.com/en-us/training/modules/design-implement-database-objects/"
+  }
+}
